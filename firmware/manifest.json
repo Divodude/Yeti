@@ -1,9 +1,23 @@
-{
-  "version": "3.2.0",
-  "date": "2026-11-17",
-  "board": "ESP32-CAM",
-  "notes": "Full 42 Living Emotions, 1-Octave Pastel Piano, 7 Chiptunes, Pomodoro Study Companion, Robot Babble & Piezo Volume Boost!",
-  "binUrl": "./YETI_ESP32_CAM_LATEST.bin",
-  "camBinUrl": "./YETI_ESP32_CAM_LATEST.bin",
-  "c3BinUrl": "./YETI_ESP32_C3_LATEST.bin"
+﻿{
+    "version":  "1.0.0",
+    "date":  "2026-11-26",
+    "board":  "ESP32-C3",
+    "notes":  "Yeti firmware and companion app release",
+    "binUrl":  "./YETI_PRO_ESP32_C3.bin",
+    "camBinUrl":  "./YETI_ESP32_CAM_LATEST.bin",
+    "c3BinUrl":  "./YETI_PRO_ESP32_C3.bin",
+    "liteBinUrl":  "./YETI_LITE_ESP32_C3.bin",
+    "proBinUrl":  "./YETI_PRO_ESP32_C3.bin",
+    "firmware":  {
+                     "version":  "1.0.0",
+                     "liteBinUrl":  "./YETI_LITE_ESP32_C3.bin",
+                     "proBinUrl":  "./YETI_PRO_ESP32_C3.bin",
+                     "notes":  "Yeti firmware and companion app release"
+                 },
+    "app":  {
+                "version":  "1.0.0",
+                "versionCode":  1,
+                "apkUrl":  "https://raw.githubusercontent.com/Divodude/Yeti/main/downloads/YetiCompanion.apk",
+                "notes":  "Yeti firmware and companion app release"
+            }
 }
