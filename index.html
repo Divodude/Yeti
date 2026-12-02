@@ -1255,7 +1255,7 @@
             Follow @never_labs →
           </a>
         </div>
-        <div id="instaReelsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
+        <div id="instaReelsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;"></div>
       </div>
     </section>
   </main>
@@ -1636,7 +1636,12 @@
         instagramDmUrl: 'https://ig.me/m/never_labs',
         instagramProfileUrl: 'https://www.instagram.com/never_labs/',
         // Paste public Instagram Reel URLs here (e.g. 'https://www.instagram.com/reel/Cxxxxxx/') to embed them live on the storefront
-        instagramReels: [],
+        instagramReels: [
+          'https://www.instagram.com/p/DgA8gwvPhWG/',
+          'https://www.instagram.com/p/DgFsrRHPVtt/',
+          'https://www.instagram.com/p/Dfygs7qRh3j/',
+          'https://www.instagram.com/p/DgYNziRzgZp/'
+        ],
         shippingFee: 99,
         freeShippingAbove: 2500,
         codAdvance: 200,
@@ -2573,11 +2578,12 @@ ${addr}, ${city} - ${pin}${note ? `\nNote: ${note}` : ''}`;
         const reels = Array.isArray(STORE_CONFIG.instagramReels) ? STORE_CONFIG.instagramReels : [];
         if (reels.length) {
           grid.innerHTML = reels.map((raw) => {
-            const m = String(raw).match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
-            const code = m ? m[1] : String(raw).replace(/[^A-Za-z0-9_-]/g, '');
+            const m = String(raw).match(/instagram\.com\/(reel|p)\/([A-Za-z0-9_-]+)/);
+            const kind = m ? m[1] : 'p';
+            const code = m ? m[2] : String(raw).replace(/[^A-Za-z0-9_-]/g, '');
             return `
-              <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; min-height:480px;">
-                <iframe src="https://www.instagram.com/reel/${code}/embed/" style="width:100%; height:500px; border:0;" allowfullscreen loading="lazy" title="Never Labs Instagram Reel"></iframe>
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; min-height:520px;">
+                <iframe src="https://www.instagram.com/${kind}/${code}/embed/" style="width:100%; height:540px; border:0;" allowfullscreen loading="lazy" title="Never Labs Instagram Reel"></iframe>
               </div>`;
           }).join('');
           return;
