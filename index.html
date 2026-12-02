@@ -1241,6 +1241,23 @@
         </div>
       </div>
     </section>
+
+    <!-- INSTAGRAM REELS SHOWCASE -->
+    <section id="insta-reels" style="padding: 56px 0;">
+      <div class="container">
+        <div class="catalog-top" style="margin-bottom: 24px;">
+          <div>
+            <div class="eyebrow coral">@never_labs on Instagram</div>
+            <h2>Watch Our Robots in Action</h2>
+            <p>Fresh builds, desk-setup clips, and YETI Pro voice demos straight from our studio.</p>
+          </div>
+          <a href="https://www.instagram.com/never_labs/" target="_blank" rel="noopener" class="btn btn-coral btn-sm">
+            Follow @never_labs →
+          </a>
+        </div>
+        <div id="instaReelsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ====================================================================== -->
@@ -1391,8 +1408,8 @@
           <h4>Direct Communication</h4>
           <div class="footer-links">
             <a href="https://wa.me/917275046435" target="_blank" rel="noopener">WhatsApp: +91 72750 46435</a>
-            <a href="https://ig.me/m/gecko.14579018" target="_blank" rel="noopener">Instagram DM: @gecko.14579018</a>
-            <a href="https://www.instagram.com/gecko.14579018/" target="_blank" rel="noopener">Instagram Profile</a>
+            <a href="https://ig.me/m/never_labs" target="_blank" rel="noopener">Instagram DM: @never_labs</a>
+            <a href="https://www.instagram.com/never_labs/" target="_blank" rel="noopener">Instagram Profile</a>
             <a href="tel:+917275046435">Call: +91 72750 46435</a>
           </div>
         </div>
@@ -1407,7 +1424,7 @@
   <!-- FLOATING DM BAR -->
   <div class="floating-dm">
     <a class="fdm-wa" href="https://wa.me/917275046435?text=Hi%20Never%20Labs!%20I%20have%20a%20question%20about%20ordering." target="_blank" rel="noopener">WhatsApp</a>
-    <a class="fdm-ig" href="https://ig.me/m/gecko.14579018" target="_blank" rel="noopener">Instagram DM</a>
+    <a class="fdm-ig" href="https://ig.me/m/never_labs" target="_blank" rel="noopener">Instagram DM</a>
   </div>
 
   <!-- ====================================================================== -->
@@ -1579,7 +1596,7 @@
         <div class="receipt-box" id="confirmedReceipt"></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
           <a id="confirmWaBtn" href="https://wa.me/917275046435" target="_blank" rel="noopener" class="btn btn-teal">Send Order on WhatsApp</a>
-          <a id="confirmIgBtn" href="https://ig.me/m/gecko.14579018" target="_blank" rel="noopener" class="btn btn-coral">Send on Instagram DM</a>
+          <a id="confirmIgBtn" href="https://ig.me/m/never_labs" target="_blank" rel="noopener" class="btn btn-coral">Send on Instagram DM</a>
         </div>
         <div style="display:flex; gap:10px;">
           <button type="button" class="btn btn-outline" style="flex:1;" id="copyReceiptBtn">Copy Receipt</button>
@@ -1615,8 +1632,11 @@
         whatsappNumber: '917275046435', // Public Contact Us / Support WhatsApp (kept in footer & DM bar)
         orderWhatsappNumber: '917652048040', // Order confirmation WhatsApp (not shown in Contact Us)
         orderEmail: 'liveg6740@gmail.com', // Zero-backend automatic order email via FormSubmit.co
-        instagramHandle: 'gecko.14579018',
-        instagramDmUrl: 'https://ig.me/m/gecko.14579018',
+        instagramHandle: 'never_labs',
+        instagramDmUrl: 'https://ig.me/m/never_labs',
+        instagramProfileUrl: 'https://www.instagram.com/never_labs/',
+        // Paste public Instagram Reel URLs here (e.g. 'https://www.instagram.com/reel/Cxxxxxx/') to embed them live on the storefront
+        instagramReels: [],
         shippingFee: 99,
         freeShippingAbove: 2500,
         codAdvance: 200,
@@ -2547,10 +2567,53 @@ ${addr}, ${city} - ${pin}${note ? `\nNote: ${note}` : ''}`;
         requestAnimationFrame(renderOled);
       }
 
+      function renderInstaReels() {
+        const grid = document.getElementById('instaReelsGrid');
+        if (!grid) return;
+        const reels = Array.isArray(STORE_CONFIG.instagramReels) ? STORE_CONFIG.instagramReels : [];
+        if (reels.length) {
+          grid.innerHTML = reels.map((raw) => {
+            const m = String(raw).match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
+            const code = m ? m[1] : String(raw).replace(/[^A-Za-z0-9_-]/g, '');
+            return `
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; min-height:480px;">
+                <iframe src="https://www.instagram.com/reel/${code}/embed/" style="width:100%; height:500px; border:0;" allowfullscreen loading="lazy" title="Never Labs Instagram Reel"></iframe>
+              </div>`;
+          }).join('');
+          return;
+        }
+        grid.innerHTML = `
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column;">
+            <video controls playsinline preload="metadata" poster="./assets/yeti_pro_poster.jpg" style="width:100%; aspect-ratio:9/14; object-fit:cover; background:#0B1221;">
+              <source src="./assets/yeti_pro_demo.mp4" type="video/mp4" />
+            </video>
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="font-size:0.92rem;">YETI Pro Voice AI Reel</strong>
+                <div style="font-size:0.78rem; color:var(--ink-3);">@never_labs · Live Desk Test</div>
+              </div>
+              <a href="${STORE_CONFIG.instagramProfileUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Instagram ↗</a>
+            </div>
+          </div>
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column;">
+            <video controls playsinline preload="metadata" poster="./assets/yeti_hero.jpg" style="width:100%; aspect-ratio:9/14; object-fit:cover; background:#0B1221;">
+              <source src="./assets/yeti_commercial.mp4" type="video/mp4" />
+            </video>
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="font-size:0.92rem;">YETI Desk Companion Commercial</strong>
+                <div style="font-size:0.78rem; color:var(--ink-3);">@never_labs · 42 Moods &amp; OLED</div>
+              </div>
+              <a href="${STORE_CONFIG.instagramProfileUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Instagram ↗</a>
+            </div>
+          </div>`;
+      }
+
       /* INIT */
       renderShowcase('yeti');
       renderCatalog();
       renderCart();
+      renderInstaReels();
       requestAnimationFrame(renderOled);
     })();
   </script>
