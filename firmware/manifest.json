@@ -1,6 +1,6 @@
 ﻿{
     "version":  "1.0.0",
-    "date":  "2026-11-26",
+    "date":  "2026-11-27",
     "board":  "ESP32-C3",
     "notes":  "Yeti firmware and companion app release",
     "binUrl":  "./YETI_PRO_ESP32_C3.bin",
