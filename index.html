@@ -1065,7 +1065,7 @@
   <!-- ANNOUNCEMENT BAR -->
   <div class="announce-bar">
     <span class="announce-pill">New Drops</span>
-    <span>POKO Companion &amp; Astro V10 Chibi Astronaut now in catalog · Free Pan-India shipping on orders above ₹2,500 · Use code <strong>NEVER10</strong> for 10% off</span>
+    <span>POKO Companion &amp; Astro V10 Chibi Astronaut now in catalog · Flat ₹100 Pan-India shipping · Use code <strong>NEVER10</strong> for ₹50 off</span>
   </div>
 
   <!-- NAVBAR -->
@@ -1300,13 +1300,12 @@
 
         <div class="yeti-customizer-card">
           <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="mono" id="ycLabel" style="color: var(--ink-3);">YETI 0.96" CLASSIC</span>
+            <span class="mono" id="ycLabel" style="color: var(--ink-3);">YETI LITE</span>
             <span class="mono" id="ycPrice" style="color: var(--blue); font-weight: 700;">₹1,500</span>
           </div>
           <div class="seg-bar">
-            <button type="button" class="seg-btn active" data-ytier="std">0.96" · ₹1,500</button>
-            <button type="button" class="seg-btn" data-ytier="xl">1.3" · ₹2,000</button>
-            <button type="button" class="seg-btn" data-ytier="pro">Pro AI · ₹2,500</button>
+            <button type="button" class="seg-btn active" data-ytier="std">YETI Lite · ₹1,500</button>
+            <button type="button" class="seg-btn" data-ytier="pro">YETI Pro AI · ₹2,500</button>
           </div>
           <div class="yeti-shell" id="yetiShell" title="Tap YETI to pat">
             <div class="yeti-speech" id="yetiSpeech"><span id="yetiSpeechTxt">"Ask me anything about space!"</span></div>
@@ -1511,7 +1510,7 @@
           <span>Subtotal</span><span id="cartSubtotal">₹0</span>
         </div>
         <div id="cartDiscountRow" style="display:none; justify-content:space-between; font-size:0.86rem; color:var(--teal); font-weight:600; margin-bottom:4px;">
-          <span>Promo (NEVER10)</span><span id="cartDiscount">-₹0</span>
+          <span id="cartDiscountLabel">Promo (₹50 off)</span><span id="cartDiscount">-₹0</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:var(--ink-2); margin-bottom:10px;">
           <span>Pan-India Shipping</span><span id="cartShipping">₹0</span>
@@ -1584,6 +1583,9 @@
               UPI ID: <strong class="mono" id="upiIdDisplay" style="color:var(--ink);">7652048040@ibl</strong>
               <button type="button" class="btn btn-outline btn-sm" id="copyUpiBtn" style="padding:3px 9px; margin-left:6px; font-size:0.72rem;">Copy</button>
             </p>
+            <div style="background:#FEF3C7; border:1px solid #F59E0B; color:#92400E; border-radius:10px; padding:9px 12px; font-size:0.8rem; font-weight:600; margin-bottom:12px; line-height:1.4;">
+              Important: Please write your <strong>Full Name</strong> in the UPI payment note / remark before paying so we can match your order.
+            </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
               <a id="upiDeepLink" href="#" class="btn btn-teal btn-sm">Open UPI App (Mobile)</a>
             </div>
@@ -1660,10 +1662,9 @@
           'https://www.instagram.com/p/Dfygs7qRh3j/',
           'https://www.instagram.com/p/DgYNziRzgZp/'
         ],
-        shippingFee: 99,
-        freeShippingAbove: 2500,
+        shippingFee: 100,
         codAdvance: 200,
-        promoCodes: { NEVER10: 0.10 }
+        promoCodes: { NEVER10: 50, NEVER50: 50 }
       };
 
       const PRODUCTS = [
@@ -1685,8 +1686,7 @@
             { type: 'img', src: './assets/yeti_weather.jpg', label: 'Weather' }
           ],
           variants: [
-            { label: 'YETI 0.96" Classic', price: 1500 },
-            { label: 'YETI 1.3" Wide OLED', price: 2000 },
+            { label: 'YETI Lite', price: 1500 },
             { label: 'YETI Pro (AI LLM Voice)', price: 2500 }
           ],
           colors: ['Arctic White', 'Cobalt Blue', 'Coral Flame', 'Sakura Pink', 'Mint Teal', 'Matte Slate'],
@@ -1703,7 +1703,7 @@
           cat: 'companion',
           badge: 'New Drop',
           badgeClass: 'new',
-          basePrice: 2200,
+          basePrice: 2700,
           shortDesc: 'Palm-sized pebble-owlet companion with cordless LiPo battery, custom PCB, tool-free snap-fit shell, and dual USB-C.',
           fullDesc: 'Meet POKO — our compact 104 × 81 × 98 mm pebble-owlet desk robot. Engineered with a 100% tool-free multi-colour snap-fit shell, a custom 54×36 mm carrier PCB, built-in 300–500 mAh LiPo battery for cordless desk use, crown touch sensor, 1W rear speaker grille, and full-duplex I2S audio.',
           chips: ['Cordless LiPo', 'Custom PCB', 'Tool-Free Shell'],
@@ -1714,8 +1714,7 @@
             { type: 'img', src: './assets/poko_side.jpg', label: 'Side Profile' }
           ],
           variants: [
-            { label: 'POKO Standard (Cordless)', price: 2200 },
-            { label: 'POKO Voice AI Edition', price: 2700 }
+            { label: 'POKO Complete (Voice AI & Cordless)', price: 2700 }
           ],
           colors: ['Sage & Warm Stone', 'Arctic White & Slate', 'Cobalt & Ice'],
           specs: [
@@ -1731,7 +1730,7 @@
           cat: 'companion creative',
           badge: 'New · 4-Color',
           badgeClass: 'new',
-          basePrice: 2400,
+          basePrice: 2200,
           shortDesc: 'Collectible 4-colour 3D-printed chibi astronaut desk bot housing an ESP32-S3 SuperMini and 1.28" round visor display.',
           fullDesc: 'Astro V10 pairs a crisp 1.28-inch circular visor display with a 4-colour multi-material print (Matte White, Matte Black, Space Silver Grey, and NASA Orange). Built with serviceable M3×10 mm rear screws, flush chamfered USB-C port, and a sealed dust-proof base.',
           chips: ['1.28" Round Screen', 'ESP32-S3', '4-Color Print'],
@@ -1741,8 +1740,7 @@
             { type: 'img', src: './assets/astro_v10_angle.jpg', label: 'Rear Backpack & Screws' }
           ],
           variants: [
-            { label: 'Complete Assembled (ESP32-S3 + 1.28")', price: 2400 },
-            { label: '4-Color 3D Shell Kit Only (No Electronics)', price: 899 }
+            { label: 'Complete Assembled (ESP32-S3 + 1.28")', price: 2200 }
           ],
           colors: ['NASA Classic (White/Black/Silver/Orange)', 'Stealth Orbit (Black/Silver)'],
           specs: [
@@ -1758,18 +1756,17 @@
           cat: 'stem',
           badge: 'Kids STEM',
           badgeClass: 'stem',
-          basePrice: 1600,
-          shortDesc: 'Bipedal walking & dancing STEM robot in our multi-colour Minion Edition or Classic shell, controlled from a phone.',
-          fullDesc: 'A playful bipedal walking robot built to introduce kids and beginners to robotics and coding. Walks, dances, dodges obstacles using ultrasonic eyes, and now comes in a custom multi-colour 3D-printed Minion Edition shell.',
-          chips: ['Walks & Dances', 'Mobile App', 'Minion Shell'],
+          basePrice: 1700,
+          shortDesc: 'Complete bipedal walking & dancing STEM robot in our multi-colour Minion Edition, controlled from a phone.',
+          fullDesc: 'A playful bipedal walking robot built to introduce kids and beginners to robotics and coding. Walks, dances, dodges obstacles using ultrasonic eyes, and comes fully assembled in our multi-colour Minion Edition.',
+          chips: ['Walks & Dances', 'Mobile App', 'Minion Edition'],
           media: [
             { type: 'img', src: './assets/otto_minion.jpg', label: 'Minion Edition' },
             { type: 'img', src: './assets/otto_minion_3d.jpg', label: '3MF Multi-Color' },
             { type: 'img', src: './assets/otto_robot.jpg', label: 'Classic Shell' }
           ],
           variants: [
-            { label: 'Minion Edition (Multi-Color)', price: 1600 },
-            { label: 'Classic Otto Shell', price: 1600 }
+            { label: 'Minion Edition (Complete Assembled)', price: 1700 }
           ],
           colors: ['Minion Yellow & Denim', 'Classic Mint & White'],
           specs: [
@@ -2014,7 +2011,7 @@
           more.innerHTML = `
             <span class="eyebrow" style="margin-bottom:0;">More on the Workbench</span>
             <h3 style="font-size:1.3rem;">Custom 3D Builds &amp; Upcoming Drops</h3>
-            <p style="font-size:0.86rem; color:var(--ink-2);">We're constantly shipping new desk robots and STEM kits. Want a custom filament colour, school workshop batch, or a custom shell?</p>
+            <p style="font-size:0.86rem; color:var(--ink-2);">We're constantly shipping new desk robots and STEM kits. Want a custom filament colour, school workshop batch, or a custom robot build?</p>
             <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi Never Labs! I have a custom robot / colour request.')}" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Request on WhatsApp →</a>
           `;
           grid.appendChild(more);
@@ -2155,9 +2152,9 @@
 
       function calcTotals() {
         const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-        const discount = activePromo ? Math.round(subtotal * STORE_CONFIG.promoCodes[activePromo]) : 0;
+        const discount = activePromo ? Math.min(subtotal, STORE_CONFIG.promoCodes[activePromo]) : 0;
         const afterDisc = Math.max(0, subtotal - discount);
-        const shipping = afterDisc === 0 ? 0 : (afterDisc >= STORE_CONFIG.freeShippingAbove ? 0 : STORE_CONFIG.shippingFee);
+        const shipping = afterDisc === 0 ? 0 : STORE_CONFIG.shippingFee;
         return { subtotal, discount, shipping, total: afterDisc + shipping };
       }
 
@@ -2180,12 +2177,9 @@
           const eb = document.getElementById('emptyShopBtn');
           if (eb) eb.addEventListener('click', () => { document.getElementById('cartOverlay').classList.remove('open'); setView('store', 'catalog'); });
         } else {
-          const rem = Math.max(0, STORE_CONFIG.freeShippingAbove - (t.subtotal - t.discount));
-          const pct = Math.min(100, Math.round(((t.subtotal - t.discount) / STORE_CONFIG.freeShippingAbove) * 100));
           let html = `
             <div class="ship-progress">
-              ${rem === 0 ? 'Unlocked Free Pan-India Shipping!' : `Add ${fmtINR(rem)} more for Free Pan-India Shipping`}
-              <div class="ship-bar"><div class="ship-fill" style="width:${pct}%"></div></div>
+              Flat ${fmtINR(STORE_CONFIG.shippingFee)} Pan-India Shipping · Use code <strong>NEVER10</strong> for ₹50 off
             </div>
           `;
           cart.forEach((item, idx) => {
@@ -2227,6 +2221,7 @@
 
         document.getElementById('cartSubtotal').textContent = fmtINR(t.subtotal);
         document.getElementById('cartDiscountRow').style.display = t.discount > 0 ? 'flex' : 'none';
+        if (activePromo) document.getElementById('cartDiscountLabel').textContent = `Promo (${activePromo})`;
         document.getElementById('cartDiscount').textContent = '-' + fmtINR(t.discount);
         document.getElementById('cartShipping').textContent = t.shipping === 0 ? 'FREE' : fmtINR(t.shipping);
         document.getElementById('cartTotal').textContent = fmtINR(t.total);
@@ -2243,7 +2238,7 @@
         if (STORE_CONFIG.promoCodes[code]) {
           activePromo = code;
           renderCart();
-          showToast(`Promo ${code} applied (10% off)!`);
+          showToast(`Promo ${code} applied (₹${STORE_CONFIG.promoCodes[code]} off)!`);
         } else {
           showToast('Invalid code — try NEVER10');
         }
@@ -2251,12 +2246,12 @@
 
       document.getElementById('heroQuickProBtn').addEventListener('click', () => {
         const yeti = PRODUCTS.find((p) => p.id === 'yeti');
-        addToCart(yeti, yeti.variants[2], 'Arctic White', false);
+        addToCart(yeti, yeti.variants[1], 'Arctic White', false);
         openCheckout();
       });
       document.getElementById('demoAddProBtn').addEventListener('click', () => {
         const yeti = PRODUCTS.find((p) => p.id === 'yeti');
-        addToCart(yeti, yeti.variants[2], 'Arctic White', true);
+        addToCart(yeti, yeti.variants[1], 'Arctic White', true);
       });
 
       /* =====================================================================
@@ -2311,7 +2306,9 @@
         document.getElementById('waPayPanel').style.display = checkoutPayMode === 'wa' ? 'block' : 'none';
 
         if (showQr) {
-          const uri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.brandName)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent('Never Labs Order')}`;
+          const custName = (document.getElementById('coName').value || '').trim();
+          const upiNote = custName ? `Never Labs - ${custName}` : 'Never Labs Order - Write Your Name';
+          const uri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.brandName)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent(upiNote)}`;
           document.getElementById('upiDeepLink').href = uri;
           drawUpiQr(uri);
         }
@@ -2501,9 +2498,8 @@ ${addr}, ${city} - ${pin}${note ? `\nNote: ${note}` : ''}`;
           btn.classList.add('active');
           const shell = document.getElementById('yetiShell');
           const speech = document.getElementById('yetiSpeech');
-          if (t === 'std') { yTierIdx = 0; document.getElementById('ycLabel').textContent = 'YETI 0.96" CLASSIC'; document.getElementById('ycPrice').textContent = '₹1,500'; shell.classList.remove('wide'); speech.classList.remove('visible'); setYMood('HAPPY'); }
-          else if (t === 'xl') { yTierIdx = 1; document.getElementById('ycLabel').textContent = 'YETI 1.3" WIDE'; document.getElementById('ycPrice').textContent = '₹2,000'; shell.classList.add('wide'); speech.classList.remove('visible'); setYMood('HAPPY'); }
-          else { yTierIdx = 2; document.getElementById('ycLabel').textContent = 'YETI PRO · AI VOICE'; document.getElementById('ycPrice').textContent = '₹2,500'; shell.classList.add('wide'); speech.classList.add('visible'); setYMood('VOICE'); }
+          if (t === 'std') { yTierIdx = 0; document.getElementById('ycLabel').textContent = 'YETI LITE'; document.getElementById('ycPrice').textContent = '₹1,500'; shell.classList.remove('wide'); speech.classList.remove('visible'); setYMood('HAPPY'); }
+          else { yTierIdx = 1; document.getElementById('ycLabel').textContent = 'YETI PRO · AI VOICE'; document.getElementById('ycPrice').textContent = '₹2,500'; shell.classList.add('wide'); speech.classList.add('visible'); setYMood('VOICE'); }
         });
       });
 
@@ -2541,7 +2537,7 @@ ${addr}, ${city} - ${pin}${note ? `\nNote: ${note}` : ''}`;
       });
       document.getElementById('yetiPageAddProBtn').addEventListener('click', () => {
         const yeti = PRODUCTS.find((p) => p.id === 'yeti');
-        addToCart(yeti, yeti.variants[2], yColor, true);
+        addToCart(yeti, yeti.variants[1], yColor, true);
       });
       document.getElementById('yetiPagePreviewProBtn').addEventListener('click', () => {
         const b = document.querySelector('[data-ytier="pro"]');
