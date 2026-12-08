@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
       --bg: #F4F7FB;
@@ -563,8 +563,8 @@
       gap: 12px;
     }
 
-    /* ---------------- ZERO-API CHECKOUT EXPLAINER ---------------- */
-    .zero-api-grid {
+    /* ---------------- RAZORPAY CHECKOUT EXPLAINER ---------------- */
+    .how-checkout-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
@@ -930,39 +930,36 @@
     }
     .field input:focus, .field textarea:focus { border-color: var(--blue); background: #FFFFFF; }
 
-    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .pay-card {
-      padding: 14px 12px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .pay-card.active { border-color: var(--blue); background: var(--blue-soft); }
-    .pay-card strong { display: block; font-size: 0.86rem; color: var(--ink); margin-bottom: 3px; }
-    .pay-card span { font-size: 0.74rem; color: var(--ink-2); }
-
-    .upi-box {
+    .pay-summary-box {
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 20px;
-      align-items: center;
+      padding: 18px 20px;
       margin-bottom: 16px;
     }
-    .qr-wrap {
-      background: #FFFFFF;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      text-align: center;
+    .pay-build-banner {
+      background: #EFF6FF;
+      border: 1px solid #93C5FD;
+      color: #1E3A8A;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-top: 12px;
     }
-    .qr-wrap canvas { margin: 0 auto; width: 152px; height: 152px; }
+    .pay-error-box {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
 
     .receipt-box {
       background: var(--bg);
@@ -1021,7 +1018,7 @@
     @media (max-width: 980px) {
       .hero-grid, .demo-grid, .pdp-modal, .footer-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
-      .zero-api-grid, .pay-methods { grid-template-columns: 1fr; }
+      .how-checkout-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links, .brand-badge, .orders-btn { display: none; }
       .mobile-toggle { display: inline-flex; }
@@ -1042,7 +1039,7 @@
       .hero-showcase { padding: 14px; }
       .showcase-tabs { gap: 6px; }
       .sc-tab { flex: 1 1 calc(50% - 6px); text-align: center; padding: 8px 6px; font-size: 0.78rem; }
-      .product-grid, .trust-strip, .form-grid, .upi-box, .spec-grid { grid-template-columns: 1fr; }
+      .product-grid, .trust-strip, .form-grid, .spec-grid { grid-template-columns: 1fr; }
       .nav-tabs { display: none; }
       .catalog-top { gap: 12px; }
       .filter-bar { gap: 6px; }
@@ -1092,7 +1089,7 @@
       <nav class="nav-links">
         <a href="#catalog" id="navCatalogLink">Catalog</a>
         <a href="#yeti-pro-demo" id="navDemoLink">YETI Pro Demo</a>
-        <a href="#zero-api-pay" id="navPayLink">How Checkout Works</a>
+        <a href="#how-checkout" id="navPayLink">How Ordering Works</a>
       </nav>
 
       <div class="nav-actions">
@@ -1109,7 +1106,7 @@
       <button type="button" id="mStoreBtn">Shop All Robots (7)</button>
       <button type="button" id="mYetiBtn">YETI Flagship &amp; Customizer</button>
       <button type="button" id="mOrdersBtn">My Saved Orders</button>
-      <a href="#zero-api-pay" id="mPayLink">How Zero-API UPI Checkout Works</a>
+      <a href="#how-checkout" id="mPayLink">How Checkout &amp; Build Works</a>
     </div>
   </header>
 
@@ -1125,7 +1122,7 @@
           <div class="eyebrow">Never Labs Hardware Store · Made to Order in India</div>
           <h1>Expressive <span class="accent">AI Robots</span> &amp; <span class="accent-coral">STEM Kits</span> Built to Live on Your Desk.</h1>
           <p class="hero-lead">
-            Add your favourite robots to the bag, pick your edition and 3D-print filament colour, and check out in 30 seconds with instant zero-fee UPI QR or WhatsApp confirmation.
+            Add your favourite robots to the bag, pick your edition and 3D-print filament colour, and pay securely with Razorpay (UPI, cards, wallets &amp; netbanking) — once you pay, your order is placed and we immediately start making your robot.
           </p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-blue">Shop All 7 Robots</a>
@@ -1230,17 +1227,17 @@
       </div>
     </section>
 
-    <!-- HOW ZERO-API E-COMMERCE CHECKOUT WORKS -->
-    <section id="zero-api-pay" class="section-white">
+    <!-- HOW RAZORPAY CHECKOUT & BUILD-ON-PAYMENT WORKS -->
+    <section id="how-checkout" class="section-white">
       <div class="container">
         <div class="catalog-top">
           <div>
-            <div class="eyebrow teal">Zero-Gateway Direct Checkout</div>
-            <h2>Simple, Safe Ordering — No Signup Required</h2>
-            <p>Shop like any full e-commerce store and pay directly via UPI or confirm on WhatsApp with zero extra gateway markup.</p>
+            <div class="eyebrow teal">Razorpay Secure Checkout · Made to Order</div>
+            <h2>How Ordering &amp; Robot Building Works</h2>
+            <p>Your order is placed only after payment completes via Razorpay — as soon as your payment is verified, we start making your robot.</p>
           </div>
         </div>
-        <div class="zero-api-grid">
+        <div class="how-checkout-grid">
           <div class="z-card">
             <div class="z-num" style="background: var(--blue-soft); color: var(--blue);">01</div>
             <h3>Build Your Bag</h3>
@@ -1248,13 +1245,13 @@
           </div>
           <div class="z-card">
             <div class="z-num" style="background: var(--teal-soft); color: var(--teal);">02</div>
-            <h3>Scan Dynamic UPI QR or Book COD</h3>
-            <p>At checkout, our store generates a live UPI QR for your exact order total (or a ₹200 COD booking advance) — works with GPay, PhonePe &amp; Paytm.</p>
+            <h3>Pay Securely via Razorpay</h3>
+            <p>Enter your shipping address and pay with UPI (GPay, PhonePe, Paytm), Debit/Credit Card, Wallet, or Netbanking inside Razorpay's encrypted modal.</p>
           </div>
           <div class="z-card">
             <div class="z-num" style="background: var(--coral-soft); color: var(--coral);">03</div>
-            <h3>Instant Invoice &amp; WhatsApp Dispatch</h3>
-            <p>You get an official Order ID (`NL-XXXX`) and a 1-tap WhatsApp/Instagram confirmation so we print, test, and ship right to your door.</p>
+            <h3>Order Placed → We Start Making Your Robot</h3>
+            <p>Once payment is verified, your order is officially placed with Order ID (`NL-XXXX`) and Never Labs starts 3D-printing, assembling, and bench-testing your robot for dispatch.</p>
           </div>
         </div>
       </div>
@@ -1418,7 +1415,7 @@
           <div class="footer-links">
             <a href="#catalog" id="footCatLink">All 7 Products</a>
             <a href="#yeti-pro-demo" id="footDemoLink">YETI Pro Voice Demo</a>
-            <a href="#zero-api-pay" id="footPayLink">Zero-API UPI Checkout</a>
+            <a href="#how-checkout" id="footPayLink">Razorpay Checkout</a>
           </div>
         </div>
         <div class="footer-col">
@@ -1433,7 +1430,7 @@
       </div>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.78rem; color:#64748B;">
         <span>© 2026 Never Labs · Pan-India Shipping</span>
-        <span>Direct UPI QR · WhatsApp &amp; Instagram DM Support</span>
+        <span>Razorpay Secure Checkout · WhatsApp &amp; Instagram DM Support</span>
       </div>
     </div>
   </footer>
@@ -1524,18 +1521,18 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- 3-STEP ZERO-API CHECKOUT MODAL                                         -->
+  <!-- 3-STEP RAZORPAY CHECKOUT MODAL                                         -->
   <!-- ====================================================================== -->
   <div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true">
     <div class="checkout-modal">
       <button type="button" class="close-x" id="checkoutCloseBtn" aria-label="Close">✕</button>
-      <div class="eyebrow teal" style="margin-bottom:10px;">Never Labs Direct Checkout · 0% Gateway Fee</div>
+      <div class="eyebrow teal" style="margin-bottom:10px;">Never Labs Secure Checkout · Powered by Razorpay</div>
       <h2 style="font-size:1.55rem; margin-bottom:14px;">Complete Your Order</h2>
 
       <div class="step-indicator">
         <div class="step-pill active" id="stPill1">1. Shipping</div>
-        <div class="step-pill" id="stPill2">2. Payment (No API)</div>
-        <div class="step-pill" id="stPill3">3. Confirmed</div>
+        <div class="step-pill" id="stPill2">2. Razorpay Payment</div>
+        <div class="step-pill" id="stPill3">3. Paid &amp; Building</div>
       </div>
 
       <!-- STEP 1: SHIPPING -->
@@ -1543,6 +1540,7 @@
         <div class="form-grid" style="margin-bottom:16px;">
           <div class="field"><label for="coName">Full Name *</label><input id="coName" type="text" placeholder="e.g. Rohan Verma" /></div>
           <div class="field"><label for="coPhone">Mobile / WhatsApp *</label><input id="coPhone" type="tel" placeholder="10-digit number" /></div>
+          <div class="field full"><label for="coEmail">Email Address (Optional — for payment receipt)</label><input id="coEmail" type="email" placeholder="e.g. rohan@example.com" /></div>
           <div class="field full"><label for="coAddress">Street Address &amp; Landmark *</label><input id="coAddress" type="text" placeholder="House/Flat no., Street, Area" /></div>
           <div class="field"><label for="coCity">City *</label><input id="coCity" type="text" placeholder="e.g. Bengaluru" /></div>
           <div class="field"><label for="coPin">PIN Code *</label><input id="coPin" type="text" placeholder="6-digit PIN" /></div>
@@ -1554,64 +1552,33 @@
         </div>
       </div>
 
-      <!-- STEP 2: ZERO-API PAYMENT OPTIONS -->
+      <!-- STEP 2: RAZORPAY STANDARD CHECKOUT -->
       <div id="coStep2" style="display:none;">
-        <div class="pay-methods">
-          <button type="button" class="pay-card active" data-pm="upi">
-            <strong>Direct UPI QR</strong>
-            <span>Scan &amp; pay ₹<span id="pmUpiAmt">0</span> · 0% fee</span>
-          </button>
-          <button type="button" class="pay-card" data-pm="cod">
-            <strong>COD Booking</strong>
-            <span>Pay ₹200 now, rest on delivery</span>
-          </button>
-          <button type="button" class="pay-card" data-pm="wa">
-            <strong>Pay on WhatsApp</strong>
-            <span>Confirm in chat first</span>
-          </button>
-        </div>
-
-        <div id="upiPayPanel" class="upi-box">
-          <div class="qr-wrap">
-            <canvas id="upiQrCanvas" width="160" height="160"></canvas>
-            <div style="font-size:0.7rem; color:var(--ink-3); margin-top:6px;">Scan with GPay / PhonePe / Paytm</div>
+        <div class="pay-summary-box">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--teal); text-transform:uppercase;">Razorpay Standard Checkout</div>
+          <h3 style="font-size:1.22rem; margin:4px 0 10px;">Pay <span id="rzpPayAmountLabel">₹0</span> to Place Order</h3>
+          <div id="rzpSummaryLines" style="font-size:0.84rem; color:var(--ink-2); display:flex; flex-direction:column; gap:4px; margin-bottom:10px;"></div>
+          <div style="font-size:0.78rem; color:var(--ink-3);">
+            Supports UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, Wallets &amp; Netbanking via encrypted Razorpay modal.
           </div>
-          <div>
-            <div style="font-size:0.74rem; font-weight:700; color:var(--teal); text-transform:uppercase;">Zero-API Instant UPI</div>
-            <h3 style="font-size:1.18rem; margin:4px 0 6px;">Pay <span id="upiPayAmountLabel">₹0</span> to Never Labs</h3>
-            <p style="font-size:0.82rem; color:var(--ink-2); margin-bottom:10px;">
-              UPI ID: <strong class="mono" id="upiIdDisplay" style="color:var(--ink);">7652048040@ibl</strong>
-              <button type="button" class="btn btn-outline btn-sm" id="copyUpiBtn" style="padding:3px 9px; margin-left:6px; font-size:0.72rem;">Copy</button>
-            </p>
-            <div style="background:#FEF3C7; border:1px solid #F59E0B; color:#92400E; border-radius:10px; padding:9px 12px; font-size:0.8rem; font-weight:600; margin-bottom:12px; line-height:1.4;">
-              Important: Please write your <strong>Full Name</strong> in the UPI payment note / remark before paying so we can match your order.
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <a id="upiDeepLink" href="#" class="btn btn-teal btn-sm">Open UPI App (Mobile)</a>
-            </div>
-            <div class="field">
-              <label for="coUtr">12-Digit UPI UTR / Transaction Ref (Optional — or send screenshot on WhatsApp)</label>
-              <input id="coUtr" type="text" placeholder="e.g. 432819045612" />
-            </div>
+          <div class="pay-build-banner">
+            Made to Order: Your order is placed once you pay — as soon as your payment is verified, Never Labs starts 3D-printing, assembling, and bench-testing your robot!
           </div>
         </div>
 
-        <div id="waPayPanel" style="display:none; background:var(--blue-soft); border:1px solid #BFDBFE; border-radius:14px; padding:16px; margin-bottom:16px; font-size:0.86rem; color:var(--ink-2);">
-          <strong style="color:var(--blue); display:block; margin-bottom:4px;">No upfront payment needed right now</strong>
-          We'll generate your Order ID and open WhatsApp / Instagram DM with your full itemized cart and shipping address. Pay via UPI only after we confirm your build slot!
-        </div>
+        <div id="coPayError" class="pay-error-box" role="alert"></div>
 
         <div style="display:flex; justify-content:space-between; gap:10px;">
           <button type="button" class="btn btn-outline" id="backToStep1Btn">← Back</button>
-          <button type="button" class="btn btn-coral" id="placeOrderBtn">Confirm &amp; Place Order ✓</button>
+          <button type="button" class="btn btn-coral" id="payRazorpayBtn">Pay with Razorpay →</button>
         </div>
       </div>
 
-      <!-- STEP 3: ORDER CONFIRMED -->
+      <!-- STEP 3: PAYMENT VERIFIED & ORDER PLACED -->
       <div id="coStep3" style="display:none;">
         <div style="background:var(--teal-soft); border:1px solid #99F6E4; border-radius:14px; padding:14px 16px; margin-bottom:14px;">
-          <strong style="color:var(--teal); font-size:1rem;">Order Created! ID: <span id="confirmedOrderId" class="mono">NL-000000</span></strong>
-          <p id="orderSubmitStatus" style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Tap below to send your confirmed invoice to Never Labs on WhatsApp (or copy for Instagram DM) so we can start printing &amp; dispatch.</p>
+          <strong style="color:var(--teal); font-size:1rem;">Payment Verified &amp; Order Placed! ID: <span id="confirmedOrderId" class="mono">NL-000000</span></strong>
+          <p id="orderSubmitStatus" style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Payment verified! Never Labs has started making your robot and will notify you on WhatsApp/Email when it ships.</p>
         </div>
         <div class="receipt-box" id="confirmedReceipt"></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
@@ -1639,19 +1606,25 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ====================================================================== -->
-  <!-- STORE ENGINE & ZERO-API CHECKOUT SCRIPT                                -->
+  <!-- STORE ENGINE & RAZORPAY CHECKOUT SCRIPT                                -->
   <!-- ====================================================================== -->
   <script>
     (function () {
       /* =====================================================================
-         STORE CONFIG — Update your UPI ID, WhatsApp, or add new products here
+         STORE CONFIG — Backend URL, WhatsApp, or add new products here
          ===================================================================== */
       const STORE_CONFIG = {
         brandName: 'Never Labs',
-        upiId: '7652048040@ibl', // Direct UPI ID for QR & deep links
+        backendApiBase: (function () {
+          const qp = new URLSearchParams(window.location.search).get('api');
+          if (qp) return qp.replace(/\/+$/, '');
+          const h = window.location.hostname;
+          if (!h || h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:8000';
+          return 'https://yeyu-mgjc.onrender.com';
+        })(),
         whatsappNumber: '917275046435', // Public Contact Us / Support WhatsApp (kept in footer & DM bar)
         orderWhatsappNumber: '917652048040', // Order confirmation WhatsApp (not shown in Contact Us)
-        orderEmail: 'liveg6740@gmail.com', // Zero-backend automatic order email via FormSubmit.co
+        orderEmail: 'liveg6740@gmail.com', // Order notification copy email via FormSubmit.co
         instagramHandle: 'never_labs',
         instagramDmUrl: 'https://ig.me/m/never_labs',
         instagramProfileUrl: 'https://www.instagram.com/never_labs/',
@@ -1663,7 +1636,6 @@
           'https://www.instagram.com/p/DgYNziRzgZp/'
         ],
         shippingFee: 100,
-        codAdvance: 200,
         promoCodes: { NEVER10: 50, NEVER50: 50 }
       };
 
@@ -1853,7 +1825,6 @@
       let activeCat = 'all';
       let activeShowcaseId = 'yeti';
       let pdpState = { product: null, variantIdx: 0, colorIdx: 0 };
-      let checkoutPayMode = 'upi';
       let lastOrderRecord = null;
       let toastTimer = null;
 
@@ -1927,8 +1898,8 @@
       });
 
       [
-        ['navCatalogLink', 'catalog'], ['navDemoLink', 'yeti-pro-demo'], ['navPayLink', 'zero-api-pay'],
-        ['mPayLink', 'zero-api-pay'], ['footCatLink', 'catalog'], ['footDemoLink', 'yeti-pro-demo'], ['footPayLink', 'zero-api-pay']
+        ['navCatalogLink', 'catalog'], ['navDemoLink', 'yeti-pro-demo'], ['navPayLink', 'how-checkout'],
+        ['mPayLink', 'how-checkout'], ['footCatLink', 'catalog'], ['footDemoLink', 'yeti-pro-demo'], ['footPayLink', 'how-checkout']
       ].forEach(([id, target]) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', (e) => { e.preventDefault(); setView('store', target); });
@@ -2255,7 +2226,7 @@
       });
 
       /* =====================================================================
-         3-STEP ZERO-API CHECKOUT & DYNAMIC UPI QR GENERATOR
+         3-STEP RAZORPAY CHECKOUT & PAYMENT VERIFICATION
          ===================================================================== */
       function setCheckoutStep(step) {
         [1, 2, 3].forEach((n) => {
@@ -2266,52 +2237,29 @@
         });
       }
 
-      function drawUpiQr(upiUri) {
-        const canvas = document.getElementById('upiQrCanvas');
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        if (typeof window.qrcode === 'function') {
-          const qr = window.qrcode(0, 'M');
-          qr.addData(upiUri);
-          qr.make();
-          const count = qr.getModuleCount();
-          const cell = Math.floor(148 / count);
-          const offset = Math.floor((canvas.width - cell * count) / 2);
-          ctx.fillStyle = '#0B1221';
-          for (let r = 0; r < count; r++) {
-            for (let c = 0; c < count; c++) {
-              if (qr.isDark(r, c)) {
-                ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-              }
-            }
-          }
-        } else {
-          ctx.fillStyle = '#0B1221';
-          ctx.font = '12px monospace';
-          ctx.fillText('UPI QR Ready', 34, 84);
+      function showPayError(msg) {
+        const box = document.getElementById('coPayError');
+        if (!box) return;
+        if (!msg) {
+          box.textContent = '';
+          box.style.display = 'none';
+          return;
         }
+        box.textContent = msg;
+        box.style.display = 'block';
       }
 
       function updatePaymentPanel() {
         const t = calcTotals();
-        const payAmt = checkoutPayMode === 'cod' ? Math.min(STORE_CONFIG.codAdvance, t.total) : t.total;
-        document.getElementById('pmUpiAmt').textContent = t.total.toLocaleString('en-IN');
-        document.getElementById('upiIdDisplay').textContent = STORE_CONFIG.upiId;
-        document.getElementById('upiPayAmountLabel').textContent = fmtINR(payAmt) + (checkoutPayMode === 'cod' ? ' (COD Advance)' : '');
-
-        const showQr = checkoutPayMode === 'upi' || checkoutPayMode === 'cod';
-        document.getElementById('upiPayPanel').style.display = showQr ? 'grid' : 'none';
-        document.getElementById('waPayPanel').style.display = checkoutPayMode === 'wa' ? 'block' : 'none';
-
-        if (showQr) {
-          const custName = (document.getElementById('coName').value || '').trim();
-          const upiNote = custName ? `Never Labs - ${custName}` : 'Never Labs Order - Write Your Name';
-          const uri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.brandName)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent(upiNote)}`;
-          document.getElementById('upiDeepLink').href = uri;
-          drawUpiQr(uri);
-        }
+        showPayError('');
+        document.getElementById('rzpPayAmountLabel').textContent = fmtINR(t.total);
+        document.getElementById('payRazorpayBtn').textContent = `Pay ${fmtINR(t.total)} with Razorpay →`;
+        const lines = cart.map((i) => `<div>• ${i.qty}× ${i.name} (${i.variant}, ${i.color}) — <strong>${fmtINR(i.price * i.qty)}</strong></div>`).join('');
+        const extra = `
+          <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:6px;">
+            Subtotal: ${fmtINR(t.subtotal)}${t.discount ? ` · Promo (${activePromo}): -${fmtINR(t.discount)}` : ''} · Shipping: ${t.shipping === 0 ? 'FREE' : fmtINR(t.shipping)}
+          </div>`;
+        document.getElementById('rzpSummaryLines').innerHTML = lines + extra;
       }
 
       function openCheckout() {
@@ -2322,6 +2270,7 @@
         document.getElementById('cartOverlay').classList.remove('open');
         const t = calcTotals();
         document.getElementById('coStep1Total').textContent = fmtINR(t.total);
+        showPayError('');
         setCheckoutStep(1);
         document.getElementById('checkoutOverlay').classList.add('open');
       }
@@ -2344,107 +2293,197 @@
         setCheckoutStep(2);
       });
 
-      document.getElementById('backToStep1Btn').addEventListener('click', () => setCheckoutStep(1));
-
-      document.querySelectorAll('.pay-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          checkoutPayMode = card.getAttribute('data-pm');
-          document.querySelectorAll('.pay-card').forEach((c) => c.classList.remove('active'));
-          card.classList.add('active');
-          updatePaymentPanel();
-        });
+      document.getElementById('backToStep1Btn').addEventListener('click', () => {
+        showPayError('');
+        setCheckoutStep(1);
       });
 
-      document.getElementById('copyUpiBtn').addEventListener('click', () => {
-        copyText(STORE_CONFIG.upiId, 'UPI ID copied!');
-      });
-
-      document.getElementById('placeOrderBtn').addEventListener('click', async () => {
-        const placeBtn = document.getElementById('placeOrderBtn');
-        const origText = placeBtn.textContent;
-        placeBtn.disabled = true;
-        placeBtn.textContent = 'Submitting Order...';
-
-        const orderId = 'NL-' + String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('payRazorpayBtn').addEventListener('click', async () => {
+        const payBtn = document.getElementById('payRazorpayBtn');
         const t = calcTotals();
+        const amountPaise = Math.round(t.total * 100);
+        if (amountPaise < 100) {
+          showPayError('Minimum order amount is ₹1 (100 paise).');
+          return;
+        }
+        if (typeof window.Razorpay !== 'function') {
+          showPayError('Razorpay checkout script failed to load. Please refresh and try again.');
+          return;
+        }
+
+        showPayError('');
+        payBtn.disabled = true;
+        payBtn.textContent = 'Creating Razorpay Order...';
+
+        const merchantOrderId = 'NL-' + String(Math.floor(100000 + Math.random() * 900000));
         const name = document.getElementById('coName').value.trim();
         const phone = document.getElementById('coPhone').value.trim();
+        const email = document.getElementById('coEmail').value.trim();
         const addr = document.getElementById('coAddress').value.trim();
         const city = document.getElementById('coCity').value.trim();
         const pin = document.getElementById('coPin').value.trim();
         const note = document.getElementById('coNote').value.trim();
-        const utr = document.getElementById('coUtr').value.trim();
+        const fullAddress = `${addr}, ${city} - ${pin}`;
 
-        const modeLabel = checkoutPayMode === 'upi'
-          ? `Direct UPI (${utr ? 'UTR: ' + utr : 'Screenshot in chat'})`
-          : checkoutPayMode === 'cod'
-            ? `COD Booking (₹${STORE_CONFIG.codAdvance} UPI Advance${utr ? ' · UTR: ' + utr : ''}, Balance ${fmtINR(Math.max(0, t.total - STORE_CONFIG.codAdvance))} on delivery)`
-            : 'Pay After WhatsApp / IG Confirmation';
+        let orderData;
+        try {
+          const createRes = await fetch(`${STORE_CONFIG.backendApiBase}/api/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              amount: amountPaise,
+              currency: 'INR',
+              receipt: merchantOrderId,
+              customer_name: name,
+              customer_phone: phone,
+              customer_email: email,
+              shipping_address: fullAddress,
+              items: cart.map((i) => ({ id: i.id, name: i.name, variant: i.variant, color: i.color, qty: i.qty, price: i.price })),
+              note
+            })
+          });
+          orderData = await createRes.json().catch(() => ({}));
+          if (!createRes.ok || !orderData.order_id || !orderData.key_id) {
+            throw new Error(orderData.detail || `Could not create Razorpay order (HTTP ${createRes.status}).`);
+          }
+        } catch (err) {
+          showPayError(err.message || 'Unable to connect to payment server. Please check your connection and try again.');
+          payBtn.disabled = false;
+          payBtn.textContent = `Pay ${fmtINR(t.total)} with Razorpay →`;
+          return;
+        }
 
-        const itemLines = cart.map((i) => `- ${i.qty}× ${i.name} (${i.variant}, ${i.color}) = ${fmtINR(i.price * i.qty)}`).join('\n');
-        const receipt =
-`NEVER LABS ORDER #${orderId}
+        const resetBtn = () => {
+          payBtn.disabled = false;
+          payBtn.textContent = `Pay ${fmtINR(t.total)} with Razorpay →`;
+        };
+
+        const rzp = new window.Razorpay({
+          key: orderData.key_id,
+          amount: orderData.amount,
+          currency: orderData.currency || 'INR',
+          name: STORE_CONFIG.brandName,
+          description: `Robot Order ${orderData.merchant_order_id || merchantOrderId} (Built to order after payment)`,
+          order_id: orderData.order_id,
+          prefill: {
+            name,
+            contact: phone,
+            email: email || undefined
+          },
+          notes: {
+            merchant_order_id: orderData.merchant_order_id || merchantOrderId,
+            shipping_address: fullAddress
+          },
+          theme: { color: '#2563EB' },
+          modal: {
+            ondismiss: () => {
+              resetBtn();
+              showPayError('Payment window was closed before completion. Your order has not been placed yet — click Pay with Razorpay whenever you are ready.');
+              showToast('Payment cancelled.');
+            }
+          },
+          handler: async (rzpResponse) => {
+            payBtn.textContent = 'Verifying Payment...';
+            try {
+              const verifyRes = await fetch(`${STORE_CONFIG.backendApiBase}/api/verify-payment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: rzpResponse.razorpay_order_id,
+                  razorpay_payment_id: rzpResponse.razorpay_payment_id,
+                  razorpay_signature: rzpResponse.razorpay_signature
+                })
+              });
+              const verifyData = await verifyRes.json().catch(() => ({}));
+              if (!verifyRes.ok || !verifyData.verified) {
+                throw new Error(verifyData.detail || 'Payment signature verification failed. Order was NOT marked as paid.');
+              }
+
+              const finalOrderId = verifyData.merchant_order_id || orderData.merchant_order_id || merchantOrderId;
+              const modeLabel = `Razorpay Verified (${rzpResponse.razorpay_payment_id})`;
+              const itemLines = cart.map((i) => `- ${i.qty}× ${i.name} (${i.variant}, ${i.color}) = ${fmtINR(i.price * i.qty)}`).join('\n');
+              const receipt =
+`NEVER LABS PAID ORDER #${finalOrderId}
 ------------------------
 ${itemLines}
 Subtotal: ${fmtINR(t.subtotal)}${t.discount ? `\nPromo (${activePromo}): -${fmtINR(t.discount)}` : ''}
 Shipping: ${t.shipping === 0 ? 'FREE' : fmtINR(t.shipping)}
-TOTAL: ${fmtINR(t.total)}
-Payment: ${modeLabel}
+TOTAL PAID: ${fmtINR(t.total)}
+Payment Status: PAID & VERIFIED — BUILD STARTED
+Razorpay Payment ID: ${rzpResponse.razorpay_payment_id}
+Razorpay Order ID: ${rzpResponse.razorpay_order_id}
 ------------------------
 Ship To: ${name} (${phone})
-${addr}, ${city} - ${pin}${note ? `\nNote: ${note}` : ''}`;
+${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''}`;
 
-        let emailSubmitted = false;
-        if (STORE_CONFIG.orderEmail) {
-          try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 5000);
-            const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(STORE_CONFIG.orderEmail)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              signal: ctrl.signal,
-              body: JSON.stringify({
-                _subject: `New Never Labs Order ${orderId} (${fmtINR(t.total)})`,
-                _template: 'table',
-                _captcha: 'false',
-                Order_ID: orderId,
-                Customer_Name: name,
-                Customer_Phone: phone,
-                Shipping_Address: `${addr}, ${city} - ${pin}`,
-                Delivery_Note: note || 'None',
-                Items: itemLines,
-                Total: fmtINR(t.total),
-                Payment_Mode: modeLabel,
-                UTR_Ref: utr || 'Not provided',
-                Full_Receipt: receipt
-              })
-            });
-            clearTimeout(timer);
-            emailSubmitted = res.ok;
-          } catch (e) {
-            emailSubmitted = false;
+              let emailSubmitted = false;
+              if (STORE_CONFIG.orderEmail) {
+                try {
+                  const ctrl = new AbortController();
+                  const timer = setTimeout(() => ctrl.abort(), 5000);
+                  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(STORE_CONFIG.orderEmail)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    signal: ctrl.signal,
+                    body: JSON.stringify({
+                      _subject: `PAID Never Labs Order ${finalOrderId} (${fmtINR(t.total)})`,
+                      _template: 'table',
+                      _captcha: 'false',
+                      Order_ID: finalOrderId,
+                      Razorpay_Order_ID: rzpResponse.razorpay_order_id,
+                      Razorpay_Payment_ID: rzpResponse.razorpay_payment_id,
+                      Customer_Name: name,
+                      Customer_Phone: phone,
+                      Customer_Email: email || 'Not provided',
+                      Shipping_Address: fullAddress,
+                      Delivery_Note: note || 'None',
+                      Items: itemLines,
+                      Total_Paid: fmtINR(t.total),
+                      Payment_Status: 'Paid & Verified via Razorpay — Robot Build Started',
+                      Full_Receipt: receipt
+                    })
+                  });
+                  clearTimeout(timer);
+                  emailSubmitted = res.ok;
+                } catch (e) {
+                  emailSubmitted = false;
+                }
+              }
+
+              lastOrderRecord = { orderId: finalOrderId, date: new Date().toLocaleDateString('en-IN'), total: t.total, modeLabel, receipt };
+              savedOrders.unshift(lastOrderRecord);
+              cart = [];
+              activePromo = null;
+              persist();
+              renderCart();
+
+              document.getElementById('confirmedOrderId').textContent = finalOrderId;
+              document.getElementById('confirmedReceipt').textContent = receipt;
+              document.getElementById('confirmWaBtn').href = `https://wa.me/${STORE_CONFIG.orderWhatsappNumber}?text=${encodeURIComponent(receipt)}`;
+              document.getElementById('confirmIgBtn').href = STORE_CONFIG.instagramDmUrl;
+              document.getElementById('orderSubmitStatus').textContent = emailSubmitted
+                ? `Payment verified (${rzpResponse.razorpay_payment_id})! Your order is placed and Never Labs has started making your robot.`
+                : `Payment verified (${rzpResponse.razorpay_payment_id})! Your order is placed and Never Labs has started making your robot — tap below if you'd like to share a copy on WhatsApp or Instagram DM.`;
+
+              resetBtn();
+              setCheckoutStep(3);
+              showToast(`Payment verified! Order ${finalOrderId} placed.`);
+            } catch (verifyErr) {
+              resetBtn();
+              showPayError(verifyErr.message || 'Payment verification failed. Contact support if any amount was debited.');
+              showToast('Verification failed.');
+            }
           }
-        }
+        });
 
-        lastOrderRecord = { orderId, date: new Date().toLocaleDateString('en-IN'), total: t.total, modeLabel, receipt };
-        savedOrders.unshift(lastOrderRecord);
-        cart = [];
-        activePromo = null;
-        persist();
-        renderCart();
+        rzp.on('payment.failed', (resp) => {
+          resetBtn();
+          const reason = (resp && resp.error && (resp.error.description || resp.error.reason)) || 'Payment was declined or failed.';
+          showPayError(`Payment failed: ${reason} Your order has NOT been placed — please retry.`);
+          showToast('Payment failed.');
+        });
 
-        document.getElementById('confirmedOrderId').textContent = orderId;
-        document.getElementById('confirmedReceipt').textContent = receipt;
-        document.getElementById('confirmWaBtn').href = `https://wa.me/${STORE_CONFIG.orderWhatsappNumber}?text=${encodeURIComponent(receipt)}`;
-        document.getElementById('confirmIgBtn').href = STORE_CONFIG.instagramDmUrl;
-        document.getElementById('orderSubmitStatus').textContent = emailSubmitted
-          ? 'Your order & shipping address have been submitted to Never Labs! You can also tap below to send a copy on WhatsApp or Instagram DM.'
-          : 'Tap below to send your confirmed invoice to Never Labs on WhatsApp (or copy for Instagram DM) so we can start printing & dispatch.';
-
-        placeBtn.disabled = false;
-        placeBtn.textContent = origText;
-        setCheckoutStep(3);
-        showToast(`Order ${orderId} confirmed!`);
+        rzp.open();
       });
 
       document.getElementById('copyReceiptBtn').addEventListener('click', () => {
