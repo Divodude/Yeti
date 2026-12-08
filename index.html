@@ -2416,8 +2416,8 @@ Razorpay Order ID: ${rzpResponse.razorpay_order_id}
 Ship To: ${name} (${phone})
 ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''}`;
 
-              let emailSubmitted = false;
-              if (STORE_CONFIG.orderEmail) {
+              let emailSubmitted = Boolean(verifyData.email_sent);
+              if (!emailSubmitted && STORE_CONFIG.orderEmail) {
                 try {
                   const ctrl = new AbortController();
                   const timer = setTimeout(() => ctrl.abort(), 5000);
