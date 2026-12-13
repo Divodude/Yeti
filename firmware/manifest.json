@@ -17,7 +17,7 @@
       "model": "LITE",
       "chip": "ESP32C3",
       "bin_url": "https://raw.githubusercontent.com/Divodude/Yeti/main/firmware/YETI_LITE_ESP32_C3.bin",
-      "sha256": "9b3406442f2b61e0cd7ef6bed6390d36f90713f16bba1d31f37f93646747fdb7",
+      "sha256": "429688542d6cecf1bfda804e8b3a608a5353ffccac29cb88220e1192ebecd042",
       "size_bytes": 1610352
     },
     "pro": {
@@ -25,8 +25,8 @@
       "model": "PRO",
       "chip": "ESP32C3",
       "bin_url": "https://raw.githubusercontent.com/Divodude/Yeti/main/firmware/YETI_PRO_ESP32_C3.bin",
-      "sha256": "c39e95f9e6379e19fd726b95f1ab3a5ba76754eb91991a8362c79c9569f03f2d",
-      "size_bytes": 1636320
+      "sha256": "61bd65ab423c975ec94e4db075a6e453e4d25f2edec9f8db402de08f880ff889",
+      "size_bytes": 1636112
     },
     "notes": "Yeti Lite (buzzer/vibe) & Yeti Pro (I2S speaker/mic, alarm, realistic piano)"
   },
