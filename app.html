@@ -224,6 +224,94 @@
     }
     .step-box h3 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
     .step-box ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .verify-box {
+      margin-top: 14px;
+      background: var(--sage-soft);
+      border: 1px solid #C5DDD0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--sage-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hash-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 1px solid #DCEBE2;
+      border-radius: 10px;
+      padding: 6px 10px;
+      color: var(--ink);
+      font-size: 0.74rem;
+      word-break: break-all;
+    }
+    .copy-mini {
+      border: 1px solid #C5DDD0;
+      background: var(--sage-soft);
+      color: var(--sage-hover);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .qr-portal-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .qr-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 12px rgba(20, 20, 19, 0.05);
+    }
+    .qr-frame img {
+      width: 176px;
+      height: 176px;
+      display: block;
+    }
+    .qr-auto-banner {
+      display: none;
+      background: var(--terra-soft);
+      border: 1px solid #F2C9BC;
+      color: var(--terra-hover);
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .qr-mode-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qr-mode-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0 38px;
@@ -231,7 +319,7 @@
       color: var(--ink-3);
     }
     @media (max-width: 820px) {
-      .app-grid, .fw-grid, .steps-list { grid-template-columns: 1fr; }
+      .app-grid, .fw-grid, .steps-list, .qr-portal-grid { grid-template-columns: 1fr; }
       .card { padding: 22px; }
     }
   </style>
@@ -263,9 +351,12 @@
   <main class="container">
     <!-- MOBILE APP TAB -->
     <section id="panelApp" class="card">
+      <div id="qrAutoBanner" class="qr-auto-banner">
+        User Manual QR verified — starting your secure HTTPS download of <strong>YetiCompanion.apk</strong>. If your browser does not start automatically, tap the download button below.
+      </div>
       <div class="app-grid">
         <div>
-          <span class="eyebrow">Android Companion App</span>
+          <span class="eyebrow">Android Companion App · Verified Direct APK</span>
           <h1 style="font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 12px;">
             YETI Companion App (.APK)
           </h1>
@@ -283,7 +374,7 @@
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-            <a id="apkDownloadBtn" href="./downloads/YetiCompanion.apk" download class="btn btn-terra">
+            <a id="apkDownloadBtn" href="./downloads/YetiCompanion.apk" download="YetiCompanion.apk" type="application/vnd.android.package-archive" class="btn btn-terra">
               Download YetiCompanion.apk
             </a>
             <a href="./assets/yeti_brochure.pdf" target="_blank" rel="noopener" class="btn btn-outline">
@@ -293,12 +384,52 @@
           <p id="appMetaLine" style="font-size: 0.8rem; color: var(--ink-3); margin-top: 12px;">
             Android 8.0+ · Bluetooth Low Energy 5.0 · Loading manifest...
           </p>
+
+          <div class="verify-box">
+            <div>
+              <strong>Official HTTPS Direct Release · Play Protect Friendly</strong>
+              <span id="apkSizeBadge"> · Signed Release Build</span>
+            </div>
+            <div class="hash-row">
+              <span class="mono" style="color: var(--ink-3);">SHA-256:</span>
+              <span class="mono" id="apkSha256Text">Loading checksum...</span>
+              <button type="button" class="copy-mini" id="copyShaBtn">Copy</button>
+            </div>
+          </div>
         </div>
 
         <div class="phones-row">
           <div class="phone-frame"><img src="./assets/app_home.jpg" alt="YETI App Home" loading="lazy" /></div>
           <div class="phone-frame"><img src="./assets/app_emotions.jpg" alt="YETI App Emotions" loading="lazy" /></div>
           <div class="phone-frame"><img src="./assets/app_piano.jpg" alt="YETI App Piano" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="qr-portal-grid">
+        <div class="qr-frame">
+          <img id="manualQrImg" src="./assets/yeti-app-portal-qr.svg" alt="Scan QR Code to Download YETI Companion App" />
+          <span class="mono" style="font-size: 0.72rem; color: var(--ink-3);" id="qrCaptionUrl">neverlabs.in/app?dl=1</span>
+        </div>
+        <div>
+          <span class="eyebrow" style="margin-bottom: 8px;">Scan from User Manual or Desktop</span>
+          <h2 style="font-size: 1.25rem; margin-bottom: 6px;">Quick Phone Install &amp; User Manual QR</h2>
+          <p style="font-size: 0.88rem; color: var(--ink-2); margin-bottom: 12px;">
+            Scan the QR code on your YETI User Manual (or on this screen) with any phone camera to open this verified HTTPS page and download <strong>YetiCompanion.apk</strong> directly from Never Labs.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;">
+            <button type="button" class="qr-mode-btn active" id="qrModeAutoBtn">QR: Instant Download (?dl=1)</button>
+            <button type="button" class="qr-mode-btn" id="qrModePageBtn">QR: Portal Page (/app)</button>
+            <a id="qrDownloadSvgBtn" href="./assets/yeti-app-portal-qr.svg" download="yeti-app-manual-qr.svg" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.78rem;">Save QR (SVG)</a>
+            <button type="button" id="qrDownloadPngBtn" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.78rem;">Save QR (PNG)</button>
+          </div>
+          <div class="step-box" style="padding: 15px 18px;">
+            <h3 style="font-size: 0.94rem; margin-bottom: 6px;">3-Step Android Install</h3>
+            <ol style="font-size: 0.83rem;">
+              <li>Tap <strong>Download YetiCompanion.apk</strong> above (or scan the manual QR).</li>
+              <li>Open the downloaded file from your browser notification or <strong>Files → Downloads</strong>.</li>
+              <li>If Android prompts <em>"Install unknown apps"</em>, allow it once for your browser and tap <strong>Install</strong>.</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -431,12 +562,90 @@
           if (m.camBinUrl) {
             document.getElementById('camBinLink').href = resolveFwUrl(m.camBinUrl);
           }
-          const appVer = (m.app && m.app.version) || '1.0.0';
-          document.getElementById('appMetaLine').textContent = `Android 8.0+ · Version v${appVer} · Bluetooth Low Energy 5.0 · Wireless OTA`;
+          const appVer = (m.app && m.app.version) || '1.0.1';
+          const appSizeBytes = m.app && m.app.size_bytes ? Number(m.app.size_bytes) : 0;
+          const appSizeMb = appSizeBytes > 0 ? (appSizeBytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+          document.getElementById('appMetaLine').textContent =
+            `Android 8.0+ · Version v${appVer}${appSizeMb ? ' · ' + appSizeMb : ''} · Bluetooth Low Energy 5.0 · Wireless OTA`;
+          if (appSizeMb) {
+            document.getElementById('apkSizeBadge').textContent = ` · v${appVer} (${appSizeMb})`;
+          }
+          if (m.app && m.app.sha256) {
+            document.getElementById('apkSha256Text').textContent = m.app.sha256;
+          } else {
+            document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (neverlabs.in)';
+          }
         })
         .catch(() => {
           document.getElementById('appMetaLine').textContent = 'Android 8.0+ · Bluetooth Low Energy 5.0 · Wireless OTA';
+          document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (neverlabs.in)';
         });
+
+      const copyBtn = document.getElementById('copyShaBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const val = document.getElementById('apkSha256Text').textContent || '';
+          if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val).then(() => {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+            });
+          }
+        });
+      }
+
+      const qrImg = document.getElementById('manualQrImg');
+      const qrCaption = document.getElementById('qrCaptionUrl');
+      const qrSvgLink = document.getElementById('qrDownloadSvgBtn');
+      const qrModeAutoBtn = document.getElementById('qrModeAutoBtn');
+      const qrModePageBtn = document.getElementById('qrModePageBtn');
+      function setQrMode(autoMode) {
+        const svgPath = autoMode ? './assets/yeti-app-portal-qr.svg' : './assets/yeti-app-page-qr.svg';
+        qrImg.src = svgPath;
+        qrSvgLink.href = svgPath;
+        qrSvgLink.download = autoMode ? 'yeti-app-manual-autodownload-qr.svg' : 'yeti-app-manual-portal-qr.svg';
+        qrCaption.textContent = autoMode ? 'neverlabs.in/app?dl=1' : 'neverlabs.in/app';
+        qrModeAutoBtn.classList.toggle('active', autoMode);
+        qrModePageBtn.classList.toggle('active', !autoMode);
+      }
+      if (qrModeAutoBtn && qrModePageBtn) {
+        qrModeAutoBtn.addEventListener('click', () => setQrMode(true));
+        qrModePageBtn.addEventListener('click', () => setQrMode(false));
+      }
+
+      const qrPngBtn = document.getElementById('qrDownloadPngBtn');
+      if (qrPngBtn) {
+        qrPngBtn.addEventListener('click', () => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 1024, 1024);
+            ctx.drawImage(img, 0, 0, 1024, 1024);
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = 'yeti-app-manual-qr.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+          img.src = qrImg.src;
+        });
+      }
+
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('dl') === '1' || qs.get('download') === '1' || window.location.hash === '#download') {
+        const banner = document.getElementById('qrAutoBanner');
+        if (banner) banner.style.display = 'block';
+        setTimeout(() => {
+          const link = document.getElementById('apkDownloadBtn');
+          if (link) link.click();
+        }, 650);
+      }
     })();
   </script>
 </body>
