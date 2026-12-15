@@ -4,34 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YETI by Never Labs — The Autonomous AI Desk Companion</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta name="description" content="Meet YETI: A tiny friend for your desk with 42 living emotions, multi-sensor touch & motion awareness, Pomodoro study companion, pixel mail, pastel piano, and wireless mobile app." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --canvas: #FFFDF9;
-      --canvas-alt: #F9F4EB;
+      --canvas: #F6F4EE;
+      --canvas-alt: #EDEAE1;
       --surface: #FFFFFF;
-      --border: #F0E6D8;
-      --coral: #FF7E82;
-      --coral-light: #FFE5E6;
-      --coral-dark: #E05A5E;
+      --border: #E4DFD3;
+      --coral: #D95C3A;
+      --coral-light: #FDF0EC;
+      --coral-dark: #C04A2A;
       --yellow: #FFD166;
       --yellow-light: #FFF4D6;
-      --mint: #06D6A0;
-      --mint-light: #D8F9F0;
-      --mint-dark: #05A87D;
+      --mint: #4B7F62;
+      --mint-light: #EDF5F0;
+      --mint-dark: #3B684F;
       --lavender: #8338EC;
       --lavender-light: #F2E8FF;
-      --oled-bg: #0B0D14;
-      --oled-pixel: #60EFFF;
-      --text: #252736;
-      --text-sec: #646A7A;
-      --text-muted: #98A0B0;
-      --shadow-sm: 0 6px 20px rgba(88, 56, 30, 0.06);
-      --shadow-md: 0 14px 36px rgba(88, 56, 30, 0.10);
-      --shadow-lg: 0 24px 60px rgba(88, 56, 30, 0.14);
+      --oled-bg: #090B10;
+      --oled-pixel: #5CE8FF;
+      --text: #141413;
+      --text-sec: #4A4A45;
+      --text-muted: #7A7870;
+      --shadow-sm: 0 6px 20px rgba(20, 20, 19, 0.06);
+      --shadow-md: 0 14px 36px rgba(20, 20, 19, 0.10);
+      --shadow-lg: 0 24px 60px rgba(20, 20, 19, 0.14);
     }
 
     * {
@@ -103,14 +104,13 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #FF9498, #FF6B72);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
-      box-shadow: 0 4px 12px rgba(255, 110, 116, 0.35);
+      box-shadow: 0 4px 12px rgba(20, 20, 19, 0.12);
     }
 
     .brand-tag {
@@ -1361,9 +1361,18 @@
       <div style="display:flex; align-items:center; gap:12px;">
         <a href="./index.html" class="nl-back-pill">← Never Labs</a>
         <a href="#" class="brand">
-          <div class="brand-logo">🐾</div>
-          <span>YETI</span>
-          <span class="brand-tag">Flagship by Never Labs</span>
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="38" height="38" fill="none">
+              <rect width="120" height="120" rx="28" fill="#F7F5F0"/>
+              <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
+              <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
+              <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
+              <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>Never Labs</span>
+          <span class="brand-tag">YETI Flagship</span>
         </a>
       </div>
 
@@ -2038,8 +2047,16 @@
   <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container">
-      <div style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 6px;">
-        🐾 YETI by Never Labs — The Autonomous AI Desk Companion
+      <div style="display:flex; align-items:center; justify-content:center; gap:10px; font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 6px;">
+        <svg viewBox="0 0 120 120" width="30" height="30" fill="none" aria-hidden="true">
+          <rect width="120" height="120" rx="28" fill="#F7F5F0"/>
+          <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
+          <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
+          <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
+          <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
+        </svg>
+        <span>YETI by Never Labs — The Autonomous AI Desk Companion</span>
       </div>
       <p style="margin-bottom: 16px;">Flagship robotics companion crafted by Never Labs.</p>
       <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-weight: 600; font-size: 0.88rem;">
@@ -2047,9 +2064,9 @@
         <a href="./index.html#catalog">All Robotics Products</a>
         <a href="#variants">Variants &amp; Pricing</a>
         <a href="#how-to-order">How to Order</a>
-        <a href="https://wa.me/917275046435" target="_blank" rel="noopener">💬 WhatsApp: +91 72750 46435</a>
-        <a href="https://www.instagram.com/gecko.14579018/" target="_blank" rel="noopener">📸 Instagram: @gecko.14579018</a>
-        <a href="./downloads/YetiCompanion.apk" download>Download Android App (.APK)</a>
+        <a href="https://wa.me/917275046435" target="_blank" rel="noopener">WhatsApp: +91 72750 46435</a>
+        <a href="https://www.instagram.com/never_labs/" target="_blank" rel="noopener">Instagram: @never_labs</a>
+        <a href="./app.html">Android App (.APK)</a>
         <a href="./assets/yeti_brochure.pdf" target="_blank">Product Brochure (PDF)</a>
       </div>
     </div>
