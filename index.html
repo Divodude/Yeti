@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Never Labs — Desk Companions, AI Hardware &amp; Robotics</title>
-  <meta name="description" content="Never Labs crafts expressive desk companions and robotics kits in India — including YETI Pro (speaks Hindi &amp; English), YETI Lite, cordless POKO, Astro V10, Otto Minion, Pen Plotter, FPV Tank, and Servo Arm." />
+  <title>Never Labs — Meet POKO, Cozy Bear &amp; Desk Companions</title>
+  <meta name="description" content="Meet POKO by Never Labs — our flagship cordless daily AI companion in Matcha Green &amp; White and Pink &amp; White with 400mAh battery, Hindi &amp; English voice, web search, weather, alarms &amp; 42+ emotions. Plus Cozy Bear, YETI Pro, YETI Lite, and robotics kits." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -536,6 +536,89 @@
     }
     .p-actions { display: flex; gap: 8px; }
     .p-actions .btn { flex: 1; padding: 9px 12px; font-size: 0.82rem; }
+
+    /* Color Swatches (Catalog, Hero, Tiers, PDP) */
+    .p-colors {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .color-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .color-pill.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .color-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(20, 20, 19, 0.25);
+      flex-shrink: 0;
+    }
+    .sc-color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sc-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #DCDAD2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sc-color-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #7CC89E;
+      color: #FFFFFF;
+    }
+    .tier-grid-yeti {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .tier-color-pick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tier-card.featured .color-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #DCDAD2;
+    }
+    .tier-card.featured .color-pill.active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--ink);
+    }
 
     .coming-card {
       background: linear-gradient(145deg, var(--bg) 0%, #FFFFFF 60%, var(--terra-soft) 100%);
@@ -1226,7 +1309,7 @@
 
     @media (max-width: 980px) {
       .hero-grid, .demo-grid, .pdp-modal, .footer-grid, .story-grid, .story-allowance-card { grid-template-columns: 1fr; }
-      .bento-grid, .product-grid, .tier-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid, .product-grid, .tier-grid, .tier-grid-yeti { grid-template-columns: repeat(2, 1fr); }
       .nav-links, .orders-btn { display: none; }
       .mobile-toggle { display: inline-flex; }
       .pdp-modal { max-height: 94vh; overflow-y: auto; }
@@ -1245,7 +1328,7 @@
       .hero-cta .btn { width: 100%; }
       .hero-showcase { padding: 14px; }
       .sc-tab { flex: 1 1 calc(50% - 6px); text-align: center; }
-      .bento-grid, .product-grid, .tier-grid, .hero-stats, .form-grid, .spec-grid, .perk-stack { grid-template-columns: 1fr; }
+      .bento-grid, .product-grid, .tier-grid, .tier-grid-yeti, .hero-stats, .form-grid, .spec-grid, .perk-stack { grid-template-columns: 1fr; }
       .cart-drawer { width: 100%; max-width: 100%; }
       .checkout-modal { padding: 18px 14px; max-height: 92dvh; overflow-y: auto; }
       .step-indicator { flex-wrap: wrap; gap: 6px; }
@@ -1263,8 +1346,8 @@
 
   <!-- STUDIO ANNOUNCEMENT STRIP -->
   <div class="announce-bar">
-    <span class="announce-pill">Never Labs</span>
-    <span>Expressive desk companions &amp; robotics hardware · Pan-India shipping ₹100 · Promo code <strong>NEVER10</strong> for ₹50 off</span>
+    <span class="announce-pill">POKO Flagship</span>
+    <span>Meet POKO Pro &amp; Lite in Matcha Green &amp; Pink · Pan-India shipping ₹100 · Promo code <strong>NEVER10</strong> for ₹50 off</span>
   </div>
 
   <!-- NAVBAR -->
@@ -1286,7 +1369,7 @@
 
       <nav class="nav-links">
         <a href="#catalog">Products</a>
-        <a href="#story-stage">Watch It Work</a>
+        <a href="#story-stage">Meet POKO</a>
         <a href="#capabilities">Compare Models</a>
         <a href="#yeti-pro-demo">Voice Demo</a>
         <a href="#faq">FAQ</a>
@@ -1304,9 +1387,9 @@
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#catalog" class="m-nav-link">All Never Labs Products (7)</a>
-      <a href="#story-stage" class="m-nav-link">See Hindi Voice, Web Search &amp; Weather</a>
-      <a href="#capabilities" class="m-nav-link">YETI Lite vs POKO vs YETI Pro</a>
+      <a href="#catalog" class="m-nav-link">All Never Labs Products (8)</a>
+      <a href="#story-stage" class="m-nav-link">POKO Daily Assistant: Hindi, Web Search &amp; Memory</a>
+      <a href="#capabilities" class="m-nav-link">POKO Pro &amp; Lite vs Cozy Bear vs YETI</a>
       <a href="#yeti-pro-demo" class="m-nav-link">Live Voice Demo</a>
       <a href="#faq" class="m-nav-link">FAQ</a>
       <button type="button" id="mOrdersBtn">My Orders</button>
@@ -1327,29 +1410,29 @@
               <path d="M35 82V40L61 74C63 77 66 79 71 79H84" stroke="#F6F4EE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M61 39V63" stroke="#F6F4EE" stroke-width="10" stroke-linecap="round"/>
             </svg>
-            Never Labs · Robotics Studio
+            Never Labs Flagship · Meet POKO
           </div>
-          <h1>Hardware With <span class="accent-terra">Personality.</span> Built for <span class="accent-sage">Every Desk.</span></h1>
+          <h1>Meet <span class="accent-terra">POKO.</span> Your Cordless <span class="accent-sage">Daily AI Companion.</span></h1>
           <p class="hero-lead">
-            Never Labs designs friendly desk companions and playful robotics kits right in India — from voice-powered buddies that chat with you in Hindi &amp; English to cordless pets, pen plotters, and RC rovers.
+            A palm-sized friend that sits on your desk, fits your life, and chats with you in Hindi &amp; English. With a built-in mic, speaker, Wi-Fi, Bluetooth, and a 400mAh rechargeable battery, POKO searches the web for weather, time &amp; news, sets alarms &amp; reminders, remembers things for you, and plays with 42+ emotions — in Matcha Green &amp; White or Pink &amp; White.
           </p>
           <div class="hero-cta">
-            <a href="#catalog" class="btn btn-terra">Explore All 7 Products →</a>
-            <a href="#story-stage" class="btn btn-light">See What They Can Do</a>
+            <a href="#catalog" class="btn btn-terra">Shop POKO &amp; Lineup →</a>
+            <a href="#story-stage" class="btn btn-light">See POKO's Daily Life</a>
             <a href="./app.html" class="btn btn-ghost-dark">Companion App</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <strong>7 Original Builds</strong>
-              <span>Desk buddies &amp; STEM kits</span>
+              <strong>POKO Pro &amp; Lite</strong>
+              <span>Matcha Green &amp; Pink</span>
             </div>
             <div class="hero-stat">
               <strong>Hindi &amp; English</strong>
-              <span>Natural daily voice chat</span>
+              <span>400mAh · Wi-Fi + Bluetooth</span>
             </div>
             <div class="hero-stat">
-              <strong>Ready Out of Box</strong>
-              <span>Pre-assembled &amp; tested</span>
+              <strong>42+ Emotions</strong>
+              <span>Web Search, Alarms &amp; Memory</span>
             </div>
           </div>
         </div>
@@ -1357,20 +1440,25 @@
         <!-- Interactive Spotlight Switcher -->
         <div class="hero-showcase">
           <div class="showcase-tabs">
-            <button type="button" class="sc-tab active" data-sc="yeti">YETI Pro / Lite</button>
-            <button type="button" class="sc-tab" data-sc="poko">POKO</button>
+            <button type="button" class="sc-tab active" data-sc="poko">POKO Pro / Lite</button>
+            <button type="button" class="sc-tab" data-sc="bear">Cozy Bear</button>
+            <button type="button" class="sc-tab" data-sc="yeti">YETI Pro / Lite</button>
             <button type="button" class="sc-tab" data-sc="astro">Astro V10</button>
-            <button type="button" class="sc-tab" data-sc="otto">Otto Minion</button>
+          </div>
+          <div class="sc-color-row" id="scColorRow">
+            <button type="button" class="sc-color-btn active" data-sc-color="duo">Both Colors</button>
+            <button type="button" class="sc-color-btn" data-sc-color="matcha"><span class="color-swatch" style="background:linear-gradient(135deg,#4B7F62 50%,#F5EFE0 50%);"></span>Matcha Green &amp; White</button>
+            <button type="button" class="sc-color-btn" data-sc-color="pink"><span class="color-swatch" style="background:linear-gradient(135deg,#E991A7 50%,#F8F6F2 50%);"></span>Pink &amp; White</button>
           </div>
           <div class="showcase-img-wrap">
             <span class="sc-badge" id="scBadge">FLAGSHIP</span>
-            <img id="scImg" src="./assets/yeti_hero.jpg" alt="Never Labs Hardware" />
-            <span class="sc-price" id="scPrice">From ₹1,500</span>
+            <img id="scImg" src="./assets/poko_duo_realistic.jpg" alt="POKO Desktop Companion in Matcha Green and Pink" />
+            <span class="sc-price" id="scPrice">From ₹1,700</span>
           </div>
           <div class="showcase-foot">
             <div style="flex: 1; min-width: 190px;">
-              <h3 id="scTitle">YETI AI Desk Companion</h3>
-              <p id="scDesc">42 animated moods, head-pat reactions, desk widgets &amp; optional Hindi/English Voice AI.</p>
+              <h3 id="scTitle">POKO — Daily AI Companion</h3>
+              <p id="scDesc">400mAh cordless buddy in Matcha Green &amp; White or Pink &amp; White — Hindi/English Voice AI, web search, reminders &amp; 42+ emotions.</p>
             </div>
             <div style="display: flex; gap: 8px;">
               <button type="button" class="btn btn-ghost-dark btn-sm" id="scDetailBtn">Inspect</button>
@@ -1387,21 +1475,21 @@
         <div class="section-head">
           <div>
             <div class="eyebrow terra">Never Labs Product Lineup</div>
-            <h2>Desk Companions, AI Pets &amp; Robotics Kits</h2>
-            <p>Every Never Labs creation arrives pre-assembled and tested. Pick your favorite companion or robotics kit below.</p>
+            <h2>POKO, Cozy Bear, YETI &amp; Robotics Kits</h2>
+            <p>Starting with our flagship <strong>POKO</strong> (Pro &amp; Lite in Matcha Green &amp; White and Pink &amp; White), followed by <strong>Cozy Bear</strong>, the classic <strong>YETI</strong> series, and our STEM robotics lineup.</p>
           </div>
-          <span class="mono" id="catalogCountLabel" style="color: var(--ink-3);">SHOWING 7 PRODUCTS</span>
+          <span class="mono" id="catalogCountLabel" style="color: var(--ink-3);">SHOWING 8 PRODUCTS</span>
         </div>
 
         <div class="catalog-controls">
           <div class="filter-pills">
-            <button type="button" class="f-pill active" data-cat="all">All (7)</button>
+            <button type="button" class="f-pill active" data-cat="all">All (8)</button>
             <button type="button" class="f-pill" data-cat="companion">Desk Companions</button>
             <button type="button" class="f-pill" data-cat="stem">Kids &amp; STEM</button>
             <button type="button" class="f-pill" data-cat="creative">Creative &amp; Robotics</button>
           </div>
           <div class="search-sort">
-            <input type="search" id="catalogSearch" class="ctrl-input" placeholder="Search robots (YETI, POKO, Astro...)" />
+            <input type="search" id="catalogSearch" class="ctrl-input" placeholder="Search robots (POKO, Bear, YETI, Astro...)" />
             <select id="catalogSort" class="ctrl-input" aria-label="Sort products">
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -1414,23 +1502,23 @@
       </div>
     </section>
 
-    <!-- ANIMATED STORY STAGE: HINDI SPEAKING, WEB SEARCH, WEATHER & MOODS -->
+    <!-- ANIMATED STORY STAGE: POKO DAILY ASSISTANT & COMPANION -->
     <section id="story-stage">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow sage">A Day With Your Companion</div>
-            <h2>Talks in Hindi, Searches the Web &amp; Keeps You Focused</h2>
-            <p>More than a silent clock — tap any scene below to watch how a Never Labs desk companion reacts, speaks, and helps throughout your day.</p>
+            <div class="eyebrow sage">A Day With POKO · Your Daily Assistant</div>
+            <h2>Speaks Hindi &amp; English, Knows the Web &amp; Remembers You</h2>
+            <p>More than a cute gadget — POKO is your daily assistant and companion. Tap any moment below to see how POKO talks, searches the live web for weather, time &amp; news, sets alarms &amp; reminders, and plays with 42+ emotions.</p>
           </div>
         </div>
 
         <div class="story-stage">
           <div class="story-tabs" role="tablist">
-            <button type="button" class="story-tab active" data-scene="hindi">Speaks Hindi &amp; Hinglish</button>
-            <button type="button" class="story-tab" data-scene="search">Live Web Search</button>
-            <button type="button" class="story-tab" data-scene="weather">Weather &amp; Rain Check</button>
-            <button type="button" class="story-tab" data-scene="moods">Head Pats, Notes &amp; Focus</button>
+            <button type="button" class="story-tab active" data-scene="hindi">Hindi &amp; English Voice</button>
+            <button type="button" class="story-tab" data-scene="search">Knows the Web &amp; News</button>
+            <button type="button" class="story-tab" data-scene="weather">Weather, Time &amp; Alarms</button>
+            <button type="button" class="story-tab" data-scene="moods">Memory &amp; 42+ Emotions</button>
           </div>
 
           <div class="story-grid">
@@ -1449,15 +1537,15 @@
 
             <div class="story-dialogue">
               <div class="bubble-you">
-                <span class="bubble-label" id="storyYouLabel">You asked</span>
-                <span id="storyYouText">"Yeti, aaj thoda thak gaya hoon — kuch mast sunao aur kaam pe focus karwao!"</span>
+                <span class="bubble-label" id="storyYouLabel">You asked POKO</span>
+                <span id="storyYouText">"POKO, aaj thoda thak gaya hoon — kuch mast sunao aur kaam pe focus karwao!"</span>
               </div>
               <div class="bubble-bot">
-                <span class="bubble-label" id="storyBotLabel">Companion replies out loud</span>
+                <span class="bubble-label" id="storyBotLabel">POKO replies out loud</span>
                 <span id="storyBotText">"Arre tension mat lo! Ek ghoot paani piyo, main 25-minute Focus timer laga deta hoon — saath mein khatam karte hain!"</span>
               </div>
               <p class="story-explain" id="storyExplain">
-                YETI Pro understands everyday Hindi, Hinglish, and English naturally — so talking to your desk buddy feels like chatting with a friend, not issuing stiff commands.
+                With a built-in microphone, speaker, Wi-Fi, Bluetooth, and 400mAh battery, POKO Pro understands everyday Hindi, Hinglish, and English naturally — just like chatting with a friend.
               </p>
             </div>
           </div>
@@ -1473,83 +1561,160 @@
               </svg>
             </div>
             <div>
-              <h3>42 Living Moods</h3>
-              <p>Smooth animated eyes that blink, celebrate, get curious, laugh, or fall asleep on your desk.</p>
+              <h3>42+ Living Emotions</h3>
+              <p>Playful animated eyes that blink, celebrate, get curious, blush, laugh, or fall asleep right beside you.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-visual" style="flex-direction: column; gap: 8px;">
-              <button type="button" class="pat-btn" id="bentoPatBtn">Tap to Pat Head</button>
-              <span class="mono" id="bentoPatStatus" style="color: var(--terra); font-size: 0.7rem;">REMEMBERS YOUR BOND</span>
+              <button type="button" class="pat-btn" id="bentoPatBtn">Tap to Pat POKO's Head</button>
+              <span class="mono" id="bentoPatStatus" style="color: var(--terra); font-size: 0.7rem;">REMEMBERS THINGS FOR YOU</span>
             </div>
             <div>
-              <h3>Reacts &amp; Remembers You</h3>
-              <p>Pat its head gently when you wrap up a task — it purrs happily and remembers how much you care for it.</p>
+              <h3>Remembers Things &amp; Head Pats</h3>
+              <p>Tell POKO important dates, study notes, or daily tasks — it remembers things for you and purrs happily when you pat its head.</p>
             </div>
           </div>
 
           <div class="bento-card dark-card">
             <div class="bento-visual" style="flex-direction: column; gap: 8px;">
               <div class="voice-bars"><span></span><span></span><span></span><span></span><span></span></div>
-              <span class="mono" style="color: #7CC89E; font-size: 0.68rem;">HINDI · HINGLISH · ENGLISH</span>
+              <span class="mono" style="color: #7CC89E; font-size: 0.68rem;">HINDI · ENGLISH · MIC + SPEAKER</span>
             </div>
             <div>
-              <h3>Natural Voice Conversation</h3>
-              <p>On YETI Pro, ask questions out loud in Hindi or English — get instant answers, news, weather, and facts.</p>
+              <h3>Hindi &amp; English Voice AI</h3>
+              <p>Inbuilt microphone and speaker on POKO Pro (and YETI Pro) let you chat hands-free in Hindi, Hinglish, or English.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-visual" style="flex-direction: column; gap: 4px; background: #0E0F11; border-color: #1E2128;">
-              <span class="mono" style="color: var(--oled-cyan); font-size: 0.65rem;">CLOCK · WEATHER · POMODORO</span>
+              <span class="mono" style="color: var(--oled-cyan); font-size: 0.65rem;">WEB SEARCH · WEATHER · NEWS · TIME</span>
               <strong class="mono" id="bentoLiveClock" style="font-size: 1.55rem; color: #FFFFFF; letter-spacing: 0.06em;">15:49</strong>
             </div>
             <div>
-              <h3>15 Live Desk Cards</h3>
-              <p>Shows your desk clock, local weather, rain forecast, air quality, market tickers, quotes, habit goals &amp; focus timer.</p>
+              <h3>POKO Knows the Web</h3>
+              <p>Ask out loud or glance at 15 live desk cards for web search answers, local weather, current time, headlines &amp; cricket scores.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-visual">
               <div style="background: #0E0F11; color: #FFFFFF; border-radius: 10px; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; border: 1px solid rgba(92,232,255,0.35);">
-                <span style="color: var(--oled-cyan);">PIXEL NOTES</span><br/>
-                "Miss you! Call soon"
+                <span style="color: var(--oled-cyan);">REMINDERS &amp; ALARMS</span><br/>
+                "7:00 AM Wake-up · Exam Fri"
               </div>
             </div>
             <div>
-              <h3>Pixel Notes, Doodle &amp; Piano</h3>
-              <p>Send cute pixel notes, sketch live doodles right onto its screen, play a mini piano, or trigger cheerful melodies.</p>
+              <h3>Alarms, Reminders &amp; Pixel Notes</h3>
+              <p>POKO sets wake-up alarms and reminders for you, sends cute Pixel Notes, sketches live doodles, and plays cheerful tunes.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div class="bento-visual" style="flex-direction: column; gap: 10px;">
-              <span class="mono" style="color: var(--sage-hover); font-size: 0.7rem;">FREE ANDROID APP</span>
+              <span class="mono" style="color: var(--sage-hover); font-size: 0.7rem;">400mAh · WI-FI + BLUETOOTH</span>
               <a href="./app.html" class="btn btn-dark btn-sm">Download App →</a>
             </div>
             <div>
-              <h3>Easy Phone Companion</h3>
-              <p>Pair wirelessly from your Android phone to switch moods, set wake-up alarms, sync weather, and get new features.</p>
+              <h3>Cordless Battery &amp; App Sync</h3>
+              <p>400mAh rechargeable battery with USB-C charging, Bluetooth &amp; Wi-Fi connectivity, and easy wireless control from Android.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SIMPLE STORY COMPARISON: YETI LITE vs POKO vs YETI PRO + AI ALLOWANCE -->
+    <!-- SIMPLE STORY COMPARISON: POKO PRO, POKO LITE, COZY BEAR & YETI + AI ALLOWANCE -->
     <section id="capabilities" class="section-white">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="eyebrow terra">Pick Your Companion</div>
-            <h2>YETI Lite vs POKO vs YETI Pro</h2>
-            <p>Whether you want a cheerful silent-study buddy, a cordless pet you can carry anywhere, or a talking AI friend — here is what each one gives you.</p>
+            <h2>POKO Pro &amp; Lite vs Cozy Bear vs YETI</h2>
+            <p>Choose our flagship cordless <strong>POKO</strong> (in Matcha Green &amp; White or Pink &amp; White), the adorable <strong>Cozy Bear</strong>, or our classic <strong>YETI</strong> desk series — every model arrives pre-assembled and ready to bond.</p>
           </div>
         </div>
 
         <div class="tier-grid">
+          <!-- POKO PRO (FLAGSHIP FEATURED) -->
+          <div class="tier-card featured">
+            <div>
+              <div class="tier-top">
+                <div>
+                  <span class="mono" style="color: #7CC89E; font-weight: 700;">FLAGSHIP · 400mAh VOICE AI</span>
+                  <h3 style="font-size: 1.45rem; margin-top: 4px; color: #FFFFFF;">POKO Pro</h3>
+                </div>
+                <span class="tier-price" style="color: #FF8261;">₹2,700</span>
+              </div>
+              <p class="tier-sub">Our flagship cordless daily assistant &amp; companion — equivalent to YETI Pro inside POKO's rechargeable 400mAh pebble body.</p>
+              <div class="tier-color-pick" data-tier-color-group="poko-pro">
+                <button type="button" class="color-pill active" data-color="Matcha Green & White"><span class="color-swatch" style="background:linear-gradient(135deg,#4B7F62 50%,#F5EFE0 50%);"></span>Matcha Green</button>
+                <button type="button" class="color-pill" data-color="Pink & White"><span class="color-swatch" style="background:linear-gradient(135deg,#E991A7 50%,#F8F6F2 50%);"></span>Pink &amp; White</button>
+              </div>
+            </div>
+            <ul class="spec-ul">
+              <li><span class="spec-dot"></span><span><strong>Hindi &amp; English Voice AI:</strong> Built-in microphone &amp; speaker so you can chat naturally out loud like a friend.</span></li>
+              <li><span class="spec-dot"></span><span><strong>400mAh Battery + Wi-Fi &amp; BT:</strong> USB-C rechargeable cordless battery with Bluetooth &amp; Wi-Fi connectivity.</span></li>
+              <li><span class="spec-dot"></span><span><strong>POKO Knows the Web:</strong> Live web search for weather, time, news, cricket scores, and study answers.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Reminders, Alarms &amp; Memory:</strong> Sets daily alarms &amp; reminders and remembers important things for you.</span></li>
+              <li><span class="spec-dot"></span><span><strong>42+ Emotions &amp; Desk Tools:</strong> Plays with 42+ living moods, head-pat reactions, 15 cards &amp; Pixel Notes.</span></li>
+            </ul>
+            <button type="button" class="btn btn-terra" data-add-preset="poko:0" data-color-group="poko-pro">Add POKO Pro — ₹2,700</button>
+          </div>
+
+          <!-- POKO LITE -->
+          <div class="tier-card">
+            <div>
+              <div class="tier-top">
+                <div>
+                  <span class="mono" style="color: var(--terra); font-weight: 700;">ESSENTIAL PEBBLE · YETI LITE EQUIVALENT</span>
+                  <h3 style="font-size: 1.45rem; margin-top: 4px;">POKO Lite</h3>
+                </div>
+                <span class="tier-price">₹1,700</span>
+              </div>
+              <p class="tier-sub">All the lovable features of YETI Lite inside POKO's smooth two-tone pebble body — clean front face, piezo buzzer &amp; USB-C.</p>
+              <div class="tier-color-pick" data-tier-color-group="poko-lite">
+                <button type="button" class="color-pill active" data-color="Matcha Green & White"><span class="color-swatch" style="background:linear-gradient(135deg,#4B7F62 50%,#F5EFE0 50%);"></span>Matcha Green</button>
+                <button type="button" class="color-pill" data-color="Pink & White"><span class="color-swatch" style="background:linear-gradient(135deg,#E991A7 50%,#F8F6F2 50%);"></span>Pink &amp; White</button>
+              </div>
+            </div>
+            <ul class="spec-ul">
+              <li><span class="spec-dot"></span><span><strong>42+ Living Emotions:</strong> Blinks, smiles, blushes, laughs, and sleeps naturally on its crisp OLED visor.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Touch Crown &amp; Memory:</strong> Loves gentle head pats and remembers your friendship bond over time.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Chimes &amp; Mini Piano:</strong> Built-in piezo melodies, cheerful alerts, and phone-controlled piano tunes.</span></li>
+              <li><span class="spec-dot"></span><span><strong>15 Live Desk Cards:</strong> Clock, weather, rain check, air quality, Pomodoro focus timer &amp; habit tracker.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Wi-Fi &amp; Bluetooth App:</strong> Send Pixel Notes, draw doodles live, and set wake-up alarms from your phone.</span></li>
+            </ul>
+            <button type="button" class="btn btn-dark" data-add-preset="poko:1" data-color-group="poko-lite">Add POKO Lite — ₹1,700</button>
+          </div>
+
+          <!-- COZY BEAR -->
+          <div class="tier-card">
+            <div>
+              <div class="tier-top">
+                <div>
+                  <span class="mono" style="color: var(--sage); font-weight: 700;">NEW · BEAR EDITION</span>
+                  <h3 style="font-size: 1.45rem; margin-top: 4px;">Cozy Bear</h3>
+                </div>
+                <span class="tier-price">₹1,700</span>
+              </div>
+              <p class="tier-sub">Our adorable seated bear-cub companion with twin dimpled ears, coral bean-arms, and 3-toe paw feet — same features as YETI Lite.</p>
+            </div>
+            <ul class="spec-ul">
+              <li><span class="spec-dot"></span><span><strong>Cozy Bear-Paw Design:</strong> Warm-cream cub silhouette, round teddy ears, coral arms &amp; sitting paw feet.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Same Features as YETI Lite:</strong> All 42+ living OLED expressions, blinking moods &amp; Desk Clock mode.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Head Pats &amp; Melodies:</strong> Tap its bear head for happy purrs, affection memory, and cheerful chimes.</span></li>
+              <li><span class="spec-dot"></span><span><strong>15 Live Desk Cards:</strong> Local weather, rain alerts, air quality, Pomodoro study timer &amp; habit goals.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Phone App Magic:</strong> Send Pixel Notes, draw live doodles, play piano tunes, and set alarms wirelessly.</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline" data-add-preset="bear:0">Add Cozy Bear — ₹1,700</button>
+          </div>
+        </div>
+
+        <!-- CLASSIC YETI LINEUP (PRESERVED) -->
+        <div class="tier-grid-yeti">
           <!-- YETI LITE -->
           <div class="tier-card">
             <div>
@@ -1560,7 +1725,7 @@
                 </div>
                 <span class="tier-price">₹1,500</span>
               </div>
-              <p class="tier-sub">Our original USB-C desk companion — expressive, playful, and packed with everyday study &amp; desk tools.</p>
+              <p class="tier-sub">Our original USB-C horned desk companion — expressive, playful, and packed with everyday study &amp; desk tools.</p>
             </div>
             <ul class="spec-ul">
               <li><span class="spec-dot"></span><span><strong>42 Living Expressions:</strong> Blinks, smiles, blushes, laughs, and sleeps naturally on its crisp screen.</span></li>
@@ -1572,39 +1737,17 @@
             <button type="button" class="btn btn-outline" data-add-preset="yeti:0">Add YETI Lite — ₹1,500</button>
           </div>
 
-          <!-- POKO -->
+          <!-- YETI PRO -->
           <div class="tier-card">
             <div>
               <div class="tier-top">
                 <div>
-                  <span class="mono" style="color: var(--terra); font-weight: 700;">CORDLESS PEBBLE</span>
-                  <h3 style="font-size: 1.45rem; margin-top: 4px;">POKO</h3>
+                  <span class="mono" style="color: var(--terra); font-weight: 700;">CLASSIC VOICE AI · HINDI &amp; ENGLISH</span>
+                  <h3 style="font-size: 1.45rem; margin-top: 4px;">YETI Pro</h3>
                 </div>
-                <span class="tier-price">₹2,700</span>
+                <span class="tier-price">₹2,500</span>
               </div>
-              <p class="tier-sub">All the lovable features of YETI Lite inside a palm-sized, rechargeable wireless body with zero desk clutter.</p>
-            </div>
-            <ul class="spec-ul">
-              <li><span class="spec-dot"></span><span><strong>Completely Cordless:</strong> Built-in rechargeable battery — carry it to your bed, coffee table, or study desk.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Same Capabilities as YETI Lite:</strong> All 42 animated moods, blinking personality, and Desk Clock mode.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Head Pats &amp; Melodies:</strong> Tap its head for happy reactions, emotional memory, and playful chimes.</span></li>
-              <li><span class="spec-dot"></span><span><strong>15 Live Desk Cards:</strong> Local weather, rain check, air quality, Pomodoro study timer, habits &amp; countdowns.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Phone App Magic:</strong> Send Pixel Notes, draw doodles live, play piano tunes, and set alarms wirelessly.</span></li>
-            </ul>
-            <button type="button" class="btn btn-dark" data-add-preset="poko:0">Add POKO — ₹2,700</button>
-          </div>
-
-          <!-- YETI PRO -->
-          <div class="tier-card featured">
-            <div>
-              <div class="tier-top">
-                <div>
-                  <span class="mono" style="color: #7CC89E; font-weight: 700;">VOICE AI · HINDI &amp; ENGLISH</span>
-                  <h3 style="font-size: 1.45rem; margin-top: 4px; color: #FFFFFF;">YETI Pro</h3>
-                </div>
-                <span class="tier-price" style="color: #FF8261;">₹2,500</span>
-              </div>
-              <p class="tier-sub">Built-in mic and speaker so you can chat out loud in Hindi or English, search the web, and ask anything hands-free.</p>
+              <p class="tier-sub">Original plugged-in YETI body with built-in mic and speaker so you can chat out loud in Hindi or English and search the web.</p>
             </div>
             <ul class="spec-ul">
               <li><span class="spec-dot"></span><span><strong>Speaks Hindi, Hinglish &amp; English:</strong> Talk naturally just like a friend and hear warm spoken replies.</span></li>
@@ -1613,7 +1756,7 @@
               <li><span class="spec-dot"></span><span><strong>Free Daily AI Included:</strong> Comes ready with a daily &amp; monthly cloud voice allowance — no paid subscription needed.</span></li>
               <li><span class="spec-dot"></span><span><strong>All Core Desk Features:</strong> 42 OLED moods, head-pat memory, 15 live cards, Pixel Notes, Doodle Pad &amp; app sync.</span></li>
             </ul>
-            <button type="button" class="btn btn-terra" data-add-preset="yeti:1">Add YETI Pro — ₹2,500</button>
+            <button type="button" class="btn btn-dark" data-add-preset="yeti:1">Add YETI Pro — ₹2,500</button>
           </div>
         </div>
 
@@ -1623,13 +1766,13 @@
             <div class="eyebrow sage" style="margin-bottom: 12px;">Built-In Voice AI · Zero Subscriptions</div>
             <h3 style="font-size: 1.55rem; margin-bottom: 10px;">Talk Every Day Without Buying Any Monthly Plan</h3>
             <p>
-              Most smart AI gadgets lock voice chat behind pricey monthly subscriptions. With <strong>YETI Pro</strong>, everything works right out of the box — just connect to Wi-Fi once and start talking in <strong>Hindi, Hinglish, or English</strong>.
+              Most smart AI gadgets lock voice chat behind pricey monthly subscriptions. With <strong>POKO Pro</strong> and <strong>YETI Pro</strong>, everything works right out of the box — just connect to Wi-Fi once and start talking in <strong>Hindi, Hinglish, or English</strong>.
             </p>
             <p>
-              Every YETI Pro comes with a <strong>generous free daily &amp; monthly voice allowance</strong> — easily enough for roughly <strong>25+ natural AI conversations every day</strong>, and your daily allowance automatically refills every night at midnight.
+              Every POKO Pro and YETI Pro comes with a <strong>generous free daily &amp; monthly voice allowance</strong> — easily enough for roughly <strong>25+ natural AI conversations every day</strong>, and your daily allowance automatically refills every night at midnight.
             </p>
             <p style="margin-bottom: 0;">
-              And for everyday essentials — checking <strong>Live Weather</strong>, <strong>Today's News</strong>, <strong>Quick Web Answers</strong>, <strong>Word Meanings</strong>, <strong>Math &amp; Currency</strong>, or setting <strong>Alarms &amp; Reminders</strong> — YETI Pro handles them effortlessly all day long without even eating into your daily AI story chats.
+              And for everyday essentials — checking <strong>Live Weather &amp; Time</strong>, <strong>Today's News</strong>, <strong>Quick Web Answers</strong>, <strong>Word Meanings</strong>, <strong>Math &amp; Currency</strong>, or setting <strong>Alarms, Reminders &amp; Memories</strong> — POKO Pro handles them effortlessly all day long without even eating into your daily AI story chats.
             </p>
           </div>
 
@@ -1672,19 +1815,20 @@
         </div>
 
         <div>
-          <div class="eyebrow dark">Unedited Video Demo</div>
-          <h2 style="font-size: clamp(1.95rem, 3.2vw, 2.75rem); margin-bottom: 14px; color: #FFFFFF;">Hear YETI Pro Think &amp; Answer Out Loud</h2>
+          <div class="eyebrow dark">Unedited Voice AI Demo</div>
+          <h2 style="font-size: clamp(1.95rem, 3.2vw, 2.75rem); margin-bottom: 14px; color: #FFFFFF;">Hear Our Voice AI Think &amp; Answer Out Loud</h2>
           <p style="color: #B9B7AF; font-size: 0.98rem;">
-            Real footage of Never Labs' <strong>YETI Pro</strong> right on a study desk — listening to questions, showing its sparkle thinking animation, and replying in a warm, friendly voice.
+            Real footage of Never Labs' Voice AI engine in action right on a study desk — the exact same Hindi &amp; English brain that powers <strong>POKO Pro</strong> (cordless with 400mAh battery) and <strong>YETI Pro</strong>.
           </p>
           <div class="transcript-box">
             <div class="t-line"><span class="t-who">You</span><span>"What is the universe? Explain me about the facts."</span></div>
-            <div class="t-line"><span class="t-who yeti">YETI Pro</span><span>"The universe is actually a really big place that contains lots and lots of stars, planets, and galaxies..."</span></div>
+            <div class="t-line"><span class="t-who yeti">Companion</span><span>"The universe is actually a really big place that contains lots and lots of stars, planets, and galaxies..."</span></div>
             <div class="t-line"><span class="t-who">You</span><span>"What is the solar system?"</span></div>
-            <div class="t-line"><span class="t-who yeti">YETI Pro</span><span>"Our solar system is a special neighborhood that has eight planets like a big team working together..."</span></div>
+            <div class="t-line"><span class="t-who yeti">Companion</span><span>"Our solar system is a special neighborhood that has eight planets like a big team working together..."</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" class="btn btn-terra" id="demoAddProBtn">Add YETI Pro to Bag — ₹2,500</button>
+            <button type="button" class="btn btn-terra" id="demoAddPokoProBtn">Add POKO Pro — ₹2,700</button>
+            <button type="button" class="btn btn-ghost-dark" id="demoAddProBtn">Add YETI Pro — ₹2,500</button>
             <a href="#capabilities" class="btn btn-ghost-dark">Compare All Models</a>
           </div>
         </div>
@@ -1721,30 +1865,30 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary class="faq-q"><span>What is the difference between YETI Lite, POKO, and YETI Pro?</span><span class="faq-plus">+</span></summary>
+            <summary class="faq-q"><span>What is the difference between POKO Pro, POKO Lite, Cozy Bear, and YETI?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              <strong>YETI Lite (₹1,500)</strong> is our classic plugged-in desk buddy with 42 animated moods, head-pat touch reactions, cheerful chimes &amp; piano tunes, desk clock, focus timer, 15 live desk cards, Pixel Notes, and Doodle Pad. <strong>POKO (₹2,700)</strong> gives you the exact same lovable features as YETI Lite in a cordless, rechargeable pebble body you can move anywhere. <strong>YETI Pro (₹2,500)</strong> adds a built-in mic and speaker so you can chat out loud in Hindi, Hinglish, or English, search the web, check weather, and ask anything hands-free.
+              <strong>POKO Pro (₹2,700)</strong> is our flagship cordless daily assistant &amp; companion — available in <strong>Matcha Green &amp; White</strong> and <strong>Pink &amp; White</strong> — with a 400mAh rechargeable battery, built-in mic &amp; speaker, Wi-Fi + Bluetooth, Hindi &amp; English Voice AI, live web search (weather, time, news), alarms &amp; reminders, personal memory, and 42+ emotions. <strong>POKO Lite (₹1,700)</strong> shares the same pebble look and colors with all YETI Lite features (42+ moods, chimes, 15 desk cards, Pixel Notes). <strong>Cozy Bear (₹1,700)</strong> gives you those same YETI Lite features inside an adorable seated bear-cub design with ears and paw feet. And our classic <strong>YETI Lite (₹1,500)</strong> &amp; <strong>YETI Pro (₹2,500)</strong> remain available in the original horned desk design.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-q"><span>Can YETI Pro speak and understand Hindi?</span><span class="faq-plus">+</span></summary>
+            <summary class="faq-q"><span>Can POKO Pro and YETI Pro speak Hindi, search the web, and set reminders?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              Yes! YETI Pro understands Hindi, Hinglish, and English naturally. You can ask everyday questions, check the weather, hear news, or set reminders in whichever language feels natural to you.
+              Yes! Both POKO Pro and YETI Pro understand Hindi, Hinglish, and English naturally. POKO knows the web — ask for weather, time, news, cricket scores, or study facts, set reminders and wake-up alarms hands-free, and ask POKO to remember things for you.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-q"><span>Do I have to pay a monthly subscription for AI Voice on YETI Pro?</span><span class="faq-plus">+</span></summary>
+            <summary class="faq-q"><span>Do I have to pay a monthly subscription for AI Voice on POKO Pro or YETI Pro?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              No! Every YETI Pro includes a free daily and monthly voice allowance out of the box (about 25+ AI chats a day) that refills automatically every night. Everyday lookups like live weather, news, quick web answers, math, word meanings, and alarms keep working all day without using up your story chats.
+              No! Every POKO Pro and YETI Pro includes a free daily and monthly voice allowance out of the box (about 25+ AI chats a day) that refills automatically every night. Everyday lookups like live weather, time, news, quick web answers, math, reminders, and alarms keep working all day without using up your story chats.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-q"><span>Do Never Labs robots arrive ready to use out of the box?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              Yes. All 7 Never Labs products arrive pre-assembled, pre-loaded, and tested in India — just plug in USB-C (or charge POKO) and enjoy right away.
+              Yes. All 8 Never Labs products arrive pre-assembled, pre-loaded, and tested in India — just charge POKO Pro via USB-C (or plug in Lite/Bear/YETI) and enjoy right away.
             </div>
           </details>
 
@@ -1784,9 +1928,9 @@
         <div class="footer-col">
           <h4>Products</h4>
           <div class="footer-links">
-            <a href="#catalog">All 7 Products</a>
-            <a href="#story-stage">Watch It Work</a>
-            <a href="#capabilities">YETI Lite vs POKO vs Pro</a>
+            <a href="#catalog">All 8 Products</a>
+            <a href="#story-stage">Meet POKO</a>
+            <a href="#capabilities">POKO vs Bear vs YETI</a>
             <a href="#faq">FAQ</a>
           </div>
         </div>
@@ -1845,6 +1989,11 @@
         <div id="pdpVariantsWrap">
           <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Edition</div>
           <div class="opt-grid" id="pdpVariants"></div>
+        </div>
+
+        <div id="pdpColorsWrap" style="display:none;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Color</div>
+          <div class="opt-grid" id="pdpColors"></div>
         </div>
 
         <div class="spec-grid" id="pdpSpecs"></div>
@@ -2015,13 +2164,76 @@
 
       const PRODUCTS = [
         {
-          id: 'yeti',
-          name: 'YETI AI Desk Companion',
+          id: 'poko',
+          name: 'POKO — Daily AI Companion',
           cat: 'companion stem',
           badge: 'Flagship',
           badgeClass: 'flagship',
+          basePrice: 1700,
+          shortDesc: 'Cordless daily assistant & companion in Matcha Green & White or Pink & White. Speaks Hindi & English, knows the web (weather, time & news), sets alarms & reminders, remembers things for you, and plays with 42+ emotions.',
+          fullDesc: 'Meet POKO — your daily assistant and companion designed to live right on your desk or bedside. Built with Wi-Fi, Bluetooth, USB-C rechargeable 400mAh battery, inbuilt microphone and speaker, and 42+ living emotions to play with you. Speak naturally in Hindi or English: POKO knows the web so it can run live web searches, tell you the weather, time, and latest news, set reminders and alarms for you, and remember things you share. Available in POKO Pro (₹2,700 — full Voice AI + 400mAh cordless battery, equivalent to YETI Pro) and POKO Lite (₹1,700 — all 42+ expressions, chimes, Pixel Notes & 15 desk cards, equivalent to YETI Lite), in Matcha Green & White or Pink & White.',
+          chips: ['Matcha Green & Pink', 'Hindi & English AI (Pro)', '400mAh · Web Search', '42+ Emotions'],
+          colors: [
+            { label: 'Matcha Green & White', short: 'Matcha Green', hex: '#4B7F62', hex2: '#F5EFE0', img: './assets/poko_matcha_realistic.jpg' },
+            { label: 'Pink & White', short: 'Pink & White', hex: '#E991A7', hex2: '#F8F6F2', img: './assets/poko_pink_realistic.jpg' }
+          ],
+          media: [
+            { type: 'img', src: './assets/poko_duo_realistic.jpg', label: 'Matcha & Pink Duo' },
+            { type: 'img', src: './assets/poko_matcha_realistic.jpg', label: 'Matcha Green & White' },
+            { type: 'img', src: './assets/poko_pink_realistic.jpg', label: 'Pink & White' },
+            { type: 'img', src: './assets/poko_hero.jpg', label: 'POKO Pro CAD 3/4' },
+            { type: 'img', src: './assets/poko_rear.jpg', label: 'Speaker & Dual USB-C' },
+            { type: 'img', src: './assets/poko_lite_rear.jpg', label: 'POKO Lite Rear & USB-C' }
+          ],
+          variants: [
+            { label: 'POKO Pro (Hindi & English AI · 400mAh Battery)', price: 2700 },
+            { label: 'POKO Lite (42+ Moods, Chimes & Desk Tools)', price: 1700 }
+          ],
+          specs: [
+            ['Models & Battery', 'POKO Pro (400mAh USB-C rechargeable) · POKO Lite (USB-C, YETI Lite features)'],
+            ['Languages & Audio', 'Supports Hindi, Hinglish & English · Inbuilt microphone & speaker (Pro)'],
+            ['Daily Assistant', 'Web search, weather, time, news, reminders, alarms & remembers things'],
+            ['Connectivity & Moods', 'Bluetooth + Wi-Fi · 42+ living emotions, head pats & Android app sync']
+          ]
+        },
+        {
+          id: 'bear',
+          name: 'Cozy Bear — Desk Companion',
+          cat: 'companion stem',
+          badge: 'New · Bear',
+          badgeClass: 'new',
+          basePrice: 1700,
+          shortDesc: 'Adorable seated bear-cub companion with round dimpled ears, stubby coral arms, and 3-toe sitting paw feet — packing all the features of YETI Lite.',
+          fullDesc: 'Meet Cozy Bear — our newest desk companion crafted in a chubby seated bear-cub silhouette with twin round teddy ears, curved coral bean-arms, and dark-slate 3-toe sitting paws. Powered by the same cheerful software as YETI Lite: 42+ living OLED emotions, head-pat affection memory, built-in chimes & mini piano, 15 live desk cards (clock, weather, air quality, Pomodoro focus timer), Pixel Notes, Doodle Pad, and Wi-Fi + Bluetooth phone app sync.',
+          chips: ['Cozy Bear-Paw', 'Same Features as YETI Lite', '42+ Emotions'],
+          colors: [
+            { label: 'Warm Cream & Coral', short: 'Warm Cream', hex: '#F5EFE0', hex2: '#EE8A7A', img: './assets/bear_realistic.jpg' }
+          ],
+          media: [
+            { type: 'img', src: './assets/bear_realistic.jpg', label: 'Desk Hero' },
+            { type: 'img', src: './assets/bear_cad_hero.jpg', label: 'CAD Front 3/4' },
+            { type: 'img', src: './assets/bear_cad_front.jpg', label: 'Front View' },
+            { type: 'img', src: './assets/bear_cad_rear.jpg', label: 'Rear & USB-C' },
+            { type: 'img', src: './assets/bear_cad_side.jpg', label: 'Side Profile' }
+          ],
+          variants: [
+            { label: 'Cozy Bear Companion (YETI Lite Features)', price: 1700 }
+          ],
+          specs: [
+            ['Design', 'Seated bear cub with round ears, coral arms & 3-toe paw feet'],
+            ['Personality', '42+ living emotions, head-pat reactions & cheerful melodies'],
+            ['Daily Desk Cards', 'Clock, weather, air quality, Pomodoro timer & habit tracker'],
+            ['Phone App', 'Wi-Fi + Bluetooth · Pixel Notes, Doodle Pad, Piano & Alarms']
+          ]
+        },
+        {
+          id: 'yeti',
+          name: 'YETI AI Desk Companion',
+          cat: 'companion stem',
+          badge: 'Classic',
+          badgeClass: 'flagship',
           basePrice: 1500,
-          shortDesc: 'Expressive desk companion with 42 living moods, head-pat memory, 15 live desk cards, and optional Hindi & English Voice AI.',
+          shortDesc: 'Our original horned desk companion with 42 living moods, head-pat memory, 15 live desk cards, and optional Hindi & English Voice AI.',
           fullDesc: 'Meet YETI — available as YETI Lite (₹1,500) for cheerful silent desk companionship, musical chimes, 42 moods, Pomodoro timer, and 15 live cards, or YETI Pro (₹2,500) with built-in speaker & mic so you can talk naturally in Hindi, Hinglish, or English, search the web, check weather, and hear spoken answers.',
           chips: ['42 Living Moods', 'Speaks Hindi & English (Pro)', '15 Desk Cards'],
           media: [
@@ -2040,32 +2252,6 @@
             ['YETI Pro Voice', 'Natural Hindi, Hinglish & English chats + web search'],
             ['Free AI Included', 'Generous daily voice chats + unlimited weather & news'],
             ['Phone App', 'Pixel Notes, Doodle Pad, Mini Piano, Alarms & 15 Cards']
-          ]
-        },
-        {
-          id: 'poko',
-          name: 'POKO Desktop Companion',
-          cat: 'companion',
-          badge: 'Cordless',
-          badgeClass: 'new',
-          basePrice: 2700,
-          shortDesc: 'Palm-sized cordless pebble companion with a rechargeable battery and all the same features as YETI Lite — completely wire-free.',
-          fullDesc: 'Meet POKO — a charming, cable-free robot pet you can carry anywhere on your desk, shelf, or bedside. It packs the exact same friendly features as YETI Lite: 42 living moods, head-pat affection memory, cheerful chimes & piano tunes, Pomodoro focus timer, 15 live cards, Pixel Notes, and Doodle Pad.',
-          chips: ['Cordless & Portable', 'Same Features as YETI Lite', '42 Moods'],
-          media: [
-            { type: 'img', src: './assets/poko_hero.jpg', label: 'Front 3/4' },
-            { type: 'img', src: './assets/poko_rear.jpg', label: 'Speaker & USB-C' },
-            { type: 'img', src: './assets/poko_front.jpg', label: 'Front View' },
-            { type: 'img', src: './assets/poko_side.jpg', label: 'Side Profile' }
-          ],
-          variants: [
-            { label: 'POKO Cordless Companion', price: 2700 }
-          ],
-          specs: [
-            ['Portability', 'Built-in rechargeable battery · Easy USB-C charging'],
-            ['Personality', '42 animated moods, head-pat reactions & melodies'],
-            ['Daily Desk Cards', 'Clock, weather, air quality, Pomodoro & habit tracker'],
-            ['Phone App', 'Pixel Notes, 128×64 Doodle Pad, Piano & Wake Alarms']
           ]
         },
         {
@@ -2187,8 +2373,11 @@
       let savedOrders = [];
       let activePromo = null;
       let activeCat = 'all';
-      let activeShowcaseId = 'yeti';
-      let pdpState = { product: null, variantIdx: 0 };
+      let activeShowcaseId = 'poko';
+      let activeShowcaseColor = 'duo';
+      let selectedCardColors = { poko: 0, bear: 0 };
+      let tierSelectedColors = { 'poko-pro': 0, 'poko-lite': 0 };
+      let pdpState = { product: null, variantIdx: 0, colorIdx: 0 };
       let lastOrderRecord = null;
       let toastTimer = null;
 
@@ -2237,43 +2426,43 @@
         el.addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('open'));
       });
 
-      /* ANIMATED STORY STAGE (HINDI VOICE, WEB SEARCH, WEATHER, MOODS) */
+      /* ANIMATED STORY STAGE (POKO DAILY ASSISTANT: HINDI VOICE, WEB SEARCH, REMINDERS & MEMORY) */
       const STORY_SCENES = {
         hindi: {
-          badge: 'HINDI + HINGLISH VOICE',
+          badge: 'HINDI + ENGLISH VOICE',
           tag: 'Speaks Hindi, Hinglish & English naturally',
-          youLabel: 'You say in Hindi / Hinglish',
-          youText: '"Yeti, aaj thoda thak gaya hoon — kuch mast sunao aur kaam pe focus karwao!"',
-          botLabel: 'YETI Pro replies out loud',
+          youLabel: 'You say in Hindi / English',
+          youText: '"POKO, aaj thoda thak gaya hoon — kuch mast sunao aur kaam pe focus karwao!"',
+          botLabel: 'POKO replies out loud',
           botText: '"Arre tension mat lo! Ek ghoot paani piyo, main 25-minute Focus timer laga deta hoon — saath mein khatam karte hain!"',
-          explain: 'YETI Pro understands everyday Hindi, Hinglish, and English smoothly — so talking to your desk buddy feels like chatting with a friend, not giving stiff commands.'
+          explain: 'With an inbuilt microphone, speaker, Wi-Fi, Bluetooth, and a 400mAh rechargeable battery, POKO Pro understands everyday Hindi, Hinglish, and English smoothly — like chatting with a real friend.'
         },
         search: {
-          badge: 'LIVE WEB SEARCH',
-          tag: 'Finds real-time answers & fun facts',
-          youLabel: 'You ask anything',
-          youText: '"Kal raat match kaun jeeta? Aur space ka ek fun fact bhi batao!"',
-          botLabel: 'Searches the web & replies',
-          botText: '"Live web se check kiya — India jeet gayi! Aur space fact: Venus par ek din uske poore ek saal se bhi lamba hota hai."',
-          explain: 'Curiosity never waits. YETI Pro looks up live web answers, Wikipedia facts, breaking news, and word meanings in seconds and explains them out loud.'
+          badge: 'KNOWS THE WEB & NEWS',
+          tag: 'Live web search, time & headlines',
+          youLabel: 'You ask POKO anything',
+          youText: '"POKO, abhi time kya hua hai, aaj ki top news batao, aur kal cricket match kaun jeeta?"',
+          botLabel: 'POKO searches the web & replies',
+          botText: '"Abhi 6:15 PM hue hain! Live web se check kiya — India jeet gayi, aur aaj ki top tech & space news bhi sunata hoon!"',
+          explain: 'POKO knows the web. Ask for the current time, breaking news, live cricket scores, science facts, or quick answers — POKO searches the web and speaks back in seconds.'
         },
         weather: {
-          badge: 'WEATHER & RAIN CHECK',
-          tag: 'Live forecast + desk weather cards',
+          badge: 'WEATHER, ALARMS & REMINDERS',
+          tag: 'Checks weather + sets alarms & reminders',
           youLabel: 'You ask before stepping out',
-          youText: '"Yeti, Dilli mein aaj baarish hogi kya? Mausam kaisa hai?"',
-          botLabel: 'Checks live weather & warns you',
-          botText: '"Abhi 27°C hai aur halke baadal chhaye hain — shaam ko baarish ka chance hai, toh umbrella saath rakh lena!"',
-          explain: 'Get instant spoken weather updates anytime — plus YETI Lite, POKO, and YETI Pro all show live temperature, rain alerts, and air quality right on their screens.'
+          youText: '"POKO, aaj mausam kaisa hai? Aur kal subah 7 baje ka alarm aur 5 baje gym reminder set kar do."',
+          botLabel: 'Checks weather & saves your alarm',
+          botText: '"Abhi 27°C hai aur shaam ko halki baarish ho sakti hai — umbrella rakh lena! Kal 7:00 AM alarm aur 5:00 PM gym reminder set kar diya."',
+          explain: 'Get instant spoken weather updates anytime, set wake-up alarms, and add daily reminders hands-free — POKO keeps your schedule organized right on your desk.'
         },
         moods: {
-          badge: 'HEAD PATS, NOTES & FOCUS',
-          tag: '42 moods, affection memory & Pixel Notes',
-          youLabel: 'You pat its head or send a note',
-          youText: 'Tap its head after finishing work — or send a cute Pixel Note from your phone.',
-          botLabel: 'Reacts with heart eyes & chimes',
-          botText: '"Purr! Affection +5 — Your friend remembers your kindness and lights up with heart eyes and a cheerful tune!"',
-          explain: 'Available on YETI Lite, POKO, and YETI Pro — tap its head for happy reactions, run 25-minute Pomodoro study sessions, draw doodles, or send Pixel Notes from your phone.'
+          badge: 'REMEMBERS YOU & 42+ EMOTIONS',
+          tag: 'Personal memory, head pats & 42+ living moods',
+          youLabel: 'You share something or pat its head',
+          youText: '"POKO, yaad rakhna mera physics exam Friday ko hai!" (and tap its head goodnight)',
+          botLabel: 'Remembers it & lights up with heart eyes',
+          botText: '"Done! Friday ka physics exam yaad rakhunga. Purr! Affection +5 — good night, main subah time se utha dunga!"',
+          explain: 'POKO remembers things you tell it, reacts to gentle head pats, and plays with 42+ living emotions — available across POKO Pro, POKO Lite, Cozy Bear, and YETI.'
         }
       };
 
@@ -2309,7 +2498,7 @@
       }, 5500);
 
       /* BENTO INTERACTIVE ELEMENTS */
-      const patLines = ['HAPPY PURR · LOVES PATS', 'BLUSHING · BOND GROWS', 'HEART EYES · YOUR BUDDY'];
+      const patLines = ['REMEMBERS YOUR NOTES & DATES', 'HAPPY PURR · LOVES HEAD PATS', 'HEART EYES · YOUR DAILY BUDDY'];
       let patIdx = 0;
       document.getElementById('bentoPatBtn').addEventListener('click', () => {
         patIdx = (patIdx + 1) % patLines.length;
@@ -2330,8 +2519,18 @@
         if (!p) return;
         activeShowcaseId = id;
         document.querySelectorAll('.sc-tab').forEach((b) => b.classList.toggle('active', b.getAttribute('data-sc') === id));
+        const colorRow = document.getElementById('scColorRow');
+        if (colorRow) {
+          colorRow.style.display = id === 'poko' ? 'flex' : 'none';
+        }
+        let imgSrc = p.media[0].src;
+        if (id === 'poko') {
+          if (activeShowcaseColor === 'matcha') imgSrc = './assets/poko_matcha_realistic.jpg';
+          else if (activeShowcaseColor === 'pink') imgSrc = './assets/poko_pink_realistic.jpg';
+          else imgSrc = './assets/poko_duo_realistic.jpg';
+        }
         document.getElementById('scBadge').textContent = p.badge.toUpperCase();
-        document.getElementById('scImg').src = p.media[0].src;
+        document.getElementById('scImg').src = imgSrc;
         document.getElementById('scImg').alt = p.name;
         document.getElementById('scPrice').textContent = (p.variants.length > 1 ? 'From ' : '') + fmtINR(p.basePrice);
         document.getElementById('scTitle').textContent = p.name;
@@ -2341,18 +2540,50 @@
       document.querySelectorAll('.sc-tab').forEach((btn) => {
         btn.addEventListener('click', () => renderShowcase(btn.getAttribute('data-sc')));
       });
-      document.getElementById('scDetailBtn').addEventListener('click', () => openPdp(activeShowcaseId));
+      document.querySelectorAll('[data-sc-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeShowcaseColor = btn.getAttribute('data-sc-color');
+          document.querySelectorAll('[data-sc-color]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderShowcase('poko');
+        });
+      });
+      document.getElementById('scDetailBtn').addEventListener('click', () => {
+        const cIdx = activeShowcaseId === 'poko' && activeShowcaseColor === 'pink' ? 1 : 0;
+        openPdp(activeShowcaseId, cIdx);
+      });
       document.getElementById('scAddBtn').addEventListener('click', () => {
         const p = PRODUCTS.find((x) => x.id === activeShowcaseId);
-        if (p) addToCart(p, p.variants[0], true);
+        if (!p) return;
+        let cObj = p.colors ? p.colors[0] : null;
+        if (p.id === 'poko' && p.colors) {
+          cObj = activeShowcaseColor === 'pink' ? p.colors[1] : p.colors[0];
+        }
+        addToCart(p, p.variants[0], true, cObj);
       });
 
-      /* DIRECT ADD PRESETS FROM COMPARE SECTION */
+      /* TIER COLOR PICKERS & DIRECT ADD PRESETS FROM COMPARE SECTION */
+      document.querySelectorAll('[data-tier-color-group]').forEach((group) => {
+        const gName = group.getAttribute('data-tier-color-group');
+        const pills = group.querySelectorAll('.color-pill');
+        pills.forEach((pill, idx) => {
+          pill.addEventListener('click', () => {
+            tierSelectedColors[gName] = idx;
+            pills.forEach((x) => x.classList.remove('active'));
+            pill.classList.add('active');
+          });
+        });
+      });
+
       document.querySelectorAll('[data-add-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const [pid, vIdx] = btn.getAttribute('data-add-preset').split(':');
           const p = PRODUCTS.find((x) => x.id === pid);
-          if (p) addToCart(p, p.variants[Number(vIdx) || 0] || p.variants[0], true);
+          if (!p) return;
+          const gName = btn.getAttribute('data-color-group');
+          const cIdx = gName && typeof tierSelectedColors[gName] === 'number' ? tierSelectedColors[gName] : 0;
+          const cObj = p.colors ? (p.colors[cIdx] || p.colors[0]) : null;
+          addToCart(p, p.variants[Number(vIdx) || 0] || p.variants[0], true, cObj);
         });
       });
 
@@ -2376,10 +2607,22 @@
           const card = document.createElement('article');
           card.className = 'p-card';
           const priceTxt = (p.variants.length > 1 ? 'From ' : '') + fmtINR(p.basePrice);
+          const cIdx = typeof selectedCardColors[p.id] === 'number' ? selectedCardColors[p.id] : 0;
+          const activeColor = p.colors && p.colors.length ? (p.colors[cIdx] || p.colors[0]) : null;
+          const cardImg = (p.id === 'poko' && p.colors && activeColor)
+            ? activeColor.img
+            : p.media[0].src;
+          const colorBarHtml = p.colors && p.colors.length > 1
+            ? `<div class="p-colors">${p.colors.map((c, idx) => `
+                <button type="button" class="color-pill ${idx === cIdx ? 'active' : ''}" data-card-color="${p.id}:${idx}">
+                  <span class="color-swatch" style="background:linear-gradient(135deg,${c.hex} 50%,${c.hex2} 50%);"></span>${c.short || c.label}
+                </button>`).join('')}</div>`
+            : '';
+
           card.innerHTML = `
             <div class="p-thumb" data-open="${p.id}">
               <span class="p-badge ${p.badgeClass}">${p.badge}</span>
-              <img src="${p.media[0].src}" alt="${p.name}" loading="lazy" />
+              <img src="${cardImg}" alt="${p.name}" loading="lazy" />
             </div>
             <div class="p-body">
               <div>
@@ -2389,6 +2632,7 @@
                 </div>
                 <p class="p-desc">${p.shortDesc}</p>
                 <div class="p-chips">${p.chips.map((c) => `<span class="p-chip">${c}</span>`).join('')}</div>
+                ${colorBarHtml}
               </div>
               <div class="p-actions">
                 <button type="button" class="btn btn-outline" data-open="${p.id}">Details &amp; Editions</button>
@@ -2411,13 +2655,29 @@
           grid.appendChild(more);
         }
 
+        grid.querySelectorAll('[data-card-color]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const [pid, idxStr] = btn.getAttribute('data-card-color').split(':');
+            selectedCardColors[pid] = Number(idxStr) || 0;
+            renderCatalog();
+          });
+        });
+
         grid.querySelectorAll('[data-open]').forEach((el) => {
-          el.addEventListener('click', () => openPdp(el.getAttribute('data-open')));
+          el.addEventListener('click', () => {
+            const pid = el.getAttribute('data-open');
+            const cIdx = typeof selectedCardColors[pid] === 'number' ? selectedCardColors[pid] : 0;
+            openPdp(pid, cIdx);
+          });
         });
         grid.querySelectorAll('[data-quick-add]').forEach((el) => {
           el.addEventListener('click', () => {
             const p = PRODUCTS.find((x) => x.id === el.getAttribute('data-quick-add'));
-            if (p) addToCart(p, p.variants[0], true);
+            if (!p) return;
+            const cIdx = typeof selectedCardColors[p.id] === 'number' ? selectedCardColors[p.id] : 0;
+            const cObj = p.colors ? (p.colors[cIdx] || p.colors[0]) : null;
+            addToCart(p, p.variants[0], true, cObj);
           });
         });
       }
@@ -2443,23 +2703,27 @@
         }
       }
 
-      function openPdp(productId) {
+      function openPdp(productId, initialColorIdx) {
         const p = PRODUCTS.find((x) => x.id === productId);
         if (!p) return;
-        pdpState = { product: p, variantIdx: 0 };
+        const cStart = typeof initialColorIdx === 'number' ? initialColorIdx : 0;
+        pdpState = { product: p, variantIdx: 0, colorIdx: cStart };
 
         document.getElementById('pdpTag').textContent = p.badge;
         document.getElementById('pdpTitle').textContent = p.name;
         document.getElementById('pdpDesc').textContent = p.fullDesc;
         document.getElementById('pdpPrice').textContent = fmtINR(p.variants[0].price);
 
-        setPdpMedia(p.media[0]);
+        const initialMedia = (p.colors && p.colors[cStart] && p.colors[cStart].img && p.id === 'poko')
+          ? { type: 'img', src: p.colors[cStart].img, label: p.colors[cStart].label }
+          : p.media[0];
+        setPdpMedia(initialMedia);
         const thumbs = document.getElementById('pdpThumbs');
         thumbs.innerHTML = '';
         p.media.forEach((m, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'pdp-thumb' + (idx === 0 ? ' active' : '');
+          btn.className = 'pdp-thumb' + (m.src === initialMedia.src ? ' active' : '');
           btn.innerHTML = `<img src="${m.type === 'video' ? m.poster : m.src}" alt="${m.label}" />`;
           btn.addEventListener('click', () => {
             thumbs.querySelectorAll('.pdp-thumb').forEach((t) => t.classList.remove('active'));
@@ -2485,6 +2749,33 @@
           vWrap.appendChild(b);
         });
 
+        const cWrapOuter = document.getElementById('pdpColorsWrap');
+        const cWrap = document.getElementById('pdpColors');
+        cWrap.innerHTML = '';
+        if (p.colors && p.colors.length) {
+          cWrapOuter.style.display = 'block';
+          p.colors.forEach((c, idx) => {
+            const cb = document.createElement('button');
+            cb.type = 'button';
+            cb.className = 'color-pill' + (idx === cStart ? ' active' : '');
+            cb.innerHTML = `<span class="color-swatch" style="background:linear-gradient(135deg,${c.hex} 50%,${c.hex2} 50%);"></span>${c.label}`;
+            cb.addEventListener('click', () => {
+              pdpState.colorIdx = idx;
+              cWrap.querySelectorAll('.color-pill').forEach((x) => x.classList.remove('active'));
+              cb.classList.add('active');
+              if (c.img) {
+                setPdpMedia({ type: 'img', src: c.img, label: c.label });
+                thumbs.querySelectorAll('.pdp-thumb').forEach((t, tIdx) => {
+                  t.classList.toggle('active', p.media[tIdx] && p.media[tIdx].src === c.img);
+                });
+              }
+            });
+            cWrap.appendChild(cb);
+          });
+        } else {
+          cWrapOuter.style.display = 'none';
+        }
+
         document.getElementById('pdpSpecs').innerHTML = p.specs
           .map(([k, v]) => `<div><strong>${k}</strong><span>${v}</span></div>`).join('');
 
@@ -2498,30 +2789,34 @@
       document.getElementById('pdpAddBtn').addEventListener('click', () => {
         const p = pdpState.product;
         if (!p) return;
-        addToCart(p, p.variants[pdpState.variantIdx], true);
+        const cObj = p.colors && p.colors.length ? p.colors[pdpState.colorIdx] : null;
+        addToCart(p, p.variants[pdpState.variantIdx], true, cObj);
         document.getElementById('pdpOverlay').classList.remove('open');
       });
       document.getElementById('pdpBuyNowBtn').addEventListener('click', () => {
         const p = pdpState.product;
         if (!p) return;
-        addToCart(p, p.variants[pdpState.variantIdx], false);
+        const cObj = p.colors && p.colors.length ? p.colors[pdpState.colorIdx] : null;
+        addToCart(p, p.variants[pdpState.variantIdx], false, cObj);
         document.getElementById('pdpOverlay').classList.remove('open');
         openCheckout();
       });
 
       /* SHOPPING CART & BAG DRAWER */
-      function addToCart(product, variant, openDrawer) {
-        const key = `${product.id}__${variant.label}`;
+      function addToCart(product, variant, openDrawer, colorObj) {
+        const colorLabel = colorObj ? colorObj.label : (product.colors && product.colors.length ? product.colors[0].label : 'Standard Edition');
+        const itemImg = (colorObj && colorObj.img) ? colorObj.img : product.media[0].src;
+        const key = `${product.id}__${variant.label}__${colorLabel}`;
         const existing = cart.find((i) => i.key === key);
         if (existing) existing.qty += 1;
         else cart.push({
           key, id: product.id, name: product.name,
-          variant: variant.label, color: 'Standard Edition', price: variant.price,
-          img: product.media[0].src, qty: 1
+          variant: variant.label, color: colorLabel, price: variant.price,
+          img: itemImg, qty: 1
         });
         persist();
         renderCart();
-        showToast(`Added ${product.name} to bag`);
+        showToast(`Added ${product.name}${colorObj ? ' (' + colorLabel + ')' : ''} to bag`);
         if (openDrawer) document.getElementById('cartOverlay').classList.add('open');
       }
 
@@ -2545,7 +2840,7 @@
           body.innerHTML = `
             <div style="text-align:center; padding:42px 16px; color:var(--ink-3);">
               <h4 style="color:var(--ink); margin-bottom:6px;">Your bag is empty</h4>
-              <p style="font-size:0.86rem; margin-bottom:16px;">Explore YETI Pro, POKO, Astro V10, or Otto Minion Edition to get started.</p>
+              <p style="font-size:0.86rem; margin-bottom:16px;">Explore POKO Pro, Cozy Bear, YETI Pro, or Astro V10 to get started.</p>
               <button type="button" class="btn btn-dark btn-sm" id="emptyShopBtn">Browse Products</button>
             </div>
           `;
@@ -2569,7 +2864,7 @@
                     <strong style="font-size:0.88rem;">${item.name}</strong>
                     <button type="button" data-rm="${idx}" style="border:none; background:none; color:var(--ink-3); cursor:pointer; font-size:0.8rem;">✕</button>
                   </div>
-                  <div style="font-size:0.75rem; color:var(--ink-3);">${item.variant}</div>
+                  <div style="font-size:0.75rem; color:var(--ink-3);">${item.variant}${item.color && item.color !== 'Standard Edition' ? ' · ' + item.color : ''}</div>
                   <div class="qty-row">
                     <div class="qty-ctrl">
                       <button type="button" data-dec="${idx}">−</button>
@@ -2622,6 +2917,11 @@
         }
       });
 
+      document.getElementById('demoAddPokoProBtn').addEventListener('click', () => {
+        const poko = PRODUCTS.find((p) => p.id === 'poko');
+        addToCart(poko, poko.variants[0], true, poko.colors[0]);
+      });
+
       document.getElementById('demoAddProBtn').addEventListener('click', () => {
         const yeti = PRODUCTS.find((p) => p.id === 'yeti');
         addToCart(yeti, yeti.variants[1], true);
@@ -2654,7 +2954,7 @@
         showPayError('');
         document.getElementById('rzpPayAmountLabel').textContent = fmtINR(t.total);
         document.getElementById('payRazorpayBtn').textContent = `Pay ${fmtINR(t.total)} with Razorpay →`;
-        const lines = cart.map((i) => `<div>• ${i.qty}× ${i.name} (${i.variant}) — <strong>${fmtINR(i.price * i.qty)}</strong></div>`).join('');
+        const lines = cart.map((i) => `<div>• ${i.qty}× ${i.name} (${i.variant}${i.color && i.color !== 'Standard Edition' ? ' · ' + i.color : ''}) — <strong>${fmtINR(i.price * i.qty)}</strong></div>`).join('');
         const extra = `
           <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:6px;">
             Subtotal: ${fmtINR(t.subtotal)}${t.discount ? ` · Promo (${activePromo}): -${fmtINR(t.discount)}` : ''} · Shipping: ${t.shipping === 0 ? 'FREE' : fmtINR(t.shipping)}
@@ -2801,7 +3101,7 @@
 
               const finalOrderId = verifyData.merchant_order_id || orderData.merchant_order_id || merchantOrderId;
               const modeLabel = `Razorpay Verified (${rzpResponse.razorpay_payment_id})`;
-              const itemLines = cart.map((i) => `- ${i.qty}× ${i.name} (${i.variant}) = ${fmtINR(i.price * i.qty)}`).join('\n');
+              const itemLines = cart.map((i) => `- ${i.qty}× ${i.name} (${i.variant}${i.color && i.color !== 'Standard Edition' ? ' · ' + i.color : ''}) = ${fmtINR(i.price * i.qty)}`).join('\n');
               const receipt =
 `NEVER LABS PAID ORDER #${finalOrderId}
 ------------------------
@@ -3020,7 +3320,7 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
         }
       }
 
-      renderShowcase('yeti');
+      renderShowcase('poko');
       renderCatalog();
       renderCart();
       renderInstaReels();
