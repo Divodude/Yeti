@@ -2609,6 +2609,21 @@
         savedOrders = JSON.parse(localStorage.getItem('nl_orders_v2') || '[]');
       } catch (e) { cart = []; savedOrders = []; }
 
+      let lastBackendWarmAt = 0;
+      function warmBackend() {
+        const now = Date.now();
+        if (now - lastBackendWarmAt < 45000) return;
+        lastBackendWarmAt = now;
+        try {
+          fetch(`${STORE_CONFIG.backendApiBase}/health`, {
+            method: 'GET',
+            mode: 'cors',
+            cache: 'no-store',
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
       function persist() {
         try {
           localStorage.setItem('nl_cart_v2', JSON.stringify(cart));
@@ -2927,6 +2942,7 @@
       }
 
       function openPdp(productId, initialColorIdx) {
+        warmBackend();
         const p = PRODUCTS.find((x) => x.id === productId);
         if (!p) return;
         const cStart = typeof initialColorIdx === 'number' ? initialColorIdx : 0;
@@ -3027,6 +3043,7 @@
 
       /* SHOPPING CART & BAG DRAWER */
       function addToCart(product, variant, openDrawer, colorObj) {
+        warmBackend();
         const colorLabel = colorObj ? colorObj.label : (product.colors && product.colors.length ? product.colors[0].label : 'Standard Edition');
         const itemImg = (colorObj && colorObj.img) ? colorObj.img : product.media[0].src;
         const key = `${product.id}__${variant.label}__${colorLabel}`;
@@ -3542,6 +3559,7 @@
       }
 
       function openCheckout() {
+        warmBackend();
         if (!cart.length) {
           showToast('Add a robot to your bag first!');
           return;
@@ -3949,6 +3967,7 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
       renderCart();
       renderInstaReels();
       setStoryScene('hindi', false);
+      warmBackend();
       requestAnimationFrame(renderAnimations);
     })();
   </script>
