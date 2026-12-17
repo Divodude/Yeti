@@ -1251,16 +1251,172 @@
       margin-bottom: 14px;
       line-height: 1.4;
     }
-    .receipt-box {
-      background: var(--bg);
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.77rem;
+    .confirm-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--sage-soft);
+      border: 1px solid rgba(75, 127, 98, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .confirm-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .confirm-banner strong {
+      display: block;
+      color: var(--sage-hover);
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+    .confirm-banner p {
+      font-size: 0.82rem;
       color: var(--ink-2);
-      white-space: pre-wrap;
-      margin: 14px 0 18px;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .bill-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 0 0 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .bill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .bill-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .bill-brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .bill-brand-sub {
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+    .bill-meta {
+      text-align: right;
+    }
+    .bill-paid-pill {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage-hover);
+      border: 1px solid rgba(75, 127, 98, 0.35);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+    }
+    .bill-order-no {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bill-date {
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+    .bill-items {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bill-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .bill-item-name {
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .bill-item-sub {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .bill-item-price {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .bill-totals {
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+    .bill-total-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bill-total-grand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .bill-ship {
+      padding-top: 11px;
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .bill-ship-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+    .bill-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     /* Footer */
@@ -1333,7 +1489,8 @@
       .checkout-modal { padding: 18px 14px; max-height: 92dvh; overflow-y: auto; }
       .step-indicator { flex-wrap: wrap; gap: 6px; }
       .step-pill { font-size: 0.74rem; padding: 6px 10px; }
-      #coStep3 > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+      .bill-actions { grid-template-columns: 1fr; }
+      .bill-card { padding: 14px; }
       #instaReelsGrid { grid-template-columns: 1fr !important; }
       #instaReelsGrid iframe { height: 440px !important; }
       footer { padding-bottom: 84px; }
@@ -2105,18 +2262,24 @@
 
       <!-- STEP 3: PAYMENT VERIFIED & ORDER PLACED -->
       <div id="coStep3" style="display:none;">
-        <div style="background:var(--sage-soft); border:1px solid rgba(75,127,98,0.35); border-radius:14px; padding:14px 16px; margin-bottom:14px;">
-          <strong style="color:var(--sage-hover); font-size:1rem;">Payment Verified &amp; Order Placed! ID: <span id="confirmedOrderId" class="mono">NL-000000</span></strong>
-          <p id="orderSubmitStatus" style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Payment verified! Never Labs has started making your robot and will notify you on WhatsApp/Email when it ships.</p>
+        <div class="confirm-banner">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <div>
+            <strong>Order Confirmed · <span id="confirmedOrderId" class="mono">NL-000000</span></strong>
+            <p id="orderSubmitStatus">Thank you! Your payment is verified and Never Labs has started building your robot.</p>
+          </div>
         </div>
-        <div class="receipt-box" id="confirmedReceipt"></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-          <a id="confirmWaBtn" href="https://wa.me/917275046435" target="_blank" rel="noopener" class="btn btn-sage">Send Order on WhatsApp</a>
-          <a id="confirmIgBtn" href="https://ig.me/m/never_labs" target="_blank" rel="noopener" class="btn btn-terra">Send on Instagram DM</a>
-        </div>
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn btn-outline" style="flex:1;" id="copyReceiptBtn">Copy Receipt</button>
-          <button type="button" class="btn btn-dark" style="flex:1;" id="doneOrderBtn">Continue Shopping</button>
+        <div class="bill-card" id="confirmedBillCard"></div>
+        <div class="bill-actions">
+          <button type="button" class="btn btn-sage" id="downloadBillBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Bill (PNG)
+          </button>
+          <button type="button" class="btn btn-dark" id="doneOrderBtn">Continue Shopping</button>
         </div>
       </div>
     </div>
@@ -2927,6 +3090,362 @@
         addToCart(yeti, yeti.variants[1], true);
       });
 
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripBackendIds(text) {
+        return String(text || '')
+          .split('\n')
+          .filter((line) => !/^\s*Razorpay\s+(Payment|Order)\s+ID\s*:/i.test(line))
+          .join('\n');
+      }
+
+      function renderBillHtml(bill) {
+        const itemsHtml = (bill.items || []).map((i) => `
+          <div class="bill-item-row">
+            <div>
+              <div class="bill-item-name">${escapeHtml(i.name)}</div>
+              <div class="bill-item-sub">${escapeHtml(i.variant)}${i.color && i.color !== 'Standard Edition' ? ' · ' + escapeHtml(i.color) : ''} · Qty ${Number(i.qty || 1)} × ${fmtINR(i.price)}</div>
+            </div>
+            <div class="bill-item-price">${fmtINR(Number(i.price || 0) * Number(i.qty || 1))}</div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bill-head">
+            <div class="bill-brand">
+              <svg viewBox="0 0 120 120" width="32" height="32" fill="none" aria-hidden="true">
+                <rect width="120" height="120" rx="28" fill="#F7F5F0"/>
+                <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
+                <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
+                <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
+                <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="bill-brand-title">Never Labs</div>
+                <div class="bill-brand-sub">Order Bill · Razorpay Verified</div>
+              </div>
+            </div>
+            <div class="bill-meta">
+              <div class="bill-paid-pill">Paid</div>
+              <div class="bill-order-no">#${escapeHtml(bill.orderId)}</div>
+              <div class="bill-date">${escapeHtml(bill.date)}</div>
+            </div>
+          </div>
+          <div class="bill-items">${itemsHtml}</div>
+          <div class="bill-totals">
+            <div class="bill-total-line"><span>Subtotal</span><span>${fmtINR(bill.subtotal)}</span></div>
+            ${bill.discount ? `<div class="bill-total-line" style="color:var(--sage-hover);"><span>Promo (${escapeHtml(bill.promoCode)})</span><span>-${fmtINR(bill.discount)}</span></div>` : ''}
+            <div class="bill-total-line"><span>Shipping</span><span>${bill.shipping === 0 ? 'FREE' : fmtINR(bill.shipping)}</span></div>
+            <div class="bill-total-grand"><span>Total Paid</span><span>${fmtINR(bill.total)}</span></div>
+          </div>
+          <div class="bill-ship">
+            <div class="bill-ship-label">Deliver To</div>
+            <div><strong>${escapeHtml(bill.customerName)}</strong> · ${escapeHtml(bill.customerPhone)}</div>
+            <div>${escapeHtml(bill.shippingAddress)}</div>
+            ${bill.customerEmail ? `<div>Email: ${escapeHtml(bill.customerEmail)}</div>` : ''}
+            ${bill.note ? `<div>Note: ${escapeHtml(bill.note)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        if (!words.length) return [''];
+        const lines = [];
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            line = test;
+          } else {
+            lines.push(line);
+            line = words[i];
+          }
+        }
+        lines.push(line);
+        return lines;
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function downloadBillPng(bill) {
+        if (!bill) return;
+        const scale = 2;
+        const width = 560;
+        const pad = 28;
+        const cardX = pad;
+        const cardY = pad;
+        const cardW = width - pad * 2;
+        const innerX = cardX + 28;
+        const innerW = cardW - 56;
+
+        const probe = document.createElement('canvas').getContext('2d');
+        const preparedItems = (bill.items || []).map((item) => {
+          probe.font = '700 15px "Plus Jakarta Sans", -apple-system, sans-serif';
+          const titleLines = wrapCanvasText(probe, item.name, innerW - 110);
+          const sub = `${item.variant}${item.color && item.color !== 'Standard Edition' ? ' · ' + item.color : ''} · Qty ${Number(item.qty || 1)} × ${fmtINR(item.price)}`;
+          probe.font = '500 12.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+          const subLines = wrapCanvasText(probe, sub, innerW - 110);
+          return { item, titleLines, subLines, blockH: titleLines.length * 20 + subLines.length * 17 + 12 };
+        });
+
+        probe.font = '700 13.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+        const customerLines = wrapCanvasText(probe, `${bill.customerName} · ${bill.customerPhone}`, innerW);
+        probe.font = '500 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+        const addrLines = wrapCanvasText(probe, bill.shippingAddress, innerW);
+        const emailLines = bill.customerEmail ? wrapCanvasText(probe, 'Email: ' + bill.customerEmail, innerW) : [];
+        const noteLines = bill.note ? wrapCanvasText(probe, 'Note: ' + bill.note, innerW) : [];
+
+        const itemsHeight = preparedItems.reduce((s, x) => s + x.blockH, 0);
+        const totalsRowsHeight = (2 + (bill.discount ? 1 : 0)) * 24;
+        const shipLinesHeight = customerLines.length * 20 + (addrLines.length + emailLines.length + noteLines.length) * 19;
+        const cardH = 124 + itemsHeight + 4 + 24 + totalsRowsHeight + 54 + 24 + 20 + shipLinesHeight + 14 + 22 + 16 + 26;
+        const height = cardH + pad * 2;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        // Outer cream background
+        ctx.fillStyle = '#F6F4EE';
+        ctx.fillRect(0, 0, width, height);
+
+        // White bill card
+        ctx.fillStyle = '#FFFFFF';
+        roundRectPath(ctx, cardX, cardY, cardW, cardH, 22);
+        ctx.fill();
+        ctx.strokeStyle = '#CEC7B7';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Brand mark
+        const lx = innerX;
+        const ly = cardY + 26;
+        ctx.fillStyle = '#F7F5F0';
+        roundRectPath(ctx, lx, ly, 42, 42, 10);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 2.6;
+        roundRectPath(ctx, lx + 6, ly + 6, 30, 30, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#4B7F62';
+        ctx.fillRect(lx + 10, ly + 4, 11, 4);
+        ctx.fillStyle = '#D95C3A';
+        ctx.beginPath();
+        ctx.arc(lx + 30, ly + 12, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lx + 12, ly + 28);
+        ctx.lineTo(lx + 12, ly + 15);
+        ctx.lineTo(lx + 21, ly + 27);
+        ctx.lineTo(lx + 29, ly + 27);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(lx + 21, ly + 14);
+        ctx.lineTo(lx + 21, ly + 22);
+        ctx.stroke();
+
+        // Brand name & subtitle
+        ctx.fillStyle = '#141413';
+        ctx.font = '700 18px "Space Grotesk", "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Never Labs', lx + 52, ly + 18);
+        ctx.fillStyle = '#7A7870';
+        ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Order Bill · Razorpay Verified', lx + 52, ly + 36);
+
+        // Right-aligned PAID pill, Order ID & Date
+        const rightX = innerX + innerW;
+        ctx.fillStyle = '#EDF5F0';
+        roundRectPath(ctx, rightX - 54, ly, 54, 21, 10.5);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(75, 127, 98, 0.4)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = '#3B684F';
+        ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAID', rightX - 27, ly + 14);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#141413';
+        ctx.font = '700 13.5px "JetBrains Mono", monospace';
+        ctx.fillText('#' + bill.orderId, rightX, ly + 39);
+        ctx.fillStyle = '#7A7870';
+        ctx.font = '500 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(bill.date, rightX, ly + 55);
+        ctx.textAlign = 'left';
+
+        // Dashed divider
+        let y = cardY + 100;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#CEC7B7';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(rightX, y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Items
+        y += 24;
+        preparedItems.forEach(({ item, titleLines, subLines }) => {
+          ctx.fillStyle = '#141413';
+          ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+          titleLines.forEach((line, idx) => {
+            ctx.fillText(line, innerX, y + idx * 20);
+          });
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtINR(Number(item.price || 0) * Number(item.qty || 1)), rightX, y);
+          ctx.textAlign = 'left';
+
+          const subStart = y + titleLines.length * 20;
+          ctx.fillStyle = '#7A7870';
+          ctx.font = '500 12.5px "Plus Jakarta Sans", sans-serif';
+          subLines.forEach((line, idx) => {
+            ctx.fillText(line, innerX, subStart + idx * 17);
+          });
+          y = subStart + subLines.length * 17 + 12;
+        });
+
+        // Solid divider
+        y += 4;
+        ctx.strokeStyle = '#E4DFD3';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(rightX, y);
+        ctx.stroke();
+
+        // Totals
+        y += 24;
+        const drawTotalRow = (label, val, color) => {
+          ctx.fillStyle = color || '#4A4A45';
+          ctx.font = '500 13.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(label, innerX, y);
+          ctx.textAlign = 'right';
+          ctx.fillText(val, rightX, y);
+          ctx.textAlign = 'left';
+          y += 24;
+        };
+        drawTotalRow('Subtotal', fmtINR(bill.subtotal));
+        if (bill.discount) {
+          drawTotalRow(`Promo (${bill.promoCode})`, '-' + fmtINR(bill.discount), '#3B684F');
+        }
+        drawTotalRow('Shipping', bill.shipping === 0 ? 'FREE' : fmtINR(bill.shipping));
+
+        // Total paid highlight bar
+        ctx.fillStyle = '#F6F4EE';
+        roundRectPath(ctx, innerX, y - 6, innerW, 42, 11);
+        ctx.fill();
+        ctx.fillStyle = '#141413';
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Total Paid', innerX + 14, y + 20);
+        ctx.textAlign = 'right';
+        ctx.fillText(fmtINR(bill.total), rightX - 14, y + 20);
+        ctx.textAlign = 'left';
+        y += 54;
+
+        // Dashed divider
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#CEC7B7';
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(rightX, y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Deliver To
+        y += 24;
+        ctx.fillStyle = '#7A7870';
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('DELIVER TO', innerX, y);
+        y += 20;
+        ctx.fillStyle = '#141413';
+        ctx.font = '700 13.5px "Plus Jakarta Sans", sans-serif';
+        customerLines.forEach((line) => {
+          ctx.fillText(line, innerX, y);
+          y += 20;
+        });
+        ctx.fillStyle = '#4A4A45';
+        ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+        addrLines.forEach((line) => {
+          ctx.fillText(line, innerX, y);
+          y += 19;
+        });
+        emailLines.forEach((line) => {
+          ctx.fillText(line, innerX, y);
+          y += 19;
+        });
+        noteLines.forEach((line) => {
+          ctx.fillText(line, innerX, y);
+          y += 19;
+        });
+
+        // Footer note
+        y += 14;
+        ctx.strokeStyle = '#E4DFD3';
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(rightX, y);
+        ctx.stroke();
+        y += 22;
+        ctx.fillStyle = '#7A7870';
+        ctx.font = '500 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Thank you for your order · Made to order by Never Labs (neverlabs.in)', innerX, y);
+        y += 16;
+        ctx.fillText('Need help? WhatsApp +91 72750 46435 · Instagram @never_labs', innerX, y);
+
+        const filename = `NeverLabs-Bill-${bill.orderId}.png`;
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('Bill PNG downloaded!');
+          }, 'image/png');
+        } else {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Bill PNG downloaded!');
+        }
+      }
+
       /* 3-STEP RAZORPAY CHECKOUT */
       function setCheckoutStep(step) {
         [1, 2, 3].forEach((n) => {
@@ -3100,20 +3619,40 @@
               }
 
               const finalOrderId = verifyData.merchant_order_id || orderData.merchant_order_id || merchantOrderId;
-              const modeLabel = `Razorpay Verified (${rzpResponse.razorpay_payment_id})`;
-              const itemLines = cart.map((i) => `- ${i.qty}× ${i.name} (${i.variant}${i.color && i.color !== 'Standard Edition' ? ' · ' + i.color : ''}) = ${fmtINR(i.price * i.qty)}`).join('\n');
-              const receipt =
-`NEVER LABS PAID ORDER #${finalOrderId}
+              const orderDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+              const billData = {
+                orderId: finalOrderId,
+                date: orderDate,
+                items: cart.map((i) => ({
+                  name: i.name,
+                  variant: i.variant,
+                  color: i.color || 'Standard Edition',
+                  qty: i.qty,
+                  price: i.price
+                })),
+                subtotal: t.subtotal,
+                discount: t.discount,
+                promoCode: activePromo || '',
+                shipping: t.shipping,
+                total: t.total,
+                customerName: name,
+                customerPhone: phone,
+                customerEmail: email,
+                shippingAddress: fullAddress,
+                note
+              };
+
+              const itemLines = billData.items.map((i) => `- ${i.qty}× ${i.name} (${i.variant}${i.color && i.color !== 'Standard Edition' ? ' · ' + i.color : ''}) = ${fmtINR(i.price * i.qty)}`).join('\n');
+              const cleanReceipt =
+`NEVER LABS ORDER #${finalOrderId}
 ------------------------
 ${itemLines}
 Subtotal: ${fmtINR(t.subtotal)}${t.discount ? `\nPromo (${activePromo}): -${fmtINR(t.discount)}` : ''}
 Shipping: ${t.shipping === 0 ? 'FREE' : fmtINR(t.shipping)}
 TOTAL PAID: ${fmtINR(t.total)}
-Payment Status: PAID & VERIFIED
-Razorpay Payment ID: ${rzpResponse.razorpay_payment_id}
-Razorpay Order ID: ${rzpResponse.razorpay_order_id}
+Payment Status: Paid & Verified (Razorpay)
 ------------------------
-Ship To: ${name} (${phone})
+Deliver To: ${name} (${phone})
 ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''}`;
 
               let emailSubmitted = Boolean(verifyData.email_sent);
@@ -3140,7 +3679,7 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
                       Items: itemLines,
                       Total_Paid: fmtINR(t.total),
                       Payment_Status: 'Paid & Verified via Razorpay',
-                      Full_Receipt: receipt
+                      Full_Receipt: cleanReceipt
                     })
                   });
                   clearTimeout(timer);
@@ -3150,7 +3689,14 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
                 }
               }
 
-              lastOrderRecord = { orderId: finalOrderId, date: new Date().toLocaleDateString('en-IN'), total: t.total, modeLabel, receipt };
+              lastOrderRecord = {
+                orderId: finalOrderId,
+                date: orderDate,
+                total: t.total,
+                modeLabel: 'Paid via Razorpay',
+                bill: billData,
+                receipt: cleanReceipt
+              };
               savedOrders.unshift(lastOrderRecord);
               cart = [];
               activePromo = null;
@@ -3158,12 +3704,10 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
               renderCart();
 
               document.getElementById('confirmedOrderId').textContent = finalOrderId;
-              document.getElementById('confirmedReceipt').textContent = receipt;
-              document.getElementById('confirmWaBtn').href = `https://wa.me/${STORE_CONFIG.orderWhatsappNumber}?text=${encodeURIComponent(receipt)}`;
-              document.getElementById('confirmIgBtn').href = STORE_CONFIG.instagramDmUrl;
+              document.getElementById('confirmedBillCard').innerHTML = renderBillHtml(billData);
               document.getElementById('orderSubmitStatus').textContent = emailSubmitted
-                ? `Payment verified (${rzpResponse.razorpay_payment_id})! Your order is placed and Never Labs has started making your robot.`
-                : `Payment verified (${rzpResponse.razorpay_payment_id})! Your order is placed and Never Labs has started making your robot — tap below if you'd like to share a copy on WhatsApp or Instagram DM.`;
+                ? 'Payment verified! Never Labs has started building your robot and sent your confirmation.'
+                : 'Payment verified! Never Labs has started building your robot. Download your bill below for your records.';
 
               resetBtn();
               setCheckoutStep(3);
@@ -3186,11 +3730,10 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
         rzp.open();
       });
 
-      document.getElementById('copyReceiptBtn').addEventListener('click', () => {
-        if (lastOrderRecord) copyText(lastOrderRecord.receipt, 'Order receipt copied!');
-      });
-      document.getElementById('confirmIgBtn').addEventListener('click', () => {
-        if (lastOrderRecord) copyText(lastOrderRecord.receipt, 'Receipt copied! Paste it in Instagram DM.');
+      document.getElementById('downloadBillBtn').addEventListener('click', () => {
+        if (lastOrderRecord && lastOrderRecord.bill) {
+          downloadBillPng(lastOrderRecord.bill);
+        }
       });
 
       /* MY ORDERS MODAL */
@@ -3199,15 +3742,36 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
         if (!savedOrders.length) {
           list.innerHTML = '<p style="font-size:0.88rem; color:var(--ink-3);">No orders placed on this browser yet.</p>';
         } else {
-          list.innerHTML = savedOrders.map((o) => `
-            <div style="border:1px solid var(--border); border-radius:14px; padding:14px; background:var(--bg);">
-              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                <strong class="mono" style="color:var(--ink);">${o.orderId}</strong>
-                <span style="font-size:0.78rem; color:var(--ink-3);">${o.date} · <strong>${fmtINR(o.total)}</strong></span>
+          list.innerHTML = savedOrders.map((o, idx) => {
+            if (o.bill) {
+              return `
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="bill-card" style="margin-bottom:0;">
+                    ${renderBillHtml(o.bill)}
+                    <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+                      <button type="button" class="btn btn-sage btn-sm" data-dl-order="${idx}">Download Bill (PNG)</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            const cleanText = stripBackendIds(o.receipt);
+            return `
+              <div style="border:1px solid var(--border); border-radius:14px; padding:14px; background:var(--bg);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <strong class="mono" style="color:var(--ink);">${escapeHtml(o.orderId)}</strong>
+                  <span style="font-size:0.78rem; color:var(--ink-3);">${escapeHtml(o.date)} · <strong>${fmtINR(o.total)}</strong></span>
+                </div>
+                <pre style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-2); white-space:pre-wrap;">${escapeHtml(cleanText)}</pre>
               </div>
-              <pre style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-2); white-space:pre-wrap;">${o.receipt}</pre>
-            </div>
-          `).join('');
+            `;
+          }).join('');
+          list.querySelectorAll('[data-dl-order]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ord = savedOrders[Number(btn.getAttribute('data-dl-order'))];
+              if (ord && ord.bill) downloadBillPng(ord.bill);
+            });
+          });
         }
         document.getElementById('ordersOverlay').classList.add('open');
       }
