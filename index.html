@@ -1104,6 +1104,7 @@
       max-height: 92vh;
       display: grid;
       grid-template-columns: 1fr 1.05fr;
+      grid-template-rows: minmax(0, 1fr);
       position: relative;
       box-shadow: var(--shadow-lg);
     }
@@ -1114,6 +1115,7 @@
       flex-direction: column;
       gap: 12px;
       overflow-y: auto;
+      min-height: 0;
     }
     .pdp-main-media {
       aspect-ratio: 4 / 3;
@@ -1130,11 +1132,27 @@
     .pdp-thumb.active { border-color: var(--terra); }
     .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .pdp-right {
-      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .pdp-right-scroll {
+      padding: 26px 28px 18px;
       overflow-y: auto;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+    .pdp-sticky-actions {
+      padding: 14px 28px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .close-x {
       position: absolute;
@@ -1162,18 +1180,47 @@
       cursor: pointer;
     }
     .opt-btn.active { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: var(--bg);
+    .spec-table-wrap {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px;
-      font-size: 0.78rem;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .spec-grid div strong { display: block; color: var(--ink); font-size: 0.74rem; }
-    .spec-grid div span { color: var(--ink-2); }
+    .spec-table-head {
+      background: var(--bg-warm);
+      padding: 8px 13px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+    }
+    .spec-table tr:nth-child(odd) { background: #FFFFFF; }
+    .spec-table tr:nth-child(even) { background: var(--bg); }
+    .spec-table th {
+      width: 38%;
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .spec-table td {
+      padding: 8px 12px;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td { border-bottom: none; }
 
     /* Checkout Modal */
     .checkout-modal {
@@ -1468,7 +1515,10 @@
       .bento-grid, .product-grid, .tier-grid, .tier-grid-yeti { grid-template-columns: repeat(2, 1fr); }
       .nav-links, .orders-btn { display: none; }
       .mobile-toggle { display: inline-flex; }
-      .pdp-modal { max-height: 94vh; overflow-y: auto; }
+      .pdp-modal { max-height: 94vh; overflow-y: auto; grid-template-rows: auto; }
+      .pdp-left, .pdp-right, .pdp-right-scroll { overflow: visible; }
+      .pdp-right-scroll { padding: 20px 18px 14px; }
+      .pdp-sticky-actions { position: sticky; bottom: 0; z-index: 4; padding: 12px 18px 16px; }
     }
     @media (max-width: 640px) {
       html, body { overflow-x: hidden; }
@@ -2132,30 +2182,35 @@
         <div class="pdp-thumbs" id="pdpThumbs"></div>
       </div>
       <div class="pdp-right">
-        <div>
-          <span class="eyebrow terra" id="pdpTag" style="margin-bottom:8px;">ROBOT</span>
-          <h2 id="pdpTitle" style="font-size:1.72rem; margin-bottom:6px;">Product</h2>
-          <div style="display:flex; align-items:baseline; gap:10px;">
-            <span class="display" id="pdpPrice" style="font-size:1.65rem; font-weight:700; color:var(--ink);">₹0</span>
-            <span id="pdpStatus" style="font-size:0.78rem; font-weight:700; color:var(--sage);">● Ready to build &amp; ship</span>
+        <div class="pdp-right-scroll">
+          <div>
+            <span class="eyebrow terra" id="pdpTag" style="margin-bottom:8px;">ROBOT</span>
+            <h2 id="pdpTitle" style="font-size:1.72rem; margin-bottom:6px;">Product</h2>
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <span class="display" id="pdpPrice" style="font-size:1.65rem; font-weight:700; color:var(--ink);">₹0</span>
+              <span id="pdpStatus" style="font-size:0.78rem; font-weight:700; color:var(--sage);">● Ready to build &amp; ship</span>
+            </div>
+          </div>
+
+          <p id="pdpDesc" style="font-size:0.9rem; color:var(--ink-2); line-height:1.58;"></p>
+
+          <div id="pdpVariantsWrap">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Edition</div>
+            <div class="opt-grid" id="pdpVariants"></div>
+          </div>
+
+          <div id="pdpColorsWrap" style="display:none;">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Color</div>
+            <div class="opt-grid" id="pdpColors"></div>
+          </div>
+
+          <div class="spec-table-wrap">
+            <div class="spec-table-head">Technical Specifications</div>
+            <table class="spec-table" id="pdpSpecs"></table>
           </div>
         </div>
 
-        <p id="pdpDesc" style="font-size:0.9rem; color:var(--ink-2);"></p>
-
-        <div id="pdpVariantsWrap">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Edition</div>
-          <div class="opt-grid" id="pdpVariants"></div>
-        </div>
-
-        <div id="pdpColorsWrap" style="display:none;">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--ink-2);">Select Color</div>
-          <div class="opt-grid" id="pdpColors"></div>
-        </div>
-
-        <div class="spec-grid" id="pdpSpecs"></div>
-
-        <div style="display:flex; gap:10px; margin-top:4px;">
+        <div class="pdp-sticky-actions">
           <button type="button" class="btn btn-dark" style="flex:1;" id="pdpAddBtn">Add to Bag</button>
           <button type="button" class="btn btn-terra" style="flex:1;" id="pdpBuyNowBtn">Buy Now</button>
         </div>
@@ -2334,7 +2389,7 @@
           badgeClass: 'flagship',
           basePrice: 1700,
           shortDesc: 'Cordless daily assistant & companion in Matcha Green & White or Pink & White. Speaks Hindi & English, knows the web (weather, time & news), sets alarms & reminders, remembers things for you, and plays with 42+ emotions.',
-          fullDesc: 'Meet POKO — your daily assistant and companion designed to live right on your desk or bedside. Built with Wi-Fi, Bluetooth, USB-C rechargeable 400mAh battery, inbuilt microphone and speaker, and 42+ living emotions to play with you. Speak naturally in Hindi or English: POKO knows the web so it can run live web searches, tell you the weather, time, and latest news, set reminders and alarms for you, and remember things you share. Available in POKO Pro (₹2,700 — full Voice AI + 400mAh cordless battery, equivalent to YETI Pro) and POKO Lite (₹1,700 — all 42+ expressions, chimes, Pixel Notes & 15 desk cards, equivalent to YETI Lite), in Matcha Green & White or Pink & White.',
+          fullDesc: 'Imagine a little desk buddy that actually listens, chats back in Hindi or English, and makes your study or work table feel alive. Ask POKO for the morning weather, a quick web answer, or a 25-minute focus alarm — it remembers what you tell it, reacts with 42+ expressive moods when you pat its head, and sits cord-free anywhere you want.',
           chips: ['Matcha Green & Pink', 'Hindi & English AI (Pro)', '400mAh · Web Search', '42+ Emotions'],
           colors: [
             { label: 'Matcha Green & White', short: 'Matcha Green', hex: '#4B7F62', hex2: '#F5EFE0', img: './assets/poko_matcha_realistic.jpg' },
@@ -2367,7 +2422,7 @@
           badgeClass: 'new',
           basePrice: 1700,
           shortDesc: 'Adorable seated bear-cub companion with round dimpled ears, stubby coral arms, and 3-toe sitting paw feet — packing all the features of YETI Lite.',
-          fullDesc: 'Meet Cozy Bear — our newest desk companion crafted in a chubby seated bear-cub silhouette with twin round teddy ears, curved coral bean-arms, and dark-slate 3-toe sitting paws. Powered by the same cheerful software as YETI Lite: 42+ living OLED emotions, head-pat affection memory, built-in chimes & mini piano, 15 live desk cards (clock, weather, air quality, Pomodoro focus timer), Pixel Notes, Doodle Pad, and Wi-Fi + Bluetooth phone app sync.',
+          fullDesc: 'A chubby little teddy-bear buddy that brings instant warmth to your desk or bedside. Cozy Bear lights up with 42+ expressive moods, purrs when you pat its head, plays cheerful melodies, and keeps your clock, weather, and focus timer right in front of you — all without needing to say a word.',
           chips: ['Cozy Bear-Paw', 'Same Features as YETI Lite', '42+ Emotions'],
           colors: [
             { label: 'Warm Cream & Coral', short: 'Warm Cream', hex: '#F5EFE0', hex2: '#EE8A7A', img: './assets/bear_realistic.jpg' }
@@ -2397,7 +2452,7 @@
           badgeClass: 'flagship',
           basePrice: 1500,
           shortDesc: 'Our original horned desk companion with 42 living moods, head-pat memory, 15 live desk cards, and optional Hindi & English Voice AI.',
-          fullDesc: 'Meet YETI — available as YETI Lite (₹1,500) for cheerful silent desk companionship, musical chimes, 42 moods, Pomodoro timer, and 15 live cards, or YETI Pro (₹2,500) with built-in speaker & mic so you can talk naturally in Hindi, Hinglish, or English, search the web, check weather, and hear spoken answers.',
+          fullDesc: 'Our original horned desk companion that turns a quiet desk into a playful space. Whether you want a silent buddy that shows your clock, weather, and cute pixel notes, or a talking Voice AI friend you can chat with in Hindi and English, YETI keeps you company through late-night study and work.',
           chips: ['42 Living Moods', 'Speaks Hindi & English (Pro)', '15 Desk Cards'],
           media: [
             { type: 'img', src: './assets/yeti_hero.jpg', label: 'Desk Hero' },
@@ -2425,9 +2480,10 @@
           badgeClass: 'new',
           basePrice: 2200,
           shortDesc: 'A collectible 4-colour mini astronaut for your desk with a glowing round helmet visor that brings space-themed animations to life.',
-          fullDesc: 'Turn any desk, gaming setup, or bookshelf into a mini mission control. Astro V10 features a vibrant 4-colour space suit and a bright circular helmet display that lights up with charming animations, clock faces, and reactions. Arrives fully assembled and ready to plug in.',
+          fullDesc: 'Turn any desk, gaming setup, or bookshelf into your own mini mission control. Astro V10 is a vibrant 4-color chibi astronaut whose glowing helmet visor comes alive with space animations, clock faces, and cute reactions — just plug it in and enjoy.',
           chips: ['Glowing Helmet Screen', '4-Color Space Suit', 'Ready Out of Box'],
           media: [
+            { type: 'img', src: './assets/astro_realistic.jpg', label: 'Desk Hero' },
             { type: 'img', src: './assets/astro_v10_studio.jpg', label: 'Desk Display' },
             { type: 'img', src: './assets/astro_v10_hero.jpg', label: 'Front & Rear View' },
             { type: 'img', src: './assets/astro_v10_angle.jpg', label: 'Angle View' }
@@ -2450,9 +2506,10 @@
           badgeClass: 'stem',
           basePrice: 1700,
           shortDesc: 'A cheerful walking and dancing robot in a vibrant Minion look that dodges obstacles and obeys your phone — built for endless fun and STEM learning.',
-          fullDesc: 'Watch Otto walk, moonwalk, groove to dances, and steer around obstacles all on its own. Dressed in our multi-colour Minion Edition look and controlled straight from your phone, it is the ultimate hands-on gift to get kids, students, and beginners excited about robotics.',
+          fullDesc: 'A joyful little walking robot that instantly steals the show! Otto walks, moonwalks, dances to beats, and steers around obstacles on its own. Control it straight from your phone — it is the ultimate hands-on gift to get kids and beginners excited about robotics.',
           chips: ['Walks & Dances', 'Dodges Obstacles', 'Phone Controlled'],
           media: [
+            { type: 'img', src: './assets/otto_realistic.jpg', label: 'Desk Hero' },
             { type: 'img', src: './assets/otto_minion.jpg', label: 'Minion Edition' },
             { type: 'img', src: './assets/otto_minion_3d.jpg', label: 'Multi-Color View' },
             { type: 'img', src: './assets/otto_robot.jpg', label: 'Robot View' }
@@ -2475,9 +2532,10 @@
           badgeClass: '',
           basePrice: 2000,
           shortDesc: 'Clip in any regular pen or marker and watch this desktop robot draw art, calligraphy, and neat handwritten notes right onto paper.',
-          fullDesc: 'Turn your digital drawings, quotes, greeting cards, and study headers into real ink on paper. Just clip in any everyday ballpoint pen, gel pen, or marker, send your design, and watch the Writing Machine glide across the page with robotic precision.',
+          fullDesc: 'Turn your digital doodles, quotes, greeting cards, and neat study headers into real ink on paper. Just clip in any everyday pen or marker, send your design, and watch this clever desktop robot glide across the page and draw it for you.',
           chips: ['Uses Any Pen', 'Draws Art & Text', 'Pre-Calibrated'],
           media: [
+            { type: 'img', src: './assets/writer_realistic.jpg', label: 'Desk Hero' },
             { type: 'img', src: './assets/writing_machine.jpg', label: 'Writing Machine' }
           ],
           variants: [{ label: 'Complete Assembled Plotter', price: 2000 }],
@@ -2496,9 +2554,10 @@
           badgeClass: 'stem',
           basePrice: 1700,
           shortDesc: 'Drive a rugged tracked mini-tank from your phone while watching a live first-person camera feed as it explores every corner of your room.',
-          fullDesc: 'Take the driver’s seat right from your smartphone screen. This agile tracked rover streams live video straight to your phone so you can explore under desks, navigate obstacle courses, and spy around corners in real time.',
+          fullDesc: 'Take the driver’s seat right from your phone screen! This rugged little tracked rover streams live first-person video straight to your mobile so you can explore under desks, navigate obstacle courses, and peek around corners in real time.',
           chips: ['Live Video Feed', 'Phone Driving', 'All-Terrain Tracks'],
           media: [
+            { type: 'img', src: './assets/tank_realistic.jpg', label: 'Desk Hero' },
             { type: 'img', src: './assets/fpv_tank.jpg', label: 'FPV Tank' }
           ],
           variants: [{ label: 'Ready-to-Drive FPV Tank', price: 1700 }],
@@ -2517,9 +2576,10 @@
           badgeClass: '',
           basePrice: 1500,
           shortDesc: 'A real desktop robotic arm with a working claw gripper — steer every joint live from your phone or teach it to pick and place objects.',
-          fullDesc: 'Experience real factory-style robotics right on your study table. Smoothly control the base, shoulder, elbow, and claw gripper from your phone to grab, lift, and move small objects, or record repeatable pick-and-place routines.',
+          fullDesc: 'Bring real factory-style robotics right onto your study table. Steer the arm and its working claw gripper live from your phone to grab, lift, and move small objects — or record your own pick-and-place routines to replay anytime.',
           chips: ['Working Claw Gripper', 'Phone Control', 'Pick & Place'],
           media: [
+            { type: 'img', src: './assets/arm_realistic.jpg', label: 'Desk Hero' },
             { type: 'img', src: './assets/robotic_arm.jpg', label: 'Servo Arm' }
           ],
           variants: [{ label: 'Assembled Servo Robotic Arm', price: 1500 }],
@@ -2940,7 +3000,7 @@
         }
 
         document.getElementById('pdpSpecs').innerHTML = p.specs
-          .map(([k, v]) => `<div><strong>${k}</strong><span>${v}</span></div>`).join('');
+          .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
 
         document.getElementById('pdpOverlay').classList.add('open');
       }
