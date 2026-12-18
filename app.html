@@ -11,29 +11,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4EE;
-      --bg-warm: #EDEAE1;
-      --surface: #FFFFFF;
-      --ink: #141413;
-      --ink-2: #4A4A45;
-      --ink-3: #7A7870;
-      --border: #E4DFD3;
-      --border-strong: #CEC7B7;
-      --terra: #D95C3A;
-      --terra-hover: #C04A2A;
-      --terra-soft: #FDF0EC;
-      --sage: #4B7F62;
-      --sage-hover: #3B684F;
-      --sage-soft: #EDF5F0;
+      --bg: #050505;
+      --bg-warm: #0E1313;
+      --surface: #141919;
+      --surface-2: #1C2222;
+      --ink: #FFFFFF;
+      --ink-2: #C8D1D0;
+      --ink-3: #788584;
+      --border: rgba(120, 133, 132, 0.25);
+      --border-strong: rgba(120, 133, 132, 0.45);
+      --terra: #00E676;
+      --terra-hover: #00C853;
+      --terra-soft: rgba(0, 61, 32, 0.55);
+      --sage: #00C853;
+      --sage-hover: #8AFF80;
+      --sage-soft: rgba(0, 61, 32, 0.50);
+      --forest: #003D20;
+      --lime: #8AFF80;
       --radius: 20px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(0, 230, 118, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 78%, rgba(0, 61, 32, 0.45), transparent 45%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
     h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
     .mono { font-family: 'JetBrains Mono', monospace; }
@@ -44,7 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(246, 244, 238, 0.90);
+      background: rgba(5, 5, 5, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -63,6 +70,7 @@
       font-weight: 700;
       font-size: 1.08rem;
       font-family: 'Space Grotesk', sans-serif;
+      color: #FFFFFF;
     }
     .nl-mark {
       width: 36px;
@@ -70,11 +78,11 @@
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(20, 20, 19, 0.10);
+      box-shadow: 0 4px 14px rgba(0, 230, 118, 0.18);
     }
     .tab-bar {
       display: inline-flex;
-      background: var(--bg-warm);
+      background: var(--surface-2);
       padding: 4px;
       border-radius: 99px;
       border: 1px solid var(--border);
@@ -92,9 +100,10 @@
       transition: all 0.15s ease;
     }
     .tab-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(20, 20, 19, 0.14);
+      background: linear-gradient(135deg, #00E676, #8AFF80);
+      color: #050505;
+      font-weight: 800;
+      box-shadow: 0 2px 12px rgba(0, 230, 118, 0.28);
     }
     .btn {
       display: inline-flex;
@@ -107,25 +116,25 @@
       font-size: 0.88rem;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-terra { background: var(--terra); color: #FFF; }
-    .btn-terra:hover { background: var(--terra-hover); }
-    .btn-sage { background: var(--sage); color: #FFF; }
-    .btn-sage:hover { background: var(--sage-hover); }
-    .btn-dark { background: var(--ink); color: #FFF; }
-    .btn-dark:hover { background: #2A2A27; }
-    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
-    .btn-outline:hover { border-color: var(--ink); background: var(--bg-warm); }
+    .btn-terra { background: linear-gradient(135deg, #00E676, #00C853); color: #050505; box-shadow: 0 8px 22px rgba(0, 230, 118, 0.26); }
+    .btn-terra:hover { background: #8AFF80; }
+    .btn-sage { background: #00C853; color: #050505; }
+    .btn-sage:hover { background: #8AFF80; }
+    .btn-dark { background: #FFFFFF; color: #050505; }
+    .btn-dark:hover { background: #8AFF80; }
+    .btn-outline { background: var(--surface-2); color: #FFFFFF; border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: #00E676; background: rgba(0, 61, 32, 0.45); color: #8AFF80; }
 
     main { padding: 36px 0 64px; }
     .card {
-      background: var(--surface);
+      background: linear-gradient(165deg, var(--surface) 0%, #0B0E0E 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 32px;
-      box-shadow: 0 12px 34px rgba(20, 20, 19, 0.06);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
     }
     .eyebrow {
       display: inline-block;
@@ -134,9 +143,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--terra-hover);
-      background: var(--terra-soft);
-      border: 1px solid rgba(217, 92, 58, 0.25);
+      color: #8AFF80;
+      background: rgba(0, 61, 32, 0.55);
+      border: 1px solid rgba(0, 230, 118, 0.35);
       padding: 5px 12px;
       border-radius: 99px;
       margin-bottom: 14px;
@@ -154,7 +163,7 @@
       margin: 20px 0 24px;
     }
     .feat-pill {
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 13px;
@@ -170,8 +179,8 @@
     .phone-frame {
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0E0F11;
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      background: #050505;
       aspect-ratio: 9 / 19;
     }
     .phone-frame img {
@@ -187,7 +196,7 @@
       margin: 20px 0 24px;
     }
     .fw-card {
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
@@ -201,13 +210,13 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      background: var(--sage-soft);
-      border: 1px solid rgba(75, 127, 98, 0.3);
+      background: rgba(0, 61, 32, 0.45);
+      border: 1px solid rgba(0, 230, 118, 0.32);
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 18px;
       font-size: 0.88rem;
-      color: var(--sage-hover);
+      color: #8AFF80;
     }
     .steps-list {
       display: grid;
@@ -215,23 +224,23 @@
       gap: 16px;
     }
     .step-box {
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
       font-size: 0.88rem;
       color: var(--ink-2);
     }
-    .step-box h3 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
+    .step-box h3 { font-size: 1rem; color: #FFFFFF; margin-bottom: 8px; }
     .step-box ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
     .verify-box {
       margin-top: 14px;
-      background: var(--sage-soft);
-      border: 1px solid #C5DDD0;
+      background: rgba(0, 61, 32, 0.42);
+      border: 1px solid rgba(0, 230, 118, 0.32);
       border-radius: 14px;
       padding: 12px 14px;
       font-size: 0.82rem;
-      color: var(--sage-hover);
+      color: #8AFF80;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -241,18 +250,18 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: #FFFFFF;
-      border: 1px solid #DCEBE2;
+      background: #050505;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 6px 10px;
-      color: var(--ink);
+      color: #FFFFFF;
       font-size: 0.74rem;
       word-break: break-all;
     }
     .copy-mini {
-      border: 1px solid #C5DDD0;
-      background: var(--sage-soft);
-      color: var(--sage-hover);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      background: rgba(0, 61, 32, 0.65);
+      color: #8AFF80;
       border-radius: 8px;
       padding: 4px 10px;
       font-size: 0.74rem;
@@ -272,14 +281,14 @@
     }
     .qr-frame {
       background: #FFFFFF;
-      border: 1px solid var(--border);
+      border: 2px solid #00E676;
       border-radius: 18px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 2px 12px rgba(20, 20, 19, 0.05);
+      box-shadow: 0 8px 28px rgba(0, 230, 118, 0.16);
     }
     .qr-frame img {
       width: 176px;
@@ -288,9 +297,9 @@
     }
     .qr-auto-banner {
       display: none;
-      background: var(--terra-soft);
-      border: 1px solid #F2C9BC;
-      color: var(--terra-hover);
+      background: rgba(0, 61, 32, 0.55);
+      border: 1px solid rgba(0, 230, 118, 0.42);
+      color: #8AFF80;
       border-radius: 14px;
       padding: 11px 15px;
       font-size: 0.86rem;
@@ -299,7 +308,7 @@
     }
     .qr-mode-btn {
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--ink-2);
       padding: 7px 13px;
       border-radius: 99px;
@@ -308,9 +317,9 @@
       cursor: pointer;
     }
     .qr-mode-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
+      background: #00E676;
+      color: #050505;
+      border-color: #00E676;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -329,14 +338,7 @@
     <div class="container nav-row">
       <a href="./index.html" class="brand">
         <span class="nl-mark" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="36" height="36" fill="none">
-            <rect width="120" height="120" rx="28" fill="#F7F5F0"/>
-            <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
-            <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
-            <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
-            <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
-          </svg>
+          <img src="./assets/neverlabs-logo.svg" width="36" height="36" alt="Never Labs" style="display:block;width:36px;height:36px;" />
         </span>
         <span>Never Labs · Companion Portal</span>
       </a>
@@ -408,7 +410,7 @@
       <div class="qr-portal-grid">
         <div class="qr-frame">
           <img id="manualQrImg" src="./assets/yeti-app-portal-qr.svg" alt="Scan QR Code to Download YETI Companion App" />
-          <span class="mono" style="font-size: 0.72rem; color: var(--ink-3);" id="qrCaptionUrl">neverlabs.in/app?dl=1</span>
+          <span class="mono" style="font-size: 0.72rem; color: #3A4242;" id="qrCaptionUrl">neverlabs.in/app?dl=1</span>
         </div>
         <div>
           <span class="eyebrow" style="margin-bottom: 8px;">Scan from User Manual or Desktop</span>
@@ -504,14 +506,7 @@
 
   <footer class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
     <div style="display:flex; align-items:center; gap:9px;">
-      <svg viewBox="0 0 120 120" width="24" height="24" fill="none" aria-hidden="true">
-        <rect width="120" height="120" rx="28" fill="#F7F5F0"/>
-        <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
-        <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
-        <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
-        <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
-      </svg>
+      <img src="./assets/neverlabs-logo.svg" width="24" height="24" alt="" aria-hidden="true" style="border-radius:6px;display:block;" />
       <span>© 2026 Never Labs · Companion &amp; Firmware Portal</span>
     </div>
     <span>Support: <a href="https://wa.me/917275046435" target="_blank" rel="noopener" style="color: var(--terra); font-weight: 600;">WhatsApp +91 72750 46435</a> · <a href="https://ig.me/m/never_labs" target="_blank" rel="noopener" style="color: var(--terra); font-weight: 600;">Instagram DM</a></span>

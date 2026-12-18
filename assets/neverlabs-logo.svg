@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Never Labs Logo">
-  <rect x="4" y="4" width="112" height="112" rx="28" fill="#F7F5F0"/>
-  <rect x="16" y="16" width="88" height="88" rx="22" stroke="#141413" stroke-width="8.5" fill="#FFFFFF"/>
-  <!-- Sage-green top-left tab -->
-  <path d="M27 11.75H58L51 22.5H27V11.75Z" fill="#4B7F62"/>
-  <!-- Terracotta status dot -->
-  <circle cx="85" cy="35" r="6.5" fill="#D95C3A"/>
+  <defs>
+    <linearGradient id="nlAccentGrad" x1="20" y1="12" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E676"/>
+      <stop offset="100%" stop-color="#8AFF80"/>
+    </linearGradient>
+    <linearGradient id="nlSlashGrad" x1="36" y1="40" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#00E676"/>
+      <stop offset="100%" stop-color="#8AFF80"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="#050505"/>
+  <rect x="15" y="15" width="90" height="90" rx="22" stroke="#FFFFFF" stroke-width="8.5" fill="#0D1111"/>
+  <!-- Electric-to-Lime Green top-left tab -->
+  <path d="M27 10.75H60L51.5 21.25H27V10.75Z" fill="url(#nlAccentGrad)"/>
+  <!-- Bottom-right circuit lines inside frame -->
+  <path d="M63 102L77 88H92L101 79" stroke="#00E676" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 102L84 93H95L101 87" stroke="#8AFF80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- NL Monogram -->
-  <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M61 39V63" stroke="#141413" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="url(#nlSlashGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 39V63" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
 </svg>

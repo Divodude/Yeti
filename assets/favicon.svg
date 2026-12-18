@@ -1,8 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <rect x="2" y="2" width="116" height="116" rx="28" fill="#F7F5F0"/>
-  <rect x="15" y="15" width="90" height="90" rx="22" stroke="#141413" stroke-width="9" fill="#FFFFFF"/>
-  <path d="M26 10.5H58L51 21.5H26V10.5Z" fill="#4B7F62"/>
-  <circle cx="85" cy="35" r="7" fill="#D95C3A"/>
-  <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="#141413" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M61 39V63" stroke="#141413" stroke-width="9" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="nlFavGrad" x1="20" y1="12" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E676"/>
+      <stop offset="100%" stop-color="#8AFF80"/>
+    </linearGradient>
+    <linearGradient id="nlFavSlash" x1="36" y1="40" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#00E676"/>
+      <stop offset="100%" stop-color="#8AFF80"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="#050505"/>
+  <rect x="15" y="15" width="90" height="90" rx="22" stroke="#FFFFFF" stroke-width="9" fill="#0D1111"/>
+  <path d="M27 10.5H60L51.5 21.5H27V10.5Z" fill="url(#nlFavGrad)"/>
+  <path d="M63 102L77 88H92L101 79" stroke="#00E676" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 102L84 93H95L101 87" stroke="#8AFF80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 80V41C35 38.2 38.4 37.2 40 39.5L59.5 72.5C61.8 76.4 65.5 79 70.5 79H84" stroke="url(#nlFavSlash)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 39V63" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
 </svg>
