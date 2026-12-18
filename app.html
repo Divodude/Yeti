@@ -376,7 +376,7 @@
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-            <a id="apkDownloadBtn" href="./downloads/YetiCompanion.apk" download="YetiCompanion.apk" type="application/vnd.android.package-archive" class="btn btn-terra">
+            <a id="apkDownloadBtn" href="https://api.neverlabs.in/v1/releases/app/latest" download="YetiCompanion.apk" type="application/vnd.android.package-archive" class="btn btn-terra">
               Download YetiCompanion.apk
             </a>
             <a href="./assets/yeti_brochure.pdf" target="_blank" rel="noopener" class="btn btn-outline">
@@ -384,7 +384,7 @@
             </a>
           </div>
           <p id="appMetaLine" style="font-size: 0.8rem; color: var(--ink-3); margin-top: 12px;">
-            Android 8.0+ · Bluetooth Low Energy 5.0 · Loading manifest...
+            Android 8.0+ · Bluetooth Low Energy 5.0 · Loading backend release info...
           </p>
 
           <div class="verify-box">
@@ -443,13 +443,13 @@
         Never Labs Firmware Releases
       </h1>
       <p style="color: var(--ink-2); font-size: 0.95rem; margin-bottom: 18px;">
-        The Yeti Companion App automatically checks <code class="mono">/firmware/manifest.json</code> for wireless updates. You can also download the latest compiled <code class="mono">.bin</code> binaries below.
+        The Yeti Companion App and Yeti Wi-Fi OTA automatically check our centralized backend release API (<code class="mono">https://api.neverlabs.in/v1/releases/latest</code>). You can also download the latest compiled <code class="mono">.bin</code> binaries directly below.
       </p>
 
       <div class="fw-meta">
         <strong>Latest Release:</strong>
-        <span class="mono" id="fwVersionBadge">v1.0.0</span>
-        <span id="fwDateBadge">· 2026-11-27</span>
+        <span class="mono" id="fwVersionBadge">v1.0.1</span>
+        <span id="fwDateBadge">· Backend Release</span>
         <span id="fwNotesBadge">· Yeti firmware and companion app release</span>
       </div>
 
@@ -460,7 +460,7 @@
             <h2 style="font-size: 1.15rem; margin: 4px 0;">YETI Pro Firmware</h2>
             <p style="font-size: 0.84rem; color: var(--ink-2);">Full voice AI, OLED expressions, BLE sync, and OTA partition support.</p>
           </div>
-          <a id="proBinLink" href="./firmware/YETI_PRO_ESP32_C3.bin" download class="btn btn-sage">Download Pro .bin</a>
+          <a id="proBinLink" href="https://api.neverlabs.in/v1/releases/firmware/YETI_PRO_ESP32_C3.bin" download class="btn btn-sage">Download Pro .bin</a>
         </div>
 
         <div class="fw-card">
@@ -469,7 +469,7 @@
             <h2 style="font-size: 1.15rem; margin: 4px 0;">YETI Lite Firmware</h2>
             <p style="font-size: 0.84rem; color: var(--ink-2);">Standard 0.96" / 1.3" OLED companion firmware with BLE &amp; emotions.</p>
           </div>
-          <a id="liteBinLink" href="./firmware/YETI_LITE_ESP32_C3.bin" download class="btn btn-outline">Download Lite .bin</a>
+          <a id="liteBinLink" href="https://api.neverlabs.in/v1/releases/firmware/YETI_LITE_ESP32_C3.bin" download class="btn btn-outline">Download Lite .bin</a>
         </div>
 
         <div class="fw-card">
@@ -478,7 +478,7 @@
             <h2 style="font-size: 1.15rem; margin: 4px 0;">YETI Cam Module</h2>
             <p style="font-size: 0.84rem; color: var(--ink-2);">Companion camera &amp; vision streaming firmware for ESP32-CAM boards.</p>
           </div>
-          <a id="camBinLink" href="./firmware/YETI_ESP32_CAM_LATEST.bin" download class="btn btn-outline">Download Cam .bin</a>
+          <a id="camBinLink" href="https://api.neverlabs.in/v1/releases/firmware/YETI_ESP32_CAM_LATEST.bin" download class="btn btn-outline">Download Cam .bin</a>
         </div>
       </div>
 
@@ -488,14 +488,14 @@
           <ol>
             <li>Install &amp; open the <strong>Yeti Companion App</strong> on Android.</li>
             <li>Power on YETI and let the app connect automatically via Bluetooth.</li>
-            <li>Open <strong>Settings → Firmware Update</strong> and tap <strong>Check &amp; Flash OTA</strong>.</li>
+            <li>Open <strong>Settings → Firmware Update</strong> and tap <strong>Check Updates</strong>.</li>
             <li>Keep YETI powered until the OLED restarts with the new version.</li>
           </ol>
         </div>
         <div class="step-box">
-          <h3>Manual Manifest &amp; USB Recovery</h3>
+          <h3>Release API &amp; USB Recovery</h3>
           <ol>
-            <li>OTA Manifest URL: <a href="./firmware/manifest.json" target="_blank" rel="noopener" class="mono" style="color: var(--terra); text-decoration: underline;">./firmware/manifest.json</a></li>
+            <li>Release API: <a id="manifestApiLink" href="https://api.neverlabs.in/v1/releases/latest" target="_blank" rel="noopener" class="mono" style="color: var(--terra); text-decoration: underline;">/v1/releases/latest</a></li>
             <li>Download the matching <code class="mono">.bin</code> file for your board above.</li>
             <li>Flash via USB-C using <strong>esptool</strong> or ESP Web Flasher at offset <code class="mono">0x10000</code>.</li>
           </ol>
@@ -537,43 +537,67 @@
         switchTab('firmware');
       }
 
-      fetch('./firmware/manifest.json', { cache: 'no-store' })
+      const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? 'http://127.0.0.1:8000'
+        : 'https://api.neverlabs.in';
+      const resolveApiUrl = (u) => {
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u)) return u;
+        return API_BASE + (u.startsWith('/') ? u : '/' + u);
+      };
+
+      const apkBtn = document.getElementById('apkDownloadBtn');
+      const proLink = document.getElementById('proBinLink');
+      const liteLink = document.getElementById('liteBinLink');
+      const camLink = document.getElementById('camBinLink');
+      const manifestLink = document.getElementById('manifestApiLink');
+      if (apkBtn) apkBtn.href = API_BASE + '/v1/releases/app/latest';
+      if (proLink) proLink.href = API_BASE + '/v1/releases/firmware/YETI_PRO_ESP32_C3.bin';
+      if (liteLink) liteLink.href = API_BASE + '/v1/releases/firmware/YETI_LITE_ESP32_C3.bin';
+      if (camLink) camLink.href = API_BASE + '/v1/releases/firmware/YETI_ESP32_CAM_LATEST.bin';
+      if (manifestLink) manifestLink.href = API_BASE + '/v1/releases/latest';
+
+      fetch(API_BASE + '/v1/releases/latest', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((m) => {
           if (!m) return;
-          const fwVer = (m.firmware && m.firmware.version) || m.version || '1.0.0';
+          const fwVer = (m.firmware && m.firmware.version) || m.version || '1.0.1';
           const fwNotes = (m.firmware && m.firmware.notes) || m.notes || '';
           document.getElementById('fwVersionBadge').textContent = 'v' + fwVer;
-          if (m.date) document.getElementById('fwDateBadge').textContent = '· ' + m.date;
+          document.getElementById('fwDateBadge').textContent = '· Never Labs Cloud API';
           if (fwNotes) document.getElementById('fwNotesBadge').textContent = '· ' + fwNotes;
 
-          const resolveFwUrl = (u) => (u && u.startsWith('./') ? './firmware/' + u.slice(2) : u);
-          if (m.proBinUrl || (m.firmware && m.firmware.proBinUrl)) {
-            document.getElementById('proBinLink').href = resolveFwUrl(m.proBinUrl || m.firmware.proBinUrl);
-          }
-          if (m.liteBinUrl || (m.firmware && m.firmware.liteBinUrl)) {
-            document.getElementById('liteBinLink').href = resolveFwUrl(m.liteBinUrl || m.firmware.liteBinUrl);
-          }
-          if (m.camBinUrl) {
-            document.getElementById('camBinLink').href = resolveFwUrl(m.camBinUrl);
-          }
-          const appVer = (m.app && m.app.version) || '1.0.1';
-          const appSizeBytes = m.app && m.app.size_bytes ? Number(m.app.size_bytes) : 0;
+          const proUrl = (m.firmware && m.firmware.proBinUrl) || m.binUrl;
+          const liteUrl = m.firmware && m.firmware.liteBinUrl;
+          const camUrl = (m.firmware && m.firmware.camBinUrl) || m.camBinUrl;
+          if (proUrl && proLink) proLink.href = resolveApiUrl(proUrl);
+          if (liteUrl && liteLink) liteLink.href = resolveApiUrl(liteUrl);
+          if (camUrl && camLink) camLink.href = resolveApiUrl(camUrl);
+
+          const appInfo = m.app || {};
+          const appVer = appInfo.version || '1.0.1';
+          const appSizeBytes = appInfo.size_bytes || appInfo.size ? Number(appInfo.size_bytes || appInfo.size) : 0;
           const appSizeMb = appSizeBytes > 0 ? (appSizeBytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+          if (appInfo.apkUrl && apkBtn) {
+            apkBtn.href = resolveApiUrl(appInfo.apkUrl);
+          }
+          if (appInfo.filename && apkBtn) {
+            apkBtn.setAttribute('download', appInfo.filename);
+          }
           document.getElementById('appMetaLine').textContent =
             `Android 8.0+ · Version v${appVer}${appSizeMb ? ' · ' + appSizeMb : ''} · Bluetooth Low Energy 5.0 · Wireless OTA`;
           if (appSizeMb) {
             document.getElementById('apkSizeBadge').textContent = ` · v${appVer} (${appSizeMb})`;
           }
-          if (m.app && m.app.sha256) {
-            document.getElementById('apkSha256Text').textContent = m.app.sha256;
+          if (appInfo.sha256) {
+            document.getElementById('apkSha256Text').textContent = appInfo.sha256;
           } else {
-            document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (neverlabs.in)';
+            document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (api.neverlabs.in)';
           }
         })
         .catch(() => {
           document.getElementById('appMetaLine').textContent = 'Android 8.0+ · Bluetooth Low Energy 5.0 · Wireless OTA';
-          document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (neverlabs.in)';
+          document.getElementById('apkSha256Text').textContent = 'Verified via HTTPS (api.neverlabs.in)';
         });
 
       const copyBtn = document.getElementById('copyShaBtn');
