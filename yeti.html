@@ -1356,8 +1356,70 @@
       white-space: pre-wrap;
       margin-bottom: 14px;
     }
+    .nl-story-section {
+      padding: 68px 0;
+      background:
+        radial-gradient(circle at 15% 30%, rgba(0, 230, 118, 0.08), transparent 46%),
+        var(--canvas);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .nl-story-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .nl-story-quote {
+      background: linear-gradient(135deg, rgba(0, 61, 32, 0.42), var(--surface));
+      border-left: 3.5px solid var(--coral);
+      border-radius: 0 18px 18px 0;
+      padding: 16px 20px;
+      margin-top: 18px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .nl-craft-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .nl-craft-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .nl-craft-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--coral);
+    }
+    .nl-craft-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--coral-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .nl-craft-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 5px;
+    }
+    .nl-craft-card p {
+      font-size: 0.82rem;
+      color: var(--text-sec);
+      line-height: 1.52;
+    }
     @media (max-width: 820px) {
-      .order-steps-grid { grid-template-columns: 1fr; }
+      .order-steps-grid, .nl-story-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nl-craft-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1379,6 +1441,7 @@
 
       <nav class="nav-links">
         <a href="./index.html#catalog">All Robots</a>
+        <a href="#yeti-story">Our Story</a>
         <a href="#variants">Variants & Pricing</a>
         <a href="#features">Features</a>
         <a href="#gallery">In Action</a>
@@ -1397,12 +1460,14 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="./index.html" onclick="closeMobileMenu()">🏠 Back to Never Labs Catalog</a>
+      <a href="#yeti-story" onclick="closeMobileMenu()">💚 Our Story &amp; Why We Built YETI</a>
       <a href="#variants" onclick="closeMobileMenu()">🛍️ Variants & Pricing (From ₹1,500)</a>
       <a href="#commercial" onclick="closeMobileMenu()">🎬 Watch Commercial</a>
       <a href="#features" onclick="closeMobileMenu()">🐾 Features</a>
       <a href="#gallery" onclick="closeMobileMenu()">📸 Photos in Action</a>
       <a href="#app" onclick="closeMobileMenu()">📱 Companion App</a>
-      <a href="#how-to-order" onclick="closeMobileMenu()">📦 How to Order</a>
+      <a href="#specs" onclick="closeMobileMenu()">🔧 Tech Specs &amp; Who It's For</a>
+      <a href="#variants" onclick="closeMobileMenu(); openYetiOrderModal(); return false;">📦 Order YETI Directly</a>
     </div>
   </header>
 
@@ -1559,6 +1624,50 @@
           <button class="emo-chip" onclick="setPreviewEmotion('VOICE_LLM', this)">🗣️ AI Chit-Chat</button>
           <button class="emo-chip" onclick="setPreviewEmotion('SLEEPY', this)">💤 Sleepy</button>
           <button class="emo-chip" onclick="setPreviewEmotion('CLOCK', this)">⏰ Desk Clock</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR STORY, GOAL & STUDIO CRAFT ==================== -->
+  <section id="yeti-story" class="nl-story-section">
+    <div class="container nl-story-grid">
+      <div>
+        <div class="eyebrow">💚 The Never Labs Story · Why YETI Exists</div>
+        <h2 style="font-size: clamp(1.85rem, 3.2vw, 2.55rem); line-height: 1.15; margin: 12px 0 14px;">
+          Desks got faster and brighter.<br />We built YETI to make yours <span style="color: var(--coral);">warmer.</span>
+        </h2>
+        <p style="color: var(--text-sec); font-size: 0.96rem; margin-bottom: 12px;">
+          YETI began on a cluttered late-night engineering desk in India. After hours surrounded by silent monitors, open code tabs, and study notes, we asked a simple question: <strong>why does all modern desk hardware feel so cold and purely transactional?</strong>
+        </p>
+        <p style="color: var(--text-sec); font-size: 0.96rem;">
+          Our goal at <strong>Never Labs</strong> is to give everyday technology a heartbeat. YETI isn't built to bombard you with notifications — it's built to blink curiously while you study, celebrate your 25-minute focus sprints, chat in Hindi &amp; English without monthly subscription walls, and remember every head pat you share.
+        </p>
+        <div class="nl-story-quote">
+          "We don't mass-import plastic toys. Every YETI is 3D-printed fresh in your chosen colour, hand-soldered, and wake-tested on our studio bench before it travels to your desk."
+        </div>
+      </div>
+
+      <div class="nl-craft-cards">
+        <div class="nl-craft-card">
+          <span class="nl-craft-step">01 · Our Goal</span>
+          <h3>Human-First Tech</h3>
+          <p>42+ living emotions, micro-blinks, and persistent NVS affection memory that turns a cold desk into a friendly space.</p>
+        </div>
+        <div class="nl-craft-card">
+          <span class="nl-craft-step">02 · On-Demand Craft</span>
+          <h3>Printed Just for You</h3>
+          <p>Precision CoreXY 3D printing in small batches across 8 filament palettes — zero landfill mass-production waste.</p>
+        </div>
+        <div class="nl-craft-card">
+          <span class="nl-craft-step">03 · Bilingual Soul</span>
+          <h3>Hindi &amp; English AI</h3>
+          <p>YETI Pro speaks natural Hindi, Hinglish, and English out loud with a free daily AI allowance and zero subscriptions.</p>
+        </div>
+        <div class="nl-craft-card">
+          <span class="nl-craft-step">04 · Grows With OTA</span>
+          <h3>Bench-Tested &amp; Evolving</h3>
+          <p>Individually verified for voice, touch &amp; OLED clarity before dispatch, with wireless OTA firmware updates over time.</p>
         </div>
       </div>
     </div>

@@ -1558,6 +1558,611 @@
       .floating-dm { left: 12px; right: 12px; bottom: 12px; }
       .floating-dm a { flex: 1; justify-content: center; padding: 10px 12px; font-size: 0.82rem; }
     }
+
+    /* ── OUR STORY, GOAL & EXPRESSIVE SOUL PLAYGROUND (#our-story) ── */
+    .story-manifesto-section {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(0, 230, 118, 0.09), transparent 46%),
+        radial-gradient(circle at 86% 78%, rgba(0, 61, 32, 0.42), transparent 50%),
+        #070A0A;
+      border-bottom: 1px solid var(--border);
+      padding: 84px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .manifesto-title {
+      font-size: clamp(2rem, 3.5vw, 2.95rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+    .manifesto-title .accent {
+      background: linear-gradient(95deg, #00E676 0%, #8AFF80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .manifesto-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--ink-2);
+      font-size: 0.97rem;
+      line-height: 1.72;
+      margin-bottom: 24px;
+    }
+    .manifesto-prose strong {
+      color: var(--ink);
+    }
+    .manifesto-quote {
+      background: linear-gradient(135deg, rgba(0, 61, 32, 0.42), rgba(18, 23, 23, 0.9));
+      border-left: 3px solid var(--terra);
+      border-top: 1px solid rgba(0, 230, 118, 0.22);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 16px 16px 0;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .manifesto-quote p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    .manifesto-quote span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: #8AFF80;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .goal-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .goal-pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .goal-pillar:hover {
+      border-color: rgba(0, 230, 118, 0.42);
+      transform: translateY(-2px);
+    }
+    .goal-pillar-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--terra);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .goal-pillar strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .goal-pillar p {
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+
+    /* Interactive Expressive Soul Card */
+    .soul-playground {
+      background: linear-gradient(180deg, #101615 0%, #090D0C 100%);
+      border: 1px solid rgba(0, 230, 118, 0.28);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(138, 255, 128, 0.1);
+    }
+    .soul-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .soul-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(0, 61, 32, 0.6);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #8AFF80;
+      letter-spacing: 0.04em;
+    }
+    .soul-affection-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      background: var(--obsidian-3);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 99px;
+    }
+    .soul-visor-shell {
+      background: #050505;
+      border: 1.5px solid #1E2826;
+      border-radius: 22px;
+      padding: 16px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 0 40px rgba(0, 230, 118, 0.07);
+    }
+    .soul-visor-shell:hover {
+      border-color: rgba(0, 230, 118, 0.55);
+      box-shadow: inset 0 0 44px rgba(0, 230, 118, 0.12), 0 0 24px rgba(0, 230, 118, 0.12);
+    }
+    .soul-visor-frame {
+      width: 100%;
+      aspect-ratio: 2.1 / 1;
+      background: #050708;
+      border-radius: 15px;
+      border: 1px solid rgba(0, 230, 118, 0.26);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .soul-visor-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: var(--ink-3);
+    }
+    .soul-pat-chip {
+      background: rgba(0, 230, 118, 0.14);
+      color: #8AFF80;
+      border: 1px solid rgba(0, 230, 118, 0.36);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .soul-pat-chip:hover {
+      background: #00E676;
+      color: #050505;
+    }
+    .soul-pat-chip:active {
+      transform: scale(0.95);
+    }
+    .soul-mood-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0 14px;
+    }
+    .soul-mood-btn {
+      flex: 1 1 calc(25% - 7px);
+      min-width: 96px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #121817;
+      color: var(--ink-2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .soul-mood-btn:hover {
+      border-color: rgba(0, 230, 118, 0.45);
+      color: #FFFFFF;
+    }
+    .soul-mood-btn.active {
+      background: #00E676;
+      border-color: #00E676;
+      color: #050505;
+      box-shadow: 0 6px 18px rgba(0, 230, 118, 0.24);
+    }
+    .soul-story-note {
+      background: rgba(5, 5, 5, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+    .soul-story-note strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      color: #8AFF80;
+      margin-bottom: 4px;
+    }
+    .soul-story-note p {
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ── DAILY DESK TIMELINE STRIP (INSIDE #story-stage) ── */
+    .day-arc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .day-arc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .day-arc-card:hover {
+      border-color: rgba(0, 230, 118, 0.45);
+      transform: translateY(-2px);
+    }
+    .day-arc-card.active {
+      background: linear-gradient(145deg, rgba(0, 61, 32, 0.45), #121817);
+      border-color: #00E676;
+    }
+    .day-arc-time {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #8AFF80;
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 9px;
+    }
+    .day-arc-card h3 {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .day-arc-card p {
+      font-size: 0.81rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* ── HOW WE DO THINGS · CRAFT PHILOSOPHY PILLARS (INSIDE #how-we-make) ── */
+    .craft-pillars-wrap {
+      margin-top: 42px;
+      padding-top: 34px;
+      border-top: 1px solid rgba(120, 133, 132, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+    .craft-pillars-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .craft-pillars-head h3 {
+      font-size: 1.38rem;
+      color: var(--ink);
+    }
+    .craft-pillars-head p {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      max-width: 560px;
+    }
+    .craft-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .craft-pillar-card {
+      background: #0e1413;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .craft-pillar-card:hover {
+      border-color: rgba(0, 230, 118, 0.45);
+      transform: translateY(-3px);
+    }
+    .craft-pillar-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--terra);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .craft-pillar-card h4 {
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .craft-pillar-card p {
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    @media (max-width: 980px) {
+      .manifesto-grid { grid-template-columns: 1fr; gap: 30px; }
+      .day-arc-grid, .craft-pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .story-manifesto-section { padding: 56px 0; }
+      .goal-pillars, .day-arc-grid, .craft-pillars-grid { grid-template-columns: 1fr; }
+      .soul-playground { padding: 16px; }
+      .soul-mood-btn { flex: 1 1 calc(50% - 7px); }
+    }
+
+    /* ── 3D PRINT STUDIO SHOWCASE (#how-we-make) ── */
+    .print-studio-section {
+      background: linear-gradient(180deg, #050505 0%, #0a100e 50%, #050505 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 88px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .print-studio-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 28% 45%, rgba(0, 230, 118, 0.08), transparent 55%);
+      pointer-events: none;
+    }
+    .print-studio-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 36px;
+      position: relative;
+      z-index: 1;
+    }
+    .printer-viewport {
+      background: #0b100f;
+      border: 1px solid rgba(0, 230, 118, 0.24);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(138, 255, 128, 0.08);
+    }
+    .printer-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .printer-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 61, 32, 0.6);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: var(--sage-hover);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .printer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--terra);
+      box-shadow: 0 0 10px var(--terra);
+      animation: printerPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes printerPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .printer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filament-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #121717;
+      color: var(--ink-2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .filament-btn:hover,
+    .filament-btn.active {
+      border-color: var(--terra);
+      color: var(--ink);
+      background: rgba(0, 61, 32, 0.45);
+    }
+    .filament-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+    .printer-svg-wrap {
+      background: radial-gradient(circle at 50% 62%, #131c1a 0%, #070a09 78%);
+      border: 1px solid #1c2422;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 8px 8px 4px;
+    }
+    .printer-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .printer-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .telemetry-cell {
+      background: #121717;
+      border: 1px solid #1e2625;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .telemetry-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+    .telemetry-val {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .telemetry-val.accent {
+      color: var(--terra);
+    }
+    .print-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #18201e;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .print-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--terra), var(--sage-hover));
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.55);
+      transition: width 0.08s linear;
+    }
+    .build-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .build-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #101514;
+      border: 1px solid var(--border);
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+    .build-step.active {
+      border-color: rgba(0, 230, 118, 0.55);
+      background: linear-gradient(135deg, rgba(0, 61, 32, 0.42), #121817);
+      transform: translateX(4px);
+    }
+    .build-step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #171e1d;
+      border: 1px solid #26312f;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-3);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+    }
+    .build-step.active .build-step-num {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: var(--terra);
+      color: var(--terra);
+    }
+    .build-step h3 {
+      font-size: 1rem;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .build-step p {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .print-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .print-mini-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #141a19;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .print-mini-btn:hover {
+      border-color: var(--terra);
+      background: rgba(0, 61, 32, 0.5);
+    }
+    @media (max-width: 980px) {
+      .print-studio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .print-studio-section { padding: 60px 0; }
+      .printer-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .printer-viewport { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -1579,10 +2184,12 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#our-story">Our Story</a>
         <a href="#catalog">Products</a>
-        <a href="#story-stage">Meet POKO</a>
-        <a href="#capabilities">Compare Models</a>
+        <a href="#story-stage">A Day With POKO</a>
+        <a href="#capabilities">Compare</a>
         <a href="#yeti-pro-demo">Voice Demo</a>
+        <a href="#how-we-make">How We Build</a>
         <a href="#faq">FAQ</a>
         <a href="./app.html">Mobile App</a>
       </nav>
@@ -1598,10 +2205,12 @@
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#our-story" class="m-nav-link">Our Story &amp; Why We Build</a>
       <a href="#catalog" class="m-nav-link">All Never Labs Products (8)</a>
-      <a href="#story-stage" class="m-nav-link">POKO Daily Assistant: Hindi, Web Search &amp; Memory</a>
+      <a href="#story-stage" class="m-nav-link">A Day With POKO: Morning to Midnight</a>
       <a href="#capabilities" class="m-nav-link">POKO Pro &amp; Lite vs Cozy Bear vs YETI</a>
       <a href="#yeti-pro-demo" class="m-nav-link">Live Voice Demo</a>
+      <a href="#how-we-make" class="m-nav-link">How We Do Things · 3D Print Studio</a>
       <a href="#faq" class="m-nav-link">FAQ</a>
       <button type="button" id="mOrdersBtn">My Orders</button>
       <a href="./app.html">Android Companion App</a>
@@ -1623,8 +2232,8 @@
           </p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-terra">Shop POKO &amp; Lineup →</a>
-            <a href="#story-stage" class="btn btn-light">See POKO's Daily Life</a>
-            <a href="./app.html" class="btn btn-ghost-dark">Companion App</a>
+            <a href="#our-story" class="btn btn-light">Read Our Story</a>
+            <a href="#story-stage" class="btn btn-ghost-dark">A Day With POKO</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
@@ -1674,6 +2283,90 @@
       </div>
     </section>
 
+    <!-- CHAPTER 01 · OUR STORY, PHILOSOPHY & INTERACTIVE EXPRESSIVE SOUL -->
+    <section id="our-story" class="story-manifesto-section">
+      <div class="container manifesto-grid">
+        <div>
+          <div class="eyebrow terra">Chapter 01 · Our Story &amp; Goal</div>
+          <h2 class="manifesto-title">Screens made desks productive.<br />We build companions to make them <span class="accent">feel alive.</span></h2>
+
+          <div class="manifesto-prose">
+            <p>
+              Think about where we spend most of our waking hours — staring into silent, glowing glass rectangles. Forty open browser tabs, endless notifications, 2:00 AM coding sprints, exam prep marathons. Modern tech got impossibly fast, yet sitting at a desk somehow started feeling <strong>colder and lonelier than ever</strong>.
+            </p>
+            <p>
+              That simple realization sparked <strong>Never Labs</strong>. We didn't want to build another clinical smart-speaker that only waits for commands or locks personality behind subscriptions. <strong>Our goal is simple:</strong> to make everyday technology warm, playful, and genuinely human — a tiny friend on the corner of your desk that blinks up at you, speaks your language, celebrates your small wins, and brings an effortless smile to tough days.
+            </p>
+          </div>
+
+          <div class="manifesto-quote">
+            <p>"Technology shouldn't just function — it should keep you company, remember the little things, and feel like a living character cheering from your desk."</p>
+            <span>— The Never Labs Studio Philosophy · Built in India</span>
+          </div>
+
+          <div class="goal-pillars">
+            <div class="goal-pillar">
+              <span class="goal-pillar-tag">01 · Our Goal</span>
+              <strong>Warmth Over Cold Glass</strong>
+              <p>Replacing sterile plastic gadgets with expressive companions that blink, blush, yawn, and bond with you.</p>
+            </div>
+            <div class="goal-pillar">
+              <span class="goal-pillar-tag">02 · Our Voice</span>
+              <strong>Speaks Like Home</strong>
+              <p>Natural Hindi, Hinglish &amp; English conversations with zero mandatory monthly subscription paywalls.</p>
+            </div>
+            <div class="goal-pillar">
+              <span class="goal-pillar-tag">03 · Our Craft</span>
+              <strong>Made, Not Mass-Dumped</strong>
+              <p>Small-batch 3D printed, hand-soldered, and individually wake-tested right on our India studio bench.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Expressive Soul Playground -->
+        <div class="soul-playground">
+          <div class="soul-top-row">
+            <span class="soul-live-pill">
+              <span class="printer-dot"></span>
+              <span id="soulActiveLabel">EMOTION ENGINE · HAPPY</span>
+            </span>
+            <span class="soul-affection-pill" id="soulAffectionBadge">Bond ♥ 96%</span>
+          </div>
+
+          <div class="soul-visor-shell" id="soulVisorTapArea" role="button" tabindex="0" aria-label="Tap companion visor to give a head pat">
+            <div class="soul-visor-frame">
+              <svg viewBox="0 0 260 124" width="100%" height="100%" aria-label="Interactive Never Labs OLED emotion preview">
+                <rect width="260" height="124" fill="#050708" />
+                <g id="soulOledGroup"></g>
+              </svg>
+            </div>
+            <div class="soul-visor-hint">
+              <span>Tap any emotion below — or pat its head directly</span>
+              <button type="button" class="soul-pat-chip" id="soulPatBtn">👋 Pat Head</button>
+            </div>
+          </div>
+
+          <div class="soul-mood-grid" id="soulMoodButtons" role="group" aria-label="Preview companion emotions">
+            <button type="button" class="soul-mood-btn active" data-soul-mood="happy">😊 Happy</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="curious">👀 Curious</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="love">💚 Head-Pat Love</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="focus">⚡ 25m Focus</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="sleepy">🌙 2 AM Sleepy</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="excited">🎉 Small Win!</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="wink">😉 Cheeky Wink</button>
+            <button type="button" class="soul-mood-btn" data-soul-mood="cozy">🌧️ Rainy Cozy</button>
+          </div>
+
+          <div class="soul-story-note">
+            <strong id="soulStoryHeading">Morning Greeting · "Glad you're at your desk!"</strong>
+            <p id="soulStoryCaption">
+              Every Never Labs companion runs a real-time 42+ mood state machine — breathing subtly, glancing around with micro-saccades, and lighting up the moment you sit down to start your day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FULL PRODUCT LINEUP -->
     <section id="catalog" class="section-white">
       <div class="container">
@@ -1712,10 +2405,34 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow sage">A Day With POKO · Your Daily Assistant</div>
-            <h2>Speaks Hindi &amp; English, Knows the Web &amp; Remembers You</h2>
-            <p>More than a cute gadget — POKO is your daily assistant and companion. Tap any moment below to see how POKO talks, searches the live web for weather, time &amp; news, sets alarms &amp; reminders, and plays with 42+ emotions.</p>
+            <div class="eyebrow sage">Chapter 02 · 24 Hours on Your Desk</div>
+            <h2>From 7:30 AM Alarms to 1:30 AM Quiet Company</h2>
+            <p>We designed POKO (and YETI) around the real rhythm of your day — waking you up gently, rescuing distracted afternoons with 25-minute focus sprints, chatting in Hindi &amp; English, and remembering what matters to you.</p>
           </div>
+        </div>
+
+        <!-- 4-BEAT MORNING TO MIDNIGHT STORY TIMELINE (SYNCS WITH LIVE STAGE BELOW) -->
+        <div class="day-arc-grid" id="dayArcGrid">
+          <button type="button" class="day-arc-card" data-day-scene="weather">
+            <span class="day-arc-time">07:30 AM · WAKE &amp; PLAN</span>
+            <h3>Gentle Chime &amp; Rain Check</h3>
+            <p>Wakes you without phone doomscrolling, checks today's sky, and reminds you to pack an umbrella before class or office.</p>
+          </button>
+          <button type="button" class="day-arc-card active" data-day-scene="hindi">
+            <span class="day-arc-time">02:15 PM · FOCUS BUDDY</span>
+            <h3>"Thoda thak gaya hoon..."</h3>
+            <p>When afternoon burnout hits, talk out loud in Hindi or English — POKO cheers you up and starts a shared 25-min Pomodoro sprint.</p>
+          </button>
+          <button type="button" class="day-arc-card" data-day-scene="search">
+            <span class="day-arc-time">06:30 PM · CURIOUS BREAKS</span>
+            <h3>Live Web, News &amp; Cricket</h3>
+            <p>Ask for headlines, match scores, space facts, or study doubts hands-free — answered in seconds without opening another tab.</p>
+          </button>
+          <button type="button" class="day-arc-card" data-day-scene="moods">
+            <span class="day-arc-time">01:30 AM · QUIET BOND</span>
+            <h3>Remembers &amp; Drowses Off</h3>
+            <p>Saves Friday's exam reminder in memory, purrs with heart eyes when you pat its head goodnight, and drifts to sleep beside you.</p>
+          </button>
         </div>
 
         <div class="story-stage">
@@ -2040,6 +2757,272 @@
       </div>
     </section>
 
+    <!-- HOW WE MAKE YOUR ORDER · 3D PRINT STUDIO -->
+    <section id="how-we-make" class="print-studio-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow terra">Chapter 03 · How We Do Things</div>
+            <h2>From raw filament to a living friend — built on our own bench.</h2>
+            <p>We don't drop-ship generic factory toys. Every Never Labs companion starts as parametric CAD in our studio, prints layer-by-layer on tuned CoreXY machines, gets hand-wired with ESP32 voice hardware, and passes a live 42-mood wake-up test before meeting you.</p>
+          </div>
+        </div>
+
+        <div class="print-studio-grid">
+          <div class="printer-viewport">
+            <div class="printer-topbar">
+              <div class="printer-status-pill">
+                <span class="printer-dot" id="printerStatusDot"></span>
+                <span id="printPhaseBadge">Slicing &amp; Printing Shell</span>
+              </div>
+              <div class="printer-controls" role="group" aria-label="Filament Color">
+                <button type="button" class="filament-btn active" data-filament="matcha">
+                  <span class="filament-swatch" style="background:#4B7F62;"></span>Matcha
+                </button>
+                <button type="button" class="filament-btn" data-filament="pink">
+                  <span class="filament-swatch" style="background:#E991A7;"></span>Pink
+                </button>
+                <button type="button" class="filament-btn" data-filament="stealth">
+                  <span class="filament-swatch" style="background:#1C2222;"></span>Stealth
+                </button>
+              </div>
+            </div>
+
+            <div class="printer-svg-wrap">
+              <svg id="printerSceneSvg" viewBox="0 0 440 340" aria-label="3D printer printing POKO robot layer by layer">
+                <defs>
+                  <linearGradient id="pokoShellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" id="pokoGradStop1" stop-color="#619c7b" />
+                    <stop offset="55%" id="pokoGradStop2" stop-color="#4B7F62" />
+                    <stop offset="100%" id="pokoGradStop3" stop-color="#2c4f3b" />
+                  </linearGradient>
+                  <linearGradient id="gantryRailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2c3635" />
+                    <stop offset="50%" stop-color="#181f1e" />
+                    <stop offset="100%" stop-color="#0f1413" />
+                  </linearGradient>
+                  <radialGradient id="nozzleHeatGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#8AFF80" stop-opacity="1" />
+                    <stop offset="45%" stop-color="#00E676" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                  </radialGradient>
+                  <pattern id="peiGrid" width="20" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 10" fill="none" stroke="rgba(0,230,118,0.12)" stroke-width="0.7" />
+                  </pattern>
+                  <pattern id="printLayerLines" width="10" height="4" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="2" x2="10" y2="2" stroke="rgba(0,0,0,0.22)" stroke-width="1" />
+                    <line x1="0" y1="3.5" x2="10" y2="3.5" stroke="rgba(255,255,255,0.06)" stroke-width="0.6" />
+                  </pattern>
+                  <clipPath id="pokoPrintClip">
+                    <rect id="pokoClipRect" x="115" y="274" width="210" height="0" />
+                  </clipPath>
+                </defs>
+
+                <!-- CoreXY Enclosure Frame -->
+                <rect x="26" y="18" width="388" height="296" rx="14" fill="none" stroke="#1f2927" stroke-width="3" />
+                <rect x="34" y="26" width="372" height="280" rx="10" fill="#070a09" stroke="#151d1b" stroke-width="1" />
+                <!-- Top status strip -->
+                <rect x="130" y="21" width="180" height="5" rx="2.5" fill="#00E676" opacity="0.75" />
+
+                <!-- Left & Right Z Lead Screws -->
+                <rect x="44" y="34" width="8" height="254" rx="2" fill="#18201f" />
+                <rect x="388" y="34" width="8" height="254" rx="2" fill="#18201f" />
+                <g stroke="#2a3634" stroke-width="1.2">
+                  <line x1="44" y1="48" x2="52" y2="52" /><line x1="44" y1="68" x2="52" y2="72" />
+                  <line x1="44" y1="88" x2="52" y2="92" /><line x1="44" y1="108" x2="52" y2="112" />
+                  <line x1="44" y1="128" x2="52" y2="132" /><line x1="44" y1="148" x2="52" y2="152" />
+                  <line x1="44" y1="168" x2="52" y2="172" /><line x1="44" y1="188" x2="52" y2="192" />
+                  <line x1="44" y1="208" x2="52" y2="212" /><line x1="44" y1="228" x2="52" y2="232" />
+                  <line x1="44" y1="248" x2="52" y2="252" /><line x1="44" y1="268" x2="52" y2="272" />
+                  <line x1="388" y1="48" x2="396" y2="52" /><line x1="388" y1="68" x2="396" y2="72" />
+                  <line x1="388" y1="88" x2="396" y2="92" /><line x1="388" y1="108" x2="396" y2="112" />
+                  <line x1="388" y1="128" x2="396" y2="132" /><line x1="388" y1="148" x2="396" y2="152" />
+                  <line x1="388" y1="168" x2="396" y2="172" /><line x1="388" y1="188" x2="396" y2="192" />
+                  <line x1="388" y1="208" x2="396" y2="212" /><line x1="388" y1="228" x2="396" y2="232" />
+                  <line x1="388" y1="248" x2="396" y2="252" /><line x1="388" y1="268" x2="396" y2="272" />
+                </g>
+
+                <!-- Heated PEI Build Plate -->
+                <polygon points="74,274 366,274 378,284 62,284" fill="#17201e" stroke="#283532" stroke-width="1.2" />
+                <rect x="74" y="274" width="292" height="6" fill="url(#peiGrid)" />
+                <rect x="86" y="284" width="268" height="4" rx="2" fill="#00C853" opacity="0.45" />
+                <text x="80" y="298" fill="#788584" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1">NEVER LABS · TEXTURED PEI 60°C</text>
+
+                <!-- Slicer Ghost Blueprint of POKO (always visible behind printed layers) -->
+                <g opacity="0.22">
+                  <rect x="138" y="114" width="164" height="160" rx="58" fill="none" stroke="#00E676" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <rect x="160" y="140" width="120" height="82" rx="26" fill="none" stroke="#8AFF80" stroke-width="1" stroke-dasharray="3 3" />
+                </g>
+
+                <!-- Progressively Printed POKO Robot (Clipped bottom-up by #pokoClipRect) -->
+                <g id="pokoPrintedGroup" clip-path="url(#pokoPrintClip)">
+                  <!-- Base rubber pad -->
+                  <rect x="166" y="268" width="108" height="6" rx="3" fill="#0c0f0e" />
+                  <!-- Main 3D-printed Pebble Shell -->
+                  <rect x="138" y="114" width="164" height="160" rx="58" fill="url(#pokoShellGrad)" stroke="#8AFF80" stroke-opacity="0.28" stroke-width="1.2" />
+                  <!-- Horizontal FDM layer lines texture -->
+                  <rect x="138" y="114" width="164" height="160" rx="58" fill="url(#printLayerLines)" />
+                  <!-- Specular edge highlight -->
+                  <path d="M 152 174 Q 152 128 202 126" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round" />
+                  <!-- Side acoustic mic grille dots -->
+                  <g fill="#0b100f" opacity="0.45">
+                    <circle cx="147" cy="184" r="1.7" /><circle cx="147" cy="192" r="1.7" /><circle cx="147" cy="200" r="1.7" />
+                    <circle cx="293" cy="184" r="1.7" /><circle cx="293" cy="192" r="1.7" /><circle cx="293" cy="200" r="1.7" />
+                  </g>
+                  <!-- OLED Face Bezel & Dark Glass Visor -->
+                  <rect x="158" y="138" width="124" height="86" rx="28" fill="#121717" stroke="#283331" stroke-width="1.5" />
+                  <rect x="166" y="146" width="108" height="70" rx="22" fill="#050505" />
+                  <!-- Subtle OLED boot scanlines while printing -->
+                  <line x1="176" y1="168" x2="264" y2="168" stroke="#003D20" stroke-width="1" />
+                  <line x1="176" y1="184" x2="264" y2="184" stroke="#003D20" stroke-width="1" />
+                  <line x1="176" y1="200" x2="264" y2="200" stroke="#003D20" stroke-width="1" />
+
+                  <!-- POKO Eyes Wake Up Upon Print Completion -->
+                  <g id="pokoCompleteEyes" opacity="0">
+                    <rect id="pokoEyeL" x="188" y="166" width="18" height="26" rx="9" fill="#00E676" />
+                    <rect id="pokoEyeR" x="234" y="166" width="18" height="26" rx="9" fill="#00E676" />
+                    <circle cx="194" cy="173" r="3" fill="#8AFF80" />
+                    <circle cx="240" cy="173" r="3" fill="#8AFF80" />
+                    <path d="M 210 198 Q 220 206 230 198" fill="none" stroke="#8AFF80" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Bottom USB-C & Never Labs emboss -->
+                  <rect x="208" y="254" width="24" height="6" rx="3" fill="#0b100f" stroke="#25302e" stroke-width="0.8" />
+                  <text x="220" y="244" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.32" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="1.6">POKO</text>
+                </g>
+
+                <!-- Active molten filament extrusion bead line -->
+                <line id="extrusionTrail" x1="180" y1="274" x2="260" y2="274" stroke="#8AFF80" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
+
+                <!-- Moving CoreXY X-Gantry + Printhead Carriage -->
+                <g id="gantryGroup" transform="translate(0, 232)">
+                  <!-- X-axis gantry linear rail -->
+                  <rect x="38" y="0" width="364" height="9" rx="3" fill="url(#gantryRailGrad)" stroke="#2b3735" stroke-width="1" />
+                  <line x1="52" y1="4.5" x2="388" y2="4.5" stroke="#00E676" stroke-opacity="0.28" stroke-width="1" />
+                  <!-- Z-nut brackets -->
+                  <rect x="40" y="-4" width="16" height="17" rx="3" fill="#1c2524" stroke="#30403d" stroke-width="1" />
+                  <rect x="384" y="-4" width="16" height="17" rx="3" fill="#1c2524" stroke="#30403d" stroke-width="1" />
+
+                  <!-- Sliding Printhead Carriage -->
+                  <g id="printheadGroup" transform="translate(220, 0)">
+                    <!-- Filament Bowden tube curving upward -->
+                    <path id="bowdenTube" d="M 0 -11 C 8 -24, 24 -28, 38 -28" fill="none" stroke="#00E676" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" />
+                    <!-- Extruder shroud -->
+                    <rect x="-15" y="-11" width="30" height="29" rx="6" fill="#161d1c" stroke="#334340" stroke-width="1.2" />
+                    <!-- Cooling fan blades hint -->
+                    <circle cx="0" cy="3" r="7.5" fill="#0b0f0e" stroke="#293533" stroke-width="1" />
+                    <circle cx="0" cy="3" r="2.2" fill="#00E676" />
+                    <!-- Heatblock + Brass Nozzle -->
+                    <rect x="-7" y="18" width="14" height="9" rx="2" fill="#293331" stroke="#455552" stroke-width="1" />
+                    <polygon points="-4,27 4,27 1.2,37 -1.2,37" fill="#c9a449" />
+                    <!-- Nozzle Melt Glow -->
+                    <circle id="nozzleGlow" cx="0" cy="38" r="14" fill="url(#nozzleHeatGlow)" opacity="0.95" />
+                    <circle id="nozzleSpark" cx="0" cy="38" r="2.6" fill="#FFFFFF" opacity="0.95" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="print-progress-track">
+              <div class="print-progress-fill" id="printProgressFill"></div>
+            </div>
+
+            <div class="printer-telemetry">
+              <div class="telemetry-cell">
+                <div class="telemetry-label">Layer</div>
+                <div class="telemetry-val accent" id="printLayerVal">1 / 240</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-label">Progress</div>
+                <div class="telemetry-val" id="printPctVal">0%</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-label">Hotend</div>
+                <div class="telemetry-val" id="printNozzleTemp">210°C</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-label">Material</div>
+                <div class="telemetry-val" id="printMaterialVal">PLA+ Matte</div>
+              </div>
+            </div>
+
+            <div class="print-action-row">
+              <span style="font-size:0.78rem; color:var(--ink-3);">0.16mm precision layer height · 42% gyroid infill</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="print-mini-btn" id="togglePrintSpeedBtn">Speed: 1x</button>
+                <button type="button" class="print-mini-btn" id="replayPrintBtn">Replay Print</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="build-steps" id="buildStepsList">
+            <div class="build-step active" data-step="0">
+              <div class="build-step-num">01</div>
+              <div>
+                <h3>Sliced Fresh Per Order</h3>
+                <p>When you pick Matcha Green, Pink, or Stealth Edition, your POKO shell is queued directly to our Delhi CoreXY print farm with tuned matte PLA+ profiles.</p>
+              </div>
+            </div>
+            <div class="build-step" data-step="1">
+              <div class="build-step-num">02</div>
+              <div>
+                <h3>240 Micro-Layers, Smooth Pebble Finish</h3>
+                <p>Printed at 0.16mm fine layer resolution with internal acoustic ribs, clean speaker grilles, and recessed OLED bezel pockets for zero sharp seams.</p>
+              </div>
+            </div>
+            <div class="build-step" data-step="2">
+              <div class="build-step-num">03</div>
+              <div>
+                <h3>ESP32-S3, Mic &amp; OLED Assembly</h3>
+                <p>Each printed body receives our custom dual-core ESP32-S3 brain, INMP441 microphone, crisp speaker, and tempered OLED eye visor — soldered and seated by hand.</p>
+              </div>
+            </div>
+            <div class="build-step" data-step="3">
+              <div class="build-step-num">04</div>
+              <div>
+                <h3>Live Voice &amp; 42-Mood QC Wake Test</h3>
+                <p>Before sealing the box, every unit wakes up on camera for Hindi + English voice verification, speaker clarity check, and custom name flashing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW WE DO THINGS DIFFERENTLY · 4 STUDIO CRAFT PRINCIPLES -->
+        <div class="craft-pillars-wrap">
+          <div class="craft-pillars-head">
+            <div>
+              <span class="eyebrow sage" style="margin-bottom:8px;">The Never Labs Way</span>
+              <h3>Why we build every robot the hard, hands-on way</h3>
+            </div>
+            <p>Four studio commitments behind every POKO, Cozy Bear, YETI, and STEM kit that leaves our workbench.</p>
+          </div>
+
+          <div class="craft-pillars-grid">
+            <div class="craft-pillar-card">
+              <span class="craft-pillar-kicker">Principle 01 · Tactile Design</span>
+              <h4>Sculpted Like a Warm Desk Pebble</h4>
+              <p>We iterate dozens of physical prototypes in CAD — tuning acoustic chambers, hidden seams, and matte textures so holding it feels calming and organic.</p>
+            </div>
+            <div class="craft-pillar-card">
+              <span class="craft-pillar-kicker">Principle 02 · Zero Mass Waste</span>
+              <h4>Printed Fresh When You Order</h4>
+              <p>No containers of unsold plastic sitting in warehouses. We slice and 3D-print your chosen colorway on demand with precision 0.16mm matte PLA+ layers.</p>
+            </div>
+            <div class="craft-pillar-card">
+              <span class="craft-pillar-kicker">Principle 03 · Honest Ownership</span>
+              <h4>No Subscriptions or Paywalled Smiles</h4>
+              <p>Your companion belongs to you. Daily Hindi &amp; English voice AI allowance, live weather/news cards, alarms, and 42+ emotions work out of the box with zero monthly fees.</p>
+            </div>
+            <div class="craft-pillar-card">
+              <span class="craft-pillar-kicker">Principle 04 · Living Firmware</span>
+              <h4>Grows Smarter Over Wi-Fi OTA</h4>
+              <p>Unboxing is just day one. We continuously ship new expressions, smarter voice memory, and desk tools straight from our studio to your robot over the air.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- INSTAGRAM REELS SHOWCASE -->
     <section id="insta-reels" class="section-white">
       <div class="container">
@@ -2124,10 +3107,12 @@
           </p>
         </div>
         <div class="footer-col">
-          <h4>Products</h4>
+          <h4>Explore</h4>
           <div class="footer-links">
+            <a href="#our-story">Our Story &amp; Goal</a>
             <a href="#catalog">All 8 Products</a>
-            <a href="#story-stage">Meet POKO</a>
+            <a href="#story-stage">A Day With POKO</a>
+            <a href="#how-we-make">How We Build</a>
             <a href="#capabilities">POKO vs Bear vs YETI</a>
             <a href="#faq">FAQ</a>
           </div>
@@ -2700,6 +3685,9 @@
         document.querySelectorAll('.story-tab').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-scene') === key);
         });
+        document.querySelectorAll('[data-day-scene]').forEach((card) => {
+          card.classList.toggle('active', card.getAttribute('data-day-scene') === key);
+        });
         document.getElementById('storyBadgeText').textContent = s.badge;
         document.getElementById('storyModeTag').textContent = fromUser ? s.tag : 'Auto-cycling live preview';
         document.getElementById('storyYouLabel').textContent = s.youLabel;
@@ -2711,6 +3699,9 @@
 
       document.querySelectorAll('.story-tab').forEach((btn) => {
         btn.addEventListener('click', () => setStoryScene(btn.getAttribute('data-scene'), true));
+      });
+      document.querySelectorAll('[data-day-scene]').forEach((card) => {
+        card.addEventListener('click', () => setStoryScene(card.getAttribute('data-day-scene'), true));
       });
 
       setInterval(() => {
@@ -3841,14 +4832,188 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
         if (e.target === e.currentTarget) document.getElementById('ordersOverlay').classList.remove('open');
       });
 
-      /* DUAL ANIMATED OLED RENDERERS (STORY STAGE + BENTO) */
+      /* ANIMATED OLED RENDERERS (OUR STORY SOUL PLAYGROUND + STORY STAGE + BENTO) */
+      const soulGroup = document.getElementById('soulOledGroup');
       const storyGroup = document.getElementById('storyOledGroup');
       const bentoOled = document.getElementById('bentoOledPreview');
+
+      const SOUL_MOODS = {
+        happy: {
+          label: 'EMOTION ENGINE · HAPPY',
+          heading: 'Morning Greeting · "Glad you\'re at your desk!"',
+          caption: 'Every Never Labs companion runs a real-time 42+ mood state machine — breathing subtly, glancing around with micro-saccades, and lighting up the moment you sit down to start your day.'
+        },
+        curious: {
+          label: 'EMOTION ENGINE · CURIOUS',
+          heading: 'Curious Head-Tilt · "Whatcha building today?"',
+          caption: 'Asymmetric inquisitive eyes peek sideways whenever you speak a question or tap nearby — turning everyday web searches and Hindi/English voice chats into a playful moment.'
+        },
+        love: {
+          label: 'TOUCH SENSOR · HEAD-PAT LOVE',
+          heading: 'Capacitive Touch Crown · "Purr! Affection +1"',
+          caption: 'Pat the top of POKO, Cozy Bear, or YETI and its NVS emotional memory remembers your bond over weeks — responding with glowing heart eyes and warm piezo/speaker purrs.'
+        },
+        focus: {
+          label: 'POMODORO · 25M DEEP FOCUS',
+          heading: 'Locked-In Study & Coding Buddy · "Saath mein khatam karte hain!"',
+          caption: 'When overwhelm hits, your companion narrows into determined laser-focus eyes and counts down a quiet 25-minute sprint right beside your keyboard so you don\'t work alone.'
+        },
+        sleepy: {
+          label: 'AMBIENT NIGHT · 2:00 AM SLEEPY',
+          heading: 'Late-Night Companion · "Still awake? Don\'t forget to rest."',
+          caption: 'Past midnight or in dim room light, its eyelids droop gently with floating pixel Zzz\'s — keeping quiet, non-intrusive company during late study or debugging nights.'
+        },
+        excited: {
+          label: 'CELEBRATION · SMALL WIN!',
+          heading: ' Cheerleader on Your Desk · "Sprint complete — you crushed it!"',
+          caption: 'Finish a Pomodoro timer, hit a daily habit streak, or tell it good news and its eyes burst into sparkling happy arcs to celebrate your small daily victories.'
+        },
+        wink: {
+          label: 'PERSONALITY · CHEEKY WINK',
+          heading: 'Playful Micro-Expressions · Spontaneous Desk Smiles',
+          caption: 'Between tasks, Never Labs robots surprise you with spontaneous winks, pixel doodles, and witty Hinglish banter — designed to break tension during stressful workdays.'
+        },
+        cozy: {
+          label: 'LIVE WEATHER · RAINY COZY',
+          heading: 'Monsoon Desk Vibe · "24°C & raining outside — chai time?"',
+          caption: 'Synced with live local weather over Wi-Fi, your companion reflects rainy evenings and gentle reminders right on its crisp OLED visor without demanding your attention.'
+        }
+      };
+
+      let activeSoulMood = 'happy';
+      let soulAffection = 96;
+      let soulPatBurstUntil = 0;
+
+      function setSoulMood(moodKey) {
+        const m = SOUL_MOODS[moodKey];
+        if (!m) return;
+        activeSoulMood = moodKey;
+        document.querySelectorAll('[data-soul-mood]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-soul-mood') === moodKey);
+        });
+        const lbl = document.getElementById('soulActiveLabel');
+        const hd = document.getElementById('soulStoryHeading');
+        const cap = document.getElementById('soulStoryCaption');
+        if (lbl) lbl.textContent = m.label;
+        if (hd) hd.textContent = m.heading;
+        if (cap) cap.textContent = m.caption;
+      }
+
+      function triggerSoulPat(e) {
+        if (e) e.stopPropagation();
+        soulAffection = Math.min(100, soulAffection + 1);
+        soulPatBurstUntil = performance.now() + 1800;
+        const badge = document.getElementById('soulAffectionBadge');
+        if (badge) badge.textContent = `Bond ♥ ${soulAffection}%`;
+        setSoulMood('love');
+      }
+
+      document.querySelectorAll('[data-soul-mood]').forEach((btn) => {
+        btn.addEventListener('click', () => setSoulMood(btn.getAttribute('data-soul-mood')));
+      });
+      const soulPatBtnEl = document.getElementById('soulPatBtn');
+      const soulVisorTapEl = document.getElementById('soulVisorTapArea');
+      if (soulPatBtnEl) soulPatBtnEl.addEventListener('click', triggerSoulPat);
+      if (soulVisorTapEl) {
+        soulVisorTapEl.addEventListener('click', () => triggerSoulPat());
+        soulVisorTapEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerSoulPat();
+          }
+        });
+      }
 
       function renderAnimations() {
         const t = performance.now();
         const br = Math.sin(t * 0.003) * 1.4;
         const cy = 32 + br;
+
+        if (soulGroup) {
+          const my = 60 + Math.sin(t * 0.0038) * 2.4;
+          const lookX = Math.sin(t * 0.0021) * 4.5;
+          const isBlink = (t % 3900) > 3750;
+          const patBurst = t < soulPatBurstUntil;
+          let sSvg = '';
+
+          if (activeSoulMood === 'happy') {
+            if (isBlink) {
+              sSvg = `
+                <line x1="56" y1="${my}" x2="100" y2="${my}" stroke="#00E676" stroke-width="6" stroke-linecap="round"/>
+                <line x1="160" y1="${my}" x2="204" y2="${my}" stroke="#00E676" stroke-width="6" stroke-linecap="round"/>`;
+            } else {
+              sSvg = `
+                <rect x="${56 + lookX * 0.5}" y="${my - 20}" width="42" height="38" rx="15" fill="#00E676"/>
+                <rect x="${162 + lookX * 0.5}" y="${my - 20}" width="42" height="38" rx="15" fill="#00E676"/>
+                <circle cx="${69 + lookX * 0.8}" cy="${my - 8}" r="5.5" fill="#FFFFFF"/>
+                <circle cx="${175 + lookX * 0.8}" cy="${my - 8}" r="5.5" fill="#FFFFFF"/>
+                <path d="M 116 ${my + 22} Q 130 ${my + 33} 144 ${my + 22}" stroke="#8AFF80" stroke-width="3.6" stroke-linecap="round" fill="none"/>`;
+            }
+          } else if (activeSoulMood === 'curious') {
+            const shift = Math.sin(t * 0.0045) * 8;
+            sSvg = `
+              <rect x="${54 + shift * 0.4}" y="${my - 14}" width="40" height="28" rx="12" fill="#00E676"/>
+              <rect x="${160 + shift * 0.4}" y="${my - 24}" width="46" height="44" rx="17" fill="#00E676"/>
+              <circle cx="${74 + shift}" cy="${my - 2}" r="5" fill="#050708"/>
+              <circle cx="${183 + shift}" cy="${my - 4}" r="6.5" fill="#050708"/>
+              <text x="218" y="${34 + Math.sin(t * 0.008) * 3}" fill="#8AFF80" font-family="monospace" font-size="18" font-weight="bold">?</text>
+              <circle cx="130" cy="${my + 25}" r="4" fill="#8AFF80"/>`;
+          } else if (activeSoulMood === 'love') {
+            const hs = 17 + Math.sin(t * 0.01) * 2.2;
+            const floatY = 26 - ((t * 0.022) % 16);
+            sSvg = `
+              <path d="M 78 ${my - 4} C ${78 - hs} ${my - 4 - hs} ${78 - hs} ${my - 4 + hs * 0.48} 78 ${my - 4 + hs} C ${78 + hs} ${my - 4 + hs * 0.48} ${78 + hs} ${my - 4 - hs} 78 ${my - 4}" fill="#00E676"/>
+              <path d="M 182 ${my - 4} C ${182 - hs} ${my - 4 - hs} ${182 - hs} ${my - 4 + hs * 0.48} 182 ${my - 4 + hs} C ${182 + hs} ${my - 4 + hs * 0.48} ${182 + hs} ${my - 4 - hs} 182 ${my - 4}" fill="#00E676"/>
+              <ellipse cx="48" cy="${my + 18}" rx="9" ry="4.5" fill="#8AFF80" opacity="0.35"/>
+              <ellipse cx="212" cy="${my + 18}" rx="9" ry="4.5" fill="#8AFF80" opacity="0.35"/>
+              <path d="M 118 ${my + 20} Q 130 ${my + 29} 142 ${my + 20}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <text x="130" y="${floatY}" fill="#8AFF80" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">${patBurst ? '♥ HEAD PAT +1 ♥' : '♥ BONDED ♥'}</text>`;
+          } else if (activeSoulMood === 'focus') {
+            const secs = 59 - (Math.floor(t / 1000) % 60);
+            sSvg = `
+              <text x="130" y="21" fill="#8AFF80" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">POMODORO · 24:${String(secs).padStart(2, '0')}</text>
+              <polygon points="52,${my - 14} 102,${my - 7} 102,${my + 12} 52,${my + 12}" rx="6" fill="#00E676"/>
+              <polygon points="208,${my - 14} 158,${my - 7} 158,${my + 12} 208,${my + 12}" rx="6" fill="#00E676"/>
+              <line x1="118" y1="${my + 24}" x2="142" y2="${my + 24}" stroke="#8AFF80" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="64" y="104" width="132" height="5" rx="2.5" fill="#16221F"/>
+              <rect x="64" y="104" width="${42 + ((t * 0.015) % 88)}" height="5" rx="2.5" fill="#00E676"/>`;
+          } else if (activeSoulMood === 'sleepy') {
+            const zOff = (t * 0.018) % 22;
+            sSvg = `
+              <path d="M 56 ${my + 2} Q 78 ${my + 14} 100 ${my + 2}" stroke="#00E676" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+              <path d="M 160 ${my + 2} Q 182 ${my + 14} 204 ${my + 2}" stroke="#00E676" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+              <circle cx="130" cy="${my + 22}" r="${3.2 + Math.sin(t * 0.003) * 1.3}" stroke="#8AFF80" stroke-width="2.2" fill="none"/>
+              <text x="${204 + zOff * 0.4}" y="${44 - zOff}" fill="#8AFF80" font-family="monospace" font-size="11" opacity="${(1 - zOff / 24).toFixed(2)}">z</text>
+              <text x="${218 + zOff * 0.5}" y="${32 - zOff * 0.8}" fill="#00E676" font-family="monospace" font-size="14" font-weight="bold" opacity="${(1 - zOff / 26).toFixed(2)}">Z</text>`;
+          } else if (activeSoulMood === 'excited') {
+            const bounce = Math.abs(Math.sin(t * 0.009)) * 6;
+            sSvg = `
+              <path d="M 54 ${my + 6 - bounce} Q 77 ${my - 24 - bounce} 100 ${my + 6 - bounce}" stroke="#00E676" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M 160 ${my + 6 - bounce} Q 183 ${my - 24 - bounce} 206 ${my + 6 - bounce}" stroke="#00E676" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M 112 ${my + 18 - bounce * 0.5} Q 130 ${my + 35 - bounce * 0.5} 148 ${my + 18 - bounce * 0.5} Z" fill="#8AFF80"/>
+              <text x="34" y="${34 - bounce * 0.4}" fill="#8AFF80" font-family="monospace" font-size="14">✦</text>
+              <text x="218" y="${34 - bounce * 0.4}" fill="#8AFF80" font-family="monospace" font-size="14">✦</text>`;
+          } else if (activeSoulMood === 'wink') {
+            sSvg = `
+              <rect x="56" y="${my - 20}" width="42" height="38" rx="15" fill="#00E676"/>
+              <circle cx="70" cy="${my - 8}" r="5.5" fill="#FFFFFF"/>
+              <path d="M 160 ${my + 2} Q 182 ${my - 18} 204 ${my + 2}" stroke="#00E676" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+              <path d="M 114 ${my + 21} Q 132 ${my + 32} 148 ${my + 17}" stroke="#8AFF80" stroke-width="3.4" stroke-linecap="round" fill="none"/>`;
+          } else if (activeSoulMood === 'cozy') {
+            const r1 = (t * 0.04) % 20;
+            const r2 = (t * 0.04 + 10) % 20;
+            sSvg = `
+              <text x="130" y="21" fill="#8AFF80" font-family="monospace" font-size="10" text-anchor="middle">24°C · MONSOON COZY</text>
+              <rect x="58" y="${my - 14}" width="40" height="30" rx="13" fill="#00E676"/>
+              <rect x="162" y="${my - 14}" width="40" height="30" rx="13" fill="#00E676"/>
+              <rect x="58" y="${my - 16}" width="40" height="10" fill="#050708"/>
+              <rect x="162" y="${my - 16}" width="40" height="10" fill="#050708"/>
+              <path d="M 118 ${my + 22} Q 130 ${my + 29} 142 ${my + 22}" stroke="#8AFF80" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <line x1="34" y1="${26 + r1}" x2="30" y2="${34 + r1}" stroke="#00E676" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+              <line x1="228" y1="${26 + r2}" x2="224" y2="${34 + r2}" stroke="#00E676" stroke-width="2" opacity="0.55" stroke-linecap="round"/>`;
+          }
+          soulGroup.innerHTML = sSvg;
+        }
 
         if (bentoOled) {
           const blink = (t % 3600) > 3440;
@@ -3942,12 +5107,169 @@ ${fullAddress}${email ? `\nEmail: ${email}` : ''}${note ? `\nNote: ${note}` : ''
         }
       }
 
+      function initPrinterAnimation() {
+        const clipRect = document.getElementById('pokoClipRect');
+        const gantry = document.getElementById('gantryGroup');
+        const head = document.getElementById('printheadGroup');
+        const trail = document.getElementById('extrusionTrail');
+        const glow = document.getElementById('nozzleGlow');
+        const spark = document.getElementById('nozzleSpark');
+        const eyesGroup = document.getElementById('pokoCompleteEyes');
+        const progressFill = document.getElementById('printProgressFill');
+        const layerVal = document.getElementById('printLayerVal');
+        const pctVal = document.getElementById('printPctVal');
+        const phaseBadge = document.getElementById('printPhaseBadge');
+        const nozzleTemp = document.getElementById('printNozzleTemp');
+        const grad1 = document.getElementById('pokoGradStop1');
+        const grad2 = document.getElementById('pokoGradStop2');
+        const grad3 = document.getElementById('pokoGradStop3');
+        const bowden = document.getElementById('bowdenTube');
+        const stepCards = Array.from(document.querySelectorAll('#buildStepsList .build-step'));
+        const filamentBtns = Array.from(document.querySelectorAll('.filament-btn'));
+        const speedBtn = document.getElementById('togglePrintSpeedBtn');
+        const replayBtn = document.getElementById('replayPrintBtn');
+
+        if (!clipRect || !gantry || !head) return;
+
+        const FILAMENTS = {
+          matcha:  { s1: '#619c7b', s2: '#4B7F62', s3: '#2c4f3b', bead: '#8AFF80' },
+          pink:    { s1: '#f4b0c1', s2: '#E991A7', s3: '#9e5367', bead: '#ffd0dc' },
+          stealth: { s1: '#2b3534', s2: '#1C2222', s3: '#0b0e0e', bead: '#00E676' },
+        };
+
+        let speedMult = 1;
+        let lastTime = performance.now();
+        let simMs = 0;
+        const PRINT_MS = 14500;
+        const HOLD_MS = 3200;
+        const TOTAL_MS = PRINT_MS + HOLD_MS;
+
+        filamentBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-filament') || 'matcha';
+            const f = FILAMENTS[key] || FILAMENTS.matcha;
+            filamentBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            if (grad1) grad1.setAttribute('stop-color', f.s1);
+            if (grad2) grad2.setAttribute('stop-color', f.s2);
+            if (grad3) grad3.setAttribute('stop-color', f.s3);
+            if (trail) trail.setAttribute('stroke', f.bead);
+            if (bowden) bowden.setAttribute('stroke', f.bead);
+          });
+        });
+
+        if (speedBtn) {
+          speedBtn.addEventListener('click', () => {
+            speedMult = speedMult === 1 ? 3 : 1;
+            speedBtn.textContent = `Speed: ${speedMult}x`;
+          });
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', () => {
+            simMs = 0;
+          });
+        }
+
+        function setActiveStep(idx) {
+          stepCards.forEach((card, i) => {
+            card.classList.toggle('active', i === idx);
+          });
+        }
+
+        function tickPrinter(now) {
+          const dt = Math.min(80, now - lastTime);
+          lastTime = now;
+          simMs = (simMs + dt * speedMult) % TOTAL_MS;
+
+          const baseBottomY = 274;
+          const topY = 114;
+          const shellH = baseBottomY - topY; // 160px
+
+          if (simMs <= PRINT_MS) {
+            const p = simMs / PRINT_MS;
+            const currentH = p * shellH;
+            const nozzleY = baseBottomY - currentH;
+            const gantryY = nozzleY - 38;
+
+            // Compute pebble horizontal half-width at normalized height u in [0, 1]
+            const u = Math.max(0.02, Math.min(0.98, p));
+            const curveFactor = u < 0.28 || u > 0.72
+              ? Math.sqrt(Math.max(0.18, 1 - Math.pow((u - 0.5) * 1.95, 2)))
+              : 1;
+            const halfWidth = 76 * curveFactor;
+            const sweepPhase = p * 34 * Math.PI * 2;
+            const headX = 220 + Math.sin(sweepPhase) * halfWidth;
+
+            clipRect.setAttribute('y', nozzleY.toFixed(2));
+            clipRect.setAttribute('height', currentH.toFixed(2));
+            gantry.setAttribute('transform', `translate(0, ${gantryY.toFixed(2)})`);
+            head.setAttribute('transform', `translate(${headX.toFixed(2)}, 0)`);
+
+            if (trail) {
+              trail.setAttribute('x1', (220 - halfWidth).toFixed(2));
+              trail.setAttribute('x2', (220 + halfWidth).toFixed(2));
+              trail.setAttribute('y1', nozzleY.toFixed(2));
+              trail.setAttribute('y2', nozzleY.toFixed(2));
+              trail.setAttribute('opacity', '0.92');
+            }
+            if (glow) glow.setAttribute('opacity', (0.7 + 0.3 * Math.sin(now * 0.02)).toFixed(2));
+            if (spark) spark.setAttribute('opacity', '0.95');
+            if (eyesGroup) eyesGroup.setAttribute('opacity', '0');
+
+            const layer = Math.max(1, Math.min(240, Math.round(p * 240)));
+            const pct = Math.min(99, Math.round(p * 100));
+            if (layerVal) layerVal.textContent = `${layer} / 240`;
+            if (pctVal) pctVal.textContent = `${pct}%`;
+            if (progressFill) progressFill.style.width = `${pct}%`;
+            if (nozzleTemp) nozzleTemp.textContent = '210°C';
+
+            if (p < 0.22) {
+              if (phaseBadge) phaseBadge.textContent = 'Base Layers & Acoustic Ribs';
+              setActiveStep(0);
+            } else if (p < 0.72) {
+              if (phaseBadge) phaseBadge.textContent = 'Printing Pebble Shell & Visor';
+              setActiveStep(1);
+            } else {
+              if (phaseBadge) phaseBadge.textContent = 'Top Dome & Electronics Pocket';
+              setActiveStep(2);
+            }
+          } else {
+            // Print complete: park gantry at top and wake up POKO eyes with blink!
+            const holdP = (simMs - PRINT_MS) / HOLD_MS;
+            const parkGantryY = 58;
+            clipRect.setAttribute('y', String(topY));
+            clipRect.setAttribute('height', String(shellH));
+            gantry.setAttribute('transform', `translate(0, ${parkGantryY})`);
+            head.setAttribute('transform', 'translate(338, 0)');
+
+            if (trail) trail.setAttribute('opacity', '0');
+            if (glow) glow.setAttribute('opacity', '0');
+            if (spark) spark.setAttribute('opacity', '0');
+            if (eyesGroup) {
+              const blink = holdP > 0.45 && holdP < 0.56 ? 0.25 : 1;
+              eyesGroup.setAttribute('opacity', String(blink));
+            }
+            if (layerVal) layerVal.textContent = '240 / 240';
+            if (pctVal) pctVal.textContent = '100%';
+            if (progressFill) progressFill.style.width = '100%';
+            if (phaseBadge) phaseBadge.textContent = 'Print Complete · POKO Booted!';
+            if (nozzleTemp) nozzleTemp.textContent = '48°C';
+            setActiveStep(3);
+          }
+
+          requestAnimationFrame(tickPrinter);
+        }
+
+        requestAnimationFrame(tickPrinter);
+      }
+
       renderShowcase('poko');
       renderCatalog();
       renderCart();
       renderInstaReels();
       setStoryScene('hindi', false);
       warmBackend();
+      initPrinterAnimation();
       requestAnimationFrame(renderAnimations);
     })();
   </script>
