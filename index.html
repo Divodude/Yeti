@@ -598,6 +598,49 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .ai-img-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(10, 12, 12, 0.86);
+      backdrop-filter: blur(6px);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    .ai-finish-warning {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #FDE68A;
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+    }
+
+    .ai-finish-warning.compact {
+      padding: 8px 11px;
+      font-size: 0.74rem;
+      margin: -6px 0 12px;
+      border-radius: 11px;
+    }
+
+    .ai-finish-warning strong {
+      color: #FBBF24;
+    }
+
     .showcase-foot {
       display: flex;
       justify-content: space-between;
@@ -3204,9 +3247,14 @@
           </div>
           <div class="showcase-img-wrap">
             <span class="sc-badge" id="scBadge">FLAGSHIP</span>
+            <span class="ai-img-pill" id="scAiPill">AI-Generated Image</span>
             <img id="scImg" src="./assets/poko_duo_realistic.jpg"
               alt="POKO Desktop Companion in Matcha Green and Pink" />
             <span class="sc-price" id="scPrice">From ₹1,700</span>
+          </div>
+          <div class="ai-finish-warning compact" id="scAiNote">
+            <span>⚠</span>
+            <span><strong>AI-Generated Image:</strong> Actual 3D-printed product may slightly vary in finishing and color shade.</span>
           </div>
           <div class="showcase-foot">
             <div style="flex: 1; min-width: 190px;">
@@ -3263,7 +3311,8 @@
             <div class="goal-pillar">
               <span class="goal-pillar-tag">02 · Hybrid AI Brain</span>
               <strong>Phone BLE + Cloud LLM</strong>
-              <p>Run a free Local LLM via your smartphone over BLE, or tap into Cloud LLM with easy top-ups after the free limit.</p>
+              <p>Run a free Local LLM via your smartphone over BLE, or tap into Cloud LLM with easy top-ups after the
+                free limit.</p>
             </div>
             <div class="goal-pillar">
               <span class="goal-pillar-tag">03 · Our Craft</span>
@@ -3353,6 +3402,11 @@
           </div>
         </div>
 
+        <div class="ai-finish-warning" style="margin-bottom: 22px;">
+          <span>⚠</span>
+          <span><strong>Visual Finish Warning:</strong> Product images labeled <em>AI-Generated Image</em> are AI concept previews. Because every robot is 3D printed in-house, the actual product may slightly vary in surface finishing.</span>
+        </div>
+
         <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
@@ -3387,7 +3441,8 @@
           <button type="button" class="day-arc-card" data-day-scene="search">
             <span class="day-arc-time">06:30 PM · CURIOUS BREAKS</span>
             <h3>Live Web, News &amp; Cricket</h3>
-            <p>Tap POKO's head and ask for headlines, match scores, space facts, or study doubts — answered in seconds without opening another tab.</p>
+            <p>Tap POKO's head and ask for headlines, match scores, space facts, or study doubts — answered in seconds
+              without opening another tab.</p>
           </button>
           <button type="button" class="day-arc-card" data-day-scene="moods">
             <span class="day-arc-time">01:30 AM · QUIET BOND</span>
@@ -3474,7 +3529,8 @@
             </div>
             <div>
               <h3>Hindi &amp; English Voice AI</h3>
-              <p>Tap its head to start talking — inbuilt microphone and speaker on POKO Pro (and YETI Pro) let you chat in Hindi, Hinglish, or English (no always-listening wake word).</p>
+              <p>Tap its head to start talking — inbuilt microphone and speaker on POKO Pro (and YETI Pro) let you chat
+                in Hindi, Hinglish, or English (no always-listening wake word).</p>
             </div>
           </div>
 
@@ -3558,12 +3614,18 @@
               </div>
             </div>
             <ul class="spec-ul">
-              <li><span class="spec-dot"></span><span><strong>Hybrid Local + Cloud LLM:</strong> Free Local LLM runs via your smartphone over BLE; Wi-Fi Cloud LLM includes a starter limit with top-ups after.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Tap-Head to Talk (Hindi &amp; English):</strong> Just tap its head to speak — no always-on wake-word mic listening in the background.</span></li>
-              <li><span class="spec-dot"></span><span><strong>400mAh Battery + Wi-Fi &amp; BT:</strong> USB-C rechargeable cordless battery with Bluetooth &amp; Wi-Fi connectivity.</span></li>
-              <li><span class="spec-dot"></span><span><strong>POKO Knows the Web:</strong> Live web search for weather, time, news, cricket scores, and study answers.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Reminders, Alarms &amp; Memory:</strong> Sets daily alarms &amp; reminders and remembers important things for you.</span></li>
-              <li><span class="spec-dot"></span><span><strong>42+ Emotions &amp; Desk Tools:</strong> Plays with 42+ living moods, head-pat reactions, 15 cards &amp; Pixel Notes.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Hybrid Local + Cloud LLM:</strong> Free Local LLM runs via
+                  your smartphone over BLE; Wi-Fi Cloud LLM includes a starter limit with top-ups after.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Tap-Head to Talk (Hindi &amp; English):</strong> Just tap
+                  its head to speak — no always-on wake-word mic listening in the background.</span></li>
+              <li><span class="spec-dot"></span><span><strong>400mAh Battery + Wi-Fi &amp; BT:</strong> USB-C
+                  rechargeable cordless battery with Bluetooth &amp; Wi-Fi connectivity.</span></li>
+              <li><span class="spec-dot"></span><span><strong>POKO Knows the Web:</strong> Live web search for weather,
+                  time, news, cricket scores, and study answers.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Reminders, Alarms &amp; Memory:</strong> Sets daily alarms
+                  &amp; reminders and remembers important things for you.</span></li>
+              <li><span class="spec-dot"></span><span><strong>42+ Emotions &amp; Desk Tools:</strong> Plays with 42+
+                  living moods, head-pat reactions, 15 cards &amp; Pixel Notes.</span></li>
             </ul>
             <button type="button" class="btn btn-terra" data-add-preset="poko:0" data-color-group="poko-pro">Add POKO
               Pro — ₹2,700</button>
@@ -3680,11 +3742,16 @@
                 in Hindi or English and search the web.</p>
             </div>
             <ul class="spec-ul">
-              <li><span class="spec-dot"></span><span><strong>Speaks Hindi, Hinglish &amp; English:</strong> Talk naturally just like a friend and hear warm spoken replies.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Live Web Search &amp; Answers:</strong> Ask about space, cricket scores, news headlines, recipes, or study doubts.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Weather, Math &amp; Voice Alarms:</strong> Say "kal subah 7 baje alarm lagao" or "aaj ka mausam batao" — done instantly.</span></li>
-              <li><span class="spec-dot"></span><span><strong>Local (BLE Phone) + Cloud LLM:</strong> Free Local LLM runs via your phone over BLE; Cloud LLM includes a free starter limit with top-ups after.</span></li>
-              <li><span class="spec-dot"></span><span><strong>All Core Desk Features:</strong> 42 OLED moods, head-pat memory, 15 live cards, Pixel Notes, Doodle Pad &amp; app sync.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Speaks Hindi, Hinglish &amp; English:</strong> Talk
+                  naturally just like a friend and hear warm spoken replies.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Live Web Search &amp; Answers:</strong> Ask about space,
+                  cricket scores, news headlines, recipes, or study doubts.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Weather, Math &amp; Voice Alarms:</strong> Say "kal subah
+                  7 baje alarm lagao" or "aaj ka mausam batao" — done instantly.</span></li>
+              <li><span class="spec-dot"></span><span><strong>Local (BLE Phone) + Cloud LLM:</strong> Free Local LLM
+                  runs via your phone over BLE; Cloud LLM includes a free starter limit with top-ups after.</span></li>
+              <li><span class="spec-dot"></span><span><strong>All Core Desk Features:</strong> 42 OLED moods, head-pat
+                  memory, 15 live cards, Pixel Notes, Doodle Pad &amp; app sync.</span></li>
             </ul>
             <button type="button" class="btn btn-dark" data-add-preset="yeti:1">Add YETI Pro — ₹2,500</button>
           </div>
@@ -3693,16 +3760,25 @@
         <!-- STORY-STYLE EXPLANATION OF HYBRID AI (LOCAL LLM VIA BLE PHONE + CLOUD LLM) -->
         <div class="story-allowance-card">
           <div>
-            <div class="eyebrow sage" style="margin-bottom: 12px;">Hybrid AI Engine · Phone BLE Local LLM + Cloud LLM</div>
-            <h3 style="font-size: 1.55rem; margin-bottom: 10px;">Tap Its Head to Talk. Local LLM via Phone BLE Is Free; Cloud LLM Tops Up After the Free Limit.</h3>
+            <div class="eyebrow sage" style="margin-bottom: 12px;">Hybrid AI Engine · Phone BLE Local LLM + Cloud LLM
+            </div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 10px;">Tap Its Head to Talk. Local LLM via Phone BLE Is Free;
+              Cloud LLM Tops Up After the Free Limit.</h3>
             <p>
-              Most smart gadgets either require an always-listening wake-word mic or turn into paperweights without a monthly plan. With <strong>POKO Pro</strong> and <strong>YETI Pro</strong>, there is <strong>no wake-word detection</strong> — simply <strong>tap its head</strong> whenever you want to talk in <strong>Hindi, Hinglish, or English</strong>.
+              Most smart gadgets either require an always-listening wake-word mic or turn into paperweights without a
+              monthly plan. With <strong>POKO Pro</strong> and <strong>YETI Pro</strong>, there is <strong>no wake-word
+                detection</strong> — simply <strong>tap its head</strong> whenever you want to talk in <strong>Hindi,
+                Hinglish, or English</strong>.
             </p>
             <p>
-              Your <strong>Local LLM runs with the help of your smartphone over BLE (Bluetooth)</strong> and is <strong>completely free of cost</strong> — pairing with your companion app for private, zero-cost AI replies alongside all 42+ emotions, alarms, and desk cards.
+              Your <strong>Local LLM runs with the help of your smartphone over BLE (Bluetooth)</strong> and is
+              <strong>completely free of cost</strong> — pairing with your companion app for private, zero-cost AI
+              replies alongside all 42+ emotions, alarms, and desk cards.
             </p>
             <p style="margin-bottom: 0;">
-              Prefer standalone Wi-Fi intelligence? Our <strong>Cloud LLM</strong> includes a <strong>free starter cloud limit</strong> out of the box. Once you reach that cloud limit, simply <strong>top up credits anytime</strong> — zero forced monthly subscriptions.
+              Prefer standalone Wi-Fi intelligence? Our <strong>Cloud LLM</strong> includes a <strong>free starter cloud
+                limit</strong> out of the box. Once you reach that cloud limit, simply <strong>top up credits
+                anytime</strong> — zero forced monthly subscriptions.
             </p>
           </div>
 
@@ -4064,7 +4140,8 @@
             <div class="craft-pillar-card">
               <span class="craft-pillar-kicker">Principle 03 · Honest Hybrid AI</span>
               <h4>Free BLE Local LLM + Cloud Top-Ups</h4>
-              <p>Run the Local LLM free forever via your smartphone over BLE, tap its head to speak (never always-listening), and top up Cloud LLM only after your free starter limit.</p>
+              <p>Run the Local LLM free forever via your smartphone over BLE, tap its head to speak (never
+                always-listening), and top up Cloud LLM only after your free starter limit.</p>
             </div>
             <div class="craft-pillar-card">
               <span class="craft-pillar-kicker">Principle 04 · Living Firmware</span>
@@ -4127,14 +4204,22 @@
             <summary class="faq-q"><span>Can POKO Pro and YETI Pro speak Hindi, search the web, and set
                 reminders?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              Yes! Tap the top of POKO Pro or YETI Pro's head (there is no always-on wake-word detection) and speak naturally in Hindi, Hinglish, or English. POKO knows the web — ask for weather, time, news, cricket scores, or study facts, set reminders and wake-up alarms, and ask POKO to remember things for you.
+              Yes! Tap the top of POKO Pro or YETI Pro's head (there is no always-on wake-word detection) and speak
+              naturally in Hindi, Hinglish, or English. POKO knows the web — ask for weather, time, news, cricket
+              scores, or study facts, set reminders and wake-up alarms, and ask POKO to remember things for you.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-q"><span>How do Local LLM, Cloud LLM, and tap-to-talk work on POKO Pro &amp; YETI Pro?</span><span class="faq-plus">+</span></summary>
+            <summary class="faq-q"><span>How do Local LLM, Cloud LLM, and tap-to-talk work on POKO Pro &amp; YETI
+                Pro?</span><span class="faq-plus">+</span></summary>
             <div class="faq-a">
-              To talk to POKO Pro or YETI Pro, you simply <strong>tap its head</strong> — there is no always-on wake-word detection listening in the background. For AI brains, you get two modes: the <strong>Local LLM</strong> runs with the help of your <strong>smartphone companion app over BLE</strong> and is <strong>completely free of cost</strong>; while the standalone Wi-Fi <strong>Cloud LLM</strong> includes a <strong>free starter limit</strong> out of the box, after which you can simply <strong>top up credits anytime</strong> with no forced monthly subscription.
+              To talk to POKO Pro or YETI Pro, you simply <strong>tap its head</strong> — there is no always-on
+              wake-word detection listening in the background. For AI brains, you get two modes: the <strong>Local
+                LLM</strong> runs with the help of your <strong>smartphone companion app over BLE</strong> and is
+              <strong>completely free of cost</strong>; while the standalone Wi-Fi <strong>Cloud LLM</strong> includes a
+              <strong>free starter limit</strong> out of the box, after which you can simply <strong>top up credits
+                anytime</strong> with no forced monthly subscription.
             </div>
           </details>
 
@@ -4229,6 +4314,10 @@
       <button type="button" class="close-x" id="pdpCloseBtn" aria-label="Close">✕</button>
       <div class="pdp-left">
         <div class="pdp-main-media" id="pdpMainMedia"></div>
+        <div class="ai-finish-warning compact" id="pdpAiNote" style="display:none; margin:0;">
+          <span>⚠</span>
+          <span><strong>AI-Generated Image:</strong> Actual 3D-printed product may slightly vary in finishing and texture. Switch thumbnails below to view CAD views.</span>
+        </div>
         <div class="pdp-thumbs" id="pdpThumbs"></div>
       </div>
       <div class="pdp-right">
@@ -4845,6 +4934,11 @@
         document.getElementById('scBadge').textContent = p.badge.toUpperCase();
         document.getElementById('scImg').src = imgSrc;
         document.getElementById('scImg').alt = p.name;
+        const isAiImg = imgSrc.includes('_realistic');
+        const scAiPill = document.getElementById('scAiPill');
+        const scAiNote = document.getElementById('scAiNote');
+        if (scAiPill) scAiPill.style.display = isAiImg ? 'inline-block' : 'none';
+        if (scAiNote) scAiNote.style.display = isAiImg ? 'flex' : 'none';
         document.getElementById('scPrice').textContent = (p.variants.length > 1 ? 'From ' : '') + fmtINR(p.basePrice);
         document.getElementById('scTitle').textContent = p.name;
         document.getElementById('scDesc').textContent = p.shortDesc;
@@ -4932,9 +5026,12 @@
                 </button>`).join('')}</div>`
             : '';
 
+          const isAiCardImg = cardImg.includes('_realistic');
+
           card.innerHTML = `
             <div class="p-thumb" data-open="${p.id}">
               <span class="p-badge ${p.badgeClass}">${p.badge}</span>
+              ${isAiCardImg ? '<span class="ai-img-pill">AI-Generated Image</span>' : ''}
               <img src="${cardImg}" alt="${p.name}" loading="lazy" />
             </div>
             <div class="p-body">
@@ -5013,6 +5110,11 @@
           box.innerHTML = `<video controls playsinline poster="${mediaItem.poster}"><source src="${mediaItem.src}" type="video/mp4" /></video>`;
         } else {
           box.innerHTML = `<img src="${mediaItem.src}" alt="${mediaItem.label}" />`;
+        }
+        const pdpAiNote = document.getElementById('pdpAiNote');
+        if (pdpAiNote) {
+          const isAi = mediaItem.type !== 'video' && String(mediaItem.src || '').includes('_realistic');
+          pdpAiNote.style.display = isAi ? 'flex' : 'none';
         }
       }
 
